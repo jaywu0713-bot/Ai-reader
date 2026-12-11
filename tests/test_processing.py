@@ -1,0 +1,76 @@
+"""Unit tests for URL normalization, hashing, and RapidFuzz deduplication."""
+
+from datetime import UTC, datetime
+
+from ai_radar.models import CredibilityTier, RawItem, SourceCategory
+from ai_radar.processing import clean_items, deduplicate_items, normalize_url
+
+
+def _raw(
+    source_id: str,
+    title: str,
+    url: str,
+    tier: CredibilityTier = CredibilityTier.MAINSTREAM_MEDIA,
+    category: SourceCategory = SourceCategory.MEDIA,
+    summary: str = "Summary text",
+) -> RawItem:
+    return RawItem(
+        source_id=source_id,
+        category=category,
+        credibility_tier=tier,
+        title=title,
+        url=url,
+        published_at=datetime(2026, 12, 10, 12, 0, tzinfo=UTC),
+        summary=summary,
+    )
+
+
+def test_normalize_url_strips_tracking_and_sorts_params() -> None:
+    url = "HTTPS://Example.com/news/post/?utm_source=hn&b=2&a=1&fbclid=xyz#section"
+    assert normalize_url(url) == "https://example.com/news/post?a=1&b=2"
+
+
+def test_exact_url_dedup_merges_sources() -> None:
+    raw_items = [
+        _raw(
+            "techcrunch",
+            "OpenAI Releases New Model",
+            "https://example.com/post?utm_source=tc",
+            tier=CredibilityTier.MAINSTREAM_MEDIA,
+        ),
+        _raw(
+            "openai-news",
+            "OpenAI Releases New Model",
+            "https://example.com/post",
+            tier=CredibilityTier.OFFICIAL,
+        ),
+    ]
+    deduped = deduplicate_items(clean_items(raw_items))
+    assert len(deduped) == 1
+    assert deduped[0].source_id == "openai-news"  # higher credibility wins primary
+    assert len(deduped[0].related_sources) == 2
+
+
+def test_rapidfuzz_merges_similar_titles_preserving_all_urls() -> None:
+    raw_items = [
+        _raw(
+            "techcrunch",
+            "Anthropic launches Claude 4.5 Sonnet for developers",
+            "https://techcrunch.com/claude-45",
+        ),
+        _raw(
+            "arstechnica",
+            "Anthropic launches Claude 4.5 Sonnet for developers!",
+            "https://arstechnica.com/claude-45",
+        ),
+        _raw(
+            "mit-tech",
+            "Quantum computing breakthrough in error correction",
+            "https://technologyreview.com/quantum",
+        ),
+    ]
+    deduped = deduplicate_items(clean_items(raw_items), similarity_threshold=85.0)
+    assert len(deduped) == 2
+    claude_item = next(i for i in deduped if "Claude" in i.title)
+    urls = {ref.url for ref in claude_item.related_sources}
+    assert urls == {"https://techcrunch.com/claude-45", "https://arstechnica.com/claude-45"}

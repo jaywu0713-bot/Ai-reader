@@ -1,0 +1,88 @@
+export type SourceCategory =
+  | "company"
+  | "media"
+  | "community"
+  | "opensource"
+  | "research"
+  | "jobs"
+  | "learning";
+
+export type CredibilityTier =
+  | "official"
+  | "academic"
+  | "mainstream_media"
+  | "community"
+  | "aggregator"
+  | "unverified";
+
+export interface SourceRef {
+  source_id: string;
+  url: string;
+  credibility_tier: CredibilityTier;
+}
+
+export interface KeyTermNote {
+  term: string;
+  explanation: string;
+}
+
+export interface GlossaryEntry {
+  term: string;
+  aliases: string[];
+  kind: "concept" | "company" | "person";
+  summary: string;
+  context: string;
+}
+
+export interface ItemAnalysis {
+  what_happened: string;
+  why_important: string;
+  relevance_to_me: string;
+  action_advice: string;
+  subtext_and_context?: string;
+  key_terms?: KeyTermNote[];
+  importance_score: number;
+  personal_relevance_score: number;
+  tags: string[];
+  model_used: string;
+}
+
+export interface RadarItem {
+  id: string;
+  title: string;
+  category: SourceCategory;
+  credibility_tier: CredibilityTier;
+  source_id: string;
+  original_url: string;
+  summary: string;
+  image_url: string | null;
+  published_at: string | null;
+  collected_at: string;
+  related_sources: SourceRef[];
+  analysis: ItemAnalysis | null;
+}
+
+export interface SourceHealthEntry {
+  source_id: string;
+  category: SourceCategory;
+  status: "ok" | "error" | "skipped";
+  items_fetched: number;
+  duration_ms: number;
+  error_message: string | null;
+  checked_at: string;
+}
+
+export interface RadarStats {
+  total_items: number;
+  analyzed_items: number;
+  by_category: Record<string, number>;
+  health_runs: Record<string, number>;
+}
+
+export interface RadarPayload {
+  generated_at: string;
+  stats: RadarStats;
+  items: RadarItem[];
+  source_health: SourceHealthEntry[];
+  glossary?: GlossaryEntry[];
+}

@@ -1,0 +1,68 @@
+sources:
+  - id: techcrunch-ai
+    name: TechCrunch AI
+    category: media
+    source_type: rss
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    homepage: https://techcrunch.com/category/artificial-intelligence/
+    credibility_tier: mainstream_media
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: arstechnica-ai
+    name: Ars Technica
+    category: media
+    source_type: rss
+    url: https://feeds.arstechnica.com/arstechnica/technology-lab
+    homepage: https://arstechnica.com/
+    credibility_tier: mainstream_media
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: mit-tech-review
+    name: MIT Technology Review
+    category: media
+    source_type: rss
+    url: https://www.technologyreview.com/feed/
+    homepage: https://www.technologyreview.com/
+    credibility_tier: mainstream_media
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: google-news-ai
+    name: Google News AI Search RSS
+    category: media
+    source_type: rss
+    url: https://news.google.com/rss/search?q=artificial+intelligence+when:1d&hl=en-US&gl=US&ceid=US:en
+    homepage: https://news.google.com/
+    credibility_tier: aggregator
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: qbitai
+    name: 量子位 (QbitAI)
+    category: media
+    source_type: rss
+    url: https://www.qbitai.com/feed
+    homepage: https://www.qbitai.com/
+    credibility_tier: mainstream_media
+    language: zh
+    fetch_frequency: 4h
+    status: verified
+    notes: "Phase 1 probe for anti-crawl / RSS availability"
+
+  - id: jiqizhixin
+    name: 机器之心 (Synced)
+    category: media
+    source_type: web_extract
+    url: https://www.jiqizhixin.com/
+    homepage: https://www.jiqizhixin.com/
+    credibility_tier: mainstream_media
+    language: zh
+    fetch_frequency: 4h
+    status: verified
+    notes: "Phase 1 probe for HTML extractability / anti-crawl"

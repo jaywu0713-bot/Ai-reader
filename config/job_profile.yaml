@@ -1,0 +1,67 @@
+# Local Job & Internship Matching Profile (100% local deterministic rules, no PII sent to LLMs)
+
+target_locations:
+  - irvine
+  - el monte
+  - orange county
+  - los angeles
+  - southern california
+  - remote
+  - hybrid
+
+target_roles:
+  - ai engineer
+  - machine learning
+  - software engineer
+  - software developer
+  - ai agent
+  - automation
+  - data analyst
+  - data engineer
+  - research assistant
+  - urop
+  - ai product
+  - technical sales
+  - business intelligence
+  - it
+
+entry_level_keywords:
+  - intern
+  - internship
+  - co-op
+  - new grad
+  - junior
+  - entry level
+  - entry-level
+  - undergraduate
+  - student
+  - early career
+  - associate
+
+senior_penalty_keywords:
+  - senior
+  - staff
+  - principal
+  - director
+  - vp
+  - head of
+  - lead
+  - manager
+  - 5+ years
+  - 7+ years
+  - 8+ years
+  - 10+ years
+
+skill_keywords:
+  - python
+  - java
+  - react
+  - typescript
+  - javascript
+  - sql
+  - llm
+  - rag
+  - mcp
+  - agent
+  - api
+  - git

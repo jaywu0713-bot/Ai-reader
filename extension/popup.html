@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Save to AI Radar</title>
+    <style>
+      body { font-family: -apple-system, sans-serif; width: 320px; padding: 12px; margin: 0; background: #f8fafc; color: #0f172a; }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      label { display: block; font-size: 11px; color: #475569; margin: 8px 0 4px; }
+      input, select, textarea { width: 100%; box-sizing: border-box; padding: 6px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
+      button { margin-top: 10px; width: 100%; padding: 8px; background: #1e40af; color: #fff; border: 0; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+      button:hover { background: #1e3a8a; }
+      .status { margin-top: 8px; font-size: 11px; color: #047857; }
+    </style>
+  </head>
+  <body>
+    <h1>Save to AI Radar</h1>
+    <label for="title">标题</label>
+    <input id="title" type="text" />
+    <label for="url">链接</label>
+    <input id="url" type="text" />
+    <label for="category">分类</label>
+    <select id="category">
+      <option value="learning">学习活动 (learning)</option>
+      <option value="company">公司动态 (company)</option>
+      <option value="media">新闻媒体 (media)</option>
+      <option value="community">AI 社区 (community)</option>
+      <option value="opensource">开源项目 (opensource)</option>
+      <option value="research">学术研究 (research)</option>
+      <option value="jobs">工作实习 (jobs)</option>
+    </select>
+    <label for="summary">个人备注 / 摘要</label>
+    <textarea id="summary" rows="3" placeholder="可选：记录为什么值得收藏..."></textarea>
+    <button id="exportBtn" type="button">导出 JSON 书签</button>
+    <div id="status" class="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

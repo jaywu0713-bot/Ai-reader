@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Save to AI Radar",
+  "version": "0.1.0",
+  "description": "一键收藏当前网页到 AI Radar 个人知识库（导出 JSON 后用 ai-radar import-json 入库）",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Save to AI Radar"
+  }
+}

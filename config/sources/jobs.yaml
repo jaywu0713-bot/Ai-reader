@@ -1,0 +1,73 @@
+sources:
+  - id: greenhouse-anthropic
+    name: Anthropic Jobs (Greenhouse API)
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/anthropic/jobs
+    homepage: https://www.anthropic.com/careers
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-scaleai
+    name: Scale AI Jobs (Greenhouse API)
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/scaleai/jobs
+    homepage: https://scale.com/careers
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: uci-career-pathways
+    name: UCI Division of Career Pathways
+    category: jobs
+    source_type: web_extract
+    url: https://career.uci.edu/
+    homepage: https://career.uci.edu/
+    credibility_tier: official
+    language: en
+    fetch_frequency: 12h
+    auth_required: sso
+    enabled: false
+    status: blocked
+    notes: "Phase 1 probe returned HTTP 403 WAF/anti-bot; keep disabled unless RSS/API found"
+
+  - id: uci-urop
+    name: UCI UROP (Undergraduate Research Opportunities)
+    category: jobs
+    source_type: web_extract
+    url: https://urop.uci.edu/
+    homepage: https://urop.uci.edu/
+    credibility_tier: official
+    language: en
+    fetch_frequency: 12h
+    status: verified
+    notes: "Phase 1 probe returned HTTP 200 public HTML (77708 text chars)"
+
+  - id: aiatuci
+    name: AI at UCI
+    category: jobs
+    source_type: web_extract
+    url: https://aiatuci.org/
+    homepage: https://aiatuci.org/
+    credibility_tier: community
+    language: en
+    fetch_frequency: 24h
+    enabled: false
+    status: candidate
+    notes: "Phase 1 probe failed DNS resolution (aiatuci.org); verify current club URL"
+
+  - id: gmail-job-alerts
+    name: Gmail Job Alerts (LinkedIn / Indeed / Handshake)
+    category: jobs
+    source_type: email_alert
+    credibility_tier: aggregator
+    language: en
+    fetch_frequency: 6h
+    auth_required: oauth
+    enabled: false
+    status: candidate
+    notes: "Phase 7 Gmail API integration; no direct web scraping"

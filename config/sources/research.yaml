@@ -1,0 +1,33 @@
+sources:
+  - id: arxiv-cs-ai
+    name: arXiv cs.AI Recent
+    category: research
+    source_type: rss
+    url: https://rss.arxiv.org/rss/cs.AI
+    homepage: https://arxiv.org/list/cs.AI/recent
+    credibility_tier: academic
+    language: en
+    fetch_frequency: 12h
+    status: verified
+
+  - id: arxiv-cs-lg
+    name: arXiv cs.LG Recent
+    category: research
+    source_type: rss
+    url: https://rss.arxiv.org/rss/cs.LG
+    homepage: https://arxiv.org/list/cs.LG/recent
+    credibility_tier: academic
+    language: en
+    fetch_frequency: 12h
+    status: verified
+
+  - id: hf-daily-papers
+    name: Hugging Face Daily Papers
+    category: research
+    source_type: official_api
+    url: https://huggingface.co/api/daily_papers
+    homepage: https://huggingface.co/papers
+    credibility_tier: academic
+    language: en
+    fetch_frequency: 12h
+    status: verified

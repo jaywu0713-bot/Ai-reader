@@ -1,0 +1,48 @@
+# Zero-cost rule-based pre-filtering rules (Phase 4)
+# Used to prioritize high-signal items before calling the LLM API.
+
+boost_keywords:
+  # Core AI / Engineering
+  - ai agent
+  - agentic
+  - llm
+  - rag
+  - mcp
+  - model context protocol
+  - claude
+  - gemini
+  - openai
+  - deepseek
+  - qwen
+  - ollama
+  - hugging face
+  - python
+  - typescript
+  - react
+  - api
+  - open source
+  - benchmark
+  # Career & Student Opportunities
+  - intern
+  - internship
+  - new grad
+  - junior
+  - entry level
+  - undergraduate
+  - urop
+  - uci
+  - irvine
+  - orange county
+  - los angeles
+  - hackathon
+  - research assistant
+
+noise_keywords:
+  - sponsored post
+  - webinar signup
+  - limited time discount
+  - black friday
+  - crypto airdrop
+  - casino
+
+min_prefilter_score: 0

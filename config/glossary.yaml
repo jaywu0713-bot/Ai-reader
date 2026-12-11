@@ -1,0 +1,150 @@
+# Static AI Glossary & Company/Person Context Map ($0, zero-hallucination)
+# Used by Web Dashboard to highlight terms inline with instant explanations.
+
+entries:
+  # --- Core Technical Concepts ---
+  - term: AI Agent
+    aliases: ["Agentic", "Agents", "智能体"]
+    kind: concept
+    summary: "不仅能聊天回答，还能自己规划步骤、调用工具（如查数据库、写代码、发邮件）并完成多步任务的 AI 系统。"
+    context: "当前 AI 应用落地的核心方向，也是初级开发者最容易切入的工程领域。"
+
+  - term: MCP
+    aliases: ["Model Context Protocol"]
+    kind: concept
+    summary: "Anthropic 开源的模型上下文协议，相当于 AI 连接外部工具和数据源的“USB-C 统一接口”。"
+    context: "解决了每个 AI 应用都要单独写一套工具对接代码的碎片化问题，生态增长极快。"
+
+  - term: RAG
+    aliases: ["Retrieval-Augmented Generation", "检索增强生成"]
+    kind: concept
+    summary: "先从你的本地文档或数据库里检索相关片段，再交给大模型结合这些真实资料作答的技术。"
+    context: "企业知识库和降低模型幻觉最常用的低成本方案。"
+
+  - term: LLM
+    aliases: ["Large Language Model", "大语言模型"]
+    kind: concept
+    summary: "基于海量文本训练、能够理解并生成人类语言与代码的深度学习模型（如 GPT、Claude、Gemini）。"
+    context: "现代生成式 AI 应用的底层引擎。"
+
+  - term: Reasoning Model
+    aliases: ["推理模型", "Chain-of-Thought", "CoT"]
+    kind: concept
+    summary: "在给出最终答案前，会先在内部“多想几步”、自我纠错的强化学习模型（如 o3、Claude Thinking、DeepSeek-R1）。"
+    context: "显著提升数学、编程和复杂架构设计准确率，但耗时和 Token 成本更高。"
+
+  - term: Open Weights
+    aliases: ["开源权重", "Open Source AI", "开源模型"]
+    kind: concept
+    summary: "把训练好的模型参数公开出来，允许开发者免费下载、本地部署或微调（如 Llama、Qwen、DeepSeek）。"
+    context: "让个人开发者和中小公司不必完全依赖昂贵的闭源 API。"
+
+  - term: Token
+    aliases: ["Tokens"]
+    kind: concept
+    summary: "大模型计费和阅读文本的基本单位（英文约 1 个词 = 1.3 个 Token，中文约 1 个字 = 1~2 个 Token）。"
+    context: "直接决定 API 账单成本与上下文窗口容量。"
+
+  - term: Fine-tuning
+    aliases: ["微调", "LoRA", "RLHF"]
+    kind: concept
+    summary: "在通用大模型基础上，用特定领域数据继续训练，让它更懂某个专业任务或说话风格。"
+    context: "工程上通常先试 Prompt 和 RAG，确有必要再做微调。"
+
+  - term: Benchmark
+    aliases: ["基准测试", "SWE-bench", "MMLU"]
+    kind: concept
+    summary: "用来给不同 AI 模型打分排名的标准化考试题库（例如 SWE-bench 专门测真实修 Bug 能力）。"
+    context: "厂商发布会常挑对自己有利的榜单宣传，看新闻时要留意测的是哪项能力。"
+
+  - term: Kubernetes
+    aliases: ["K8s"]
+    kind: concept
+    summary: "工业界最主流的容器编排系统，负责在大规模服务器上自动部署、扩缩容和管理应用。"
+    context: "AI 基础设施和后端工程岗位的高频加分技能。"
+
+  # --- Key Companies & Labs ---
+  - term: OpenAI
+    aliases: ["ChatGPT"]
+    kind: company
+    summary: "ChatGPT 与 GPT 系列模型的开发商，目前由微软深度投资支持，主打闭源前沿模型与消费级/企业级订阅。"
+    context: "商业化体量最大，常通过发布新能力挤压生态内中小创业公司。"
+
+  - term: Anthropic
+    aliases: ["Claude"]
+    kind: company
+    summary: "由前 OpenAI 核心成员创立的 AI 安全与大模型公司，核心产品是编程与长文本表现突出的 Claude 系列。"
+    context: "以代码能力（Claude Code）和 MCP 开放协议在开发者群体中口碑极高。"
+
+  - term: Google DeepMind
+    aliases: ["Gemini", "Google AI"]
+    kind: company
+    summary: "Google 合并旗下大脑与 DeepMind 后的核心 AI 研发部门，研发 Gemini 多模态模型与 AlphaFold 等科学 AI。"
+    context: "拥有自研 TPU 算力与搜索/Android 全生态分发优势。"
+
+  - term: Hugging Face
+    aliases: ["HF"]
+    kind: company
+    summary: "AI 界的“GitHub”，托管了全球绝大多数开源模型、数据集与在线 Demo（Spaces）。"
+    context: "找开源模型、Daily Papers 每日论文和学 AI 实战的必逛平台。"
+
+  - term: NVIDIA
+    aliases: ["英伟达", "CUDA"]
+    kind: company
+    summary: "全球 AI 算力芯片（GPU）的绝对霸主，凭借 CUDA 软件生态锁定了几乎所有大模型训练与推理基础设施。"
+    context: "无论哪家模型赢，NVIDIA 都是最稳的“卖铲人”。"
+
+  - term: DeepSeek
+    aliases: ["深度求索"]
+    kind: company
+    summary: "中国量化背景团队创办的 AI 实验室，以极致性价比和开源高性能推理模型（V3 / R1）震动全球。"
+    context: "证明了算法优化可以在受限算力下追平顶级闭源模型。"
+
+  - term: Qwen
+    aliases: ["通义千问", "Alibaba Cloud"]
+    kind: company
+    summary: "阿里云推出的通义千问开源大模型家族，在代码、数学和多语言生态中装机量极高。"
+    context: "本地 Ollama 部署和开源微调最常用的底座模型之一。"
+
+  - term: Ollama
+    aliases: []
+    kind: company
+    summary: "一款让你在 Mac/Windows/Linux 上用一行命令就能本地免费运行开源大模型的轻量工具。"
+    context: "处理个人隐私数据（如简历）时，用本地 Ollama 可实现 0 隐私外泄。"
+
+  - term: Scale AI
+    aliases: []
+    kind: company
+    summary: "专门为 OpenAI、Meta、Google 等大模型公司提供高质量人类标注数据与模型评测的服务商。"
+    context: "大模型进入后训练阶段后，高质量数据标注成为核心瓶颈。"
+
+  - term: Cursor
+    aliases: []
+    kind: company
+    summary: "基于 VS Code 深度改造的 AI 原生代码编辑器，能理解整个代码库并自动多文件修改。"
+    context: "AI Coding 赛道增长最快的现象级应用层产品之一。"
+
+  - term: TensorFlow
+    aliases: ["Keras", "PyTorch"]
+    kind: concept
+    summary: "Google 开源的深度学习框架（与 Meta 主导的 PyTorch 并列为两大主流 AI 开发底层框架）。"
+    context: "科研界目前偏爱 PyTorch，部分企业生产环境仍在维护 TensorFlow。"
+
+  # --- Key Figures ---
+  - term: Sam Altman
+    aliases: []
+    kind: person
+    summary: "OpenAI CEO，硅谷最具话题性的 AI 商业推手，主张用超大规模算力和闭源商业化加速实现 AGI。"
+    context: "他谈“算力短缺”或“AGI 即将到来”时，往往伴随巨额融资或基建合作诉求。"
+
+  - term: Dario Amodei
+    aliases: []
+    kind: person
+    summary: "Anthropic CEO，前 OpenAI 研究副总裁，强调 AI 安全对齐（Alignment）与企业级可靠性。"
+    context: "常通过呼吁安全监管和差异化企业定位与 OpenAI 竞争。"
+
+  - term: Yann LeCun
+    aliases: []
+    kind: person
+    summary: "图灵奖得主、Meta 首席 AI 科学家，长期公开质疑纯大语言模型能通向真正人类级智能（倡导世界模型）。"
+    context: "代表了学术派和开源阵营对当前 LLM 炒作的冷静反思声音。"

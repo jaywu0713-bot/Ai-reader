@@ -1,0 +1,34 @@
+sources:
+  - id: github-ai-repos
+    name: GitHub Trending AI Repositories (Search API)
+    category: opensource
+    source_type: official_api
+    url: https://api.github.com/search/repositories?q=topic:ai+stars:>500&sort=updated&per_page=10
+    homepage: https://github.com/topics/ai
+    credibility_tier: aggregator
+    language: en
+    fetch_frequency: 6h
+    status: verified
+    notes: "Use GITHUB_TOKEN in Phase 2 for 1000-5000 req/hr"
+
+  - id: huggingface-models
+    name: Hugging Face Top Models API
+    category: opensource
+    source_type: official_api
+    url: https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=10
+    homepage: https://huggingface.co/models
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: ollama-releases
+    name: Ollama GitHub Releases
+    category: opensource
+    source_type: rss
+    url: https://github.com/ollama/ollama/releases.atom
+    homepage: https://github.com/ollama/ollama/releases
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified

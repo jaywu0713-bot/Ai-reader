@@ -1,0 +1,16 @@
+{
+  "name": "AI Radar — 个人 AI 情报与职业发展台",
+  "short_name": "AI Radar",
+  "description": "每日 5-10 分钟高效掌握 AI 技术动态、开源项目、学术研究与实习机会",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E40AF",
+  "icons": [
+    {
+      "src": "/images/cat-company.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+sources:
+  - id: hackernews-top
+    name: Hacker News Top Stories
+    category: community
+    source_type: official_api
+    url: https://hacker-news.firebaseio.com/v0/topstories.json
+    homepage: https://news.ycombinator.com/
+    credibility_tier: community
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: devto-ai
+    name: Dev.to AI Tag
+    category: community
+    source_type: official_api
+    url: https://dev.to/api/articles?tag=ai&per_page=15
+    homepage: https://dev.to/t/ai
+    credibility_tier: community
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: bluesky-public-feed
+    name: Bluesky Public Actor Feed (Anthropic)
+    category: community
+    source_type: official_api
+    url: https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=anthropic.com&limit=10
+    homepage: https://bsky.app/
+    credibility_tier: community
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: simon-willison-blog
+    name: Simon Willison's Weblog
+    category: community
+    source_type: rss
+    url: https://simonwillison.net/atom/everything/
+    homepage: https://simonwillison.net/
+    credibility_tier: community
+    language: en
+    fetch_frequency: 4h
+    status: verified

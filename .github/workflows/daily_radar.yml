@@ -1,0 +1,44 @@
+name: Daily AI Radar
+
+# NOTE: GitHub disables `schedule` workflows on public repos after 60 days
+# with no new commits. Push a small update or re-enable in Actions tab if paused.
+on:
+  schedule:
+    # Off-peak minute (17) to avoid top-of-hour GitHub Actions congestion.
+    # 15:17 UTC = 07:17 PST / 08:17 PDT.
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+
+jobs:
+  collect-analyze-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install AI Radar
+        run: pip install -e .
+
+      - name: Collect and deduplicate sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ai-radar ingest --limit 10
+
+      - name: Analyze new items with Gemini
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: ai-radar analyze --limit 20 --batch-size 5
+
+      - name: Send Telegram daily brief
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: ai-radar brief --limit 8
+
+      - name: Export static JSON for Web Dashboard
+        run: ai-radar export --output web/public/data/radar.json

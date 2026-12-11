@@ -1,0 +1,56 @@
+sources:
+  - id: openai-news
+    name: OpenAI News
+    category: company
+    source_type: rss
+    url: https://openai.com/news/rss.xml
+    homepage: https://openai.com/news/
+    credibility_tier: official
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: deepmind-blog
+    name: Google DeepMind Blog
+    category: company
+    source_type: rss
+    url: https://deepmind.google/blog/rss.xml
+    homepage: https://deepmind.google/discover/blog/
+    credibility_tier: official
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: anthropic-news
+    name: Anthropic News
+    category: company
+    source_type: web_extract
+    url: https://www.anthropic.com/news
+    homepage: https://www.anthropic.com/news
+    credibility_tier: official
+    language: en
+    fetch_frequency: 4h
+    status: verified
+    notes: "No official RSS confirmed; probe HTML extractability"
+
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    category: company
+    source_type: rss
+    url: https://huggingface.co/blog/feed.xml
+    homepage: https://huggingface.co/blog
+    credibility_tier: official
+    language: en
+    fetch_frequency: 4h
+    status: verified
+
+  - id: nvidia-ai-blog
+    name: NVIDIA Blog
+    category: company
+    source_type: rss
+    url: https://blogs.nvidia.com/feed/
+    homepage: https://blogs.nvidia.com/
+    credibility_tier: official
+    language: en
+    fetch_frequency: 4h
+    status: verified
