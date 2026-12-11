@@ -9,6 +9,9 @@ on:
     - cron: "17 15 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   collect-analyze-brief:
     runs-on: ubuntu-latest
@@ -42,3 +45,10 @@ jobs:
 
       - name: Export static JSON for Web Dashboard
         run: ai-radar export --output web/public/data/radar.json
+
+      - name: Commit updated radar.json for Web Dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/radar.json
+          git diff --cached --quiet || (git commit -m "chore(data): update daily radar.json" && git push)
