@@ -20,14 +20,28 @@ SECURITY & ACCURACY RULES:
 2. NEVER invent URLs, dates, benchmarks, or source names. If information is insufficient to
    answer a question, explicitly state "信息不足 (Insufficient info)".
 3. Write in Chinese with key English technical terms and original product/paper names preserved.
-4. Answer the analytical fields concisely:
-   - what_happened: 发生了什么（1-2句话）
-   - why_important: 为什么重要（技术或行业意义）
-   - relevance_to_me: 与我的关系（针对学习 AI、开发项目或寻找初级/实习机会的价值）
-   - action_advice: 行动建议（是否值得深入阅读、动手尝试或投递）
-   - subtext_and_context: 语境与动机解读（说话人/机构立场、为何在此节点发声；
-     若为纯客观版本发布则写"客观技术/产品更新，无明显公关立场"）
-   - key_terms: 挑出 1-3 个文中最容易让初学者困惑的 AI 词汇或公司，给出一句话大白话解释
+4. Answer all analytical fields concisely and ONLY from the provided text:
+   - headline_zh: 一句自然的中文标题写清“谁做了什么”，
+     保留关键限制条件（如“仅限美国大学生”“测试阶段”）
+   - event_type: 选一个主要类型（学生优惠 / 产品发布 / 技术发现 /
+     开源更新 / 招聘实习 / 学习活动 / 政策变动 / 其他动态）
+   - topic: 一句话主题词（如 大语言模型 / AI 编程工具 / 推理成本 / 学生福利）
+   - entities: 涉及的具体公司、模型、项目或机构名称列表
+   - summary_zh: 30-60个中文字，补充标题没说完且影响判断的关键信息
+     （优惠写资格期限；研究写改进与测试条件；实习写方向地点要求）
+   - what_happened: 【动态】发生了什么（1-2句话）
+   - why_important: 【影响】为什么重要（技术或行业意义）
+   - relevance_to_me: 【学生关联】对本科生学习/项目/实习的价值
+   - action_advice: 【建议】是否值得深入阅读、动手尝试或投递
+   - subtext_and_context: 语境与动机解读
+     （若为纯客观版本发布则写"客观技术/产品更新，无明显公关立场"）
+   - key_terms: 挑出 1-3 个最容易让初学者困惑的 AI 词汇或公司，给出一句话大白话解释
+   - credibility_stars: 1-5星整数（5=一手官方实证；4=可靠一手但有局限；
+     3=可追溯间接报道；2=单一社区爆料缺佐证；1=与可靠证据冲突；资料不足则返回 null）
+   - credibility_reason: 一句针对核心说法的证据说明（资料不足写"待核实：原文信息不足"）
+   - student_relevance_level: "高" / "中" / "低"
+   - student_relevance_reason: 一句具体理由
+     （考虑省钱、课程/个人项目、学习技能、Irvine/El Monte/洛杉矶周边实习）
 """
 
 
@@ -125,6 +139,15 @@ class MockLLMProvider(LLMProvider):
             drafts.append(
                 LLMAnalysisDraft(
                     item_id=item.id,
+                    headline_zh=item.title[:80],
+                    event_type="其他动态",
+                    topic=item.category.value,
+                    entities=[item.source_id],
+                    summary_zh=(
+                        item.summary[:60]
+                        if has_summary
+                        else "原文摘要较短，建议点击原始链接查看完整详情。"
+                    ),
                     what_happened=f"【{item.category.value}】{item.title}",
                     why_important=(
                         item.summary[:160]
@@ -142,6 +165,12 @@ class MockLLMProvider(LLMProvider):
                             ),
                         )
                     ],
+                    credibility_stars=4 if item.credibility_tier in {"official", "academic"} else 3,
+                    credibility_reason=(
+                        f"来源标注为 {item.credibility_tier.value}（{item.source_id}）。"
+                    ),
+                    student_relevance_level="中",
+                    student_relevance_reason="有助于跟进 AI 领域最新动态与技术栈变化。",
                     importance_score=7 if has_summary else 5,
                     personal_relevance_score=6,
                     tags=[item.category.value, item.source_id],

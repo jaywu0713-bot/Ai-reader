@@ -8,7 +8,7 @@ import {
   Newspaper,
   type LucideIcon,
 } from "lucide-react";
-import type { SourceCategory } from "../types";
+import type { CredibilityTier, RadarItem, SourceCategory } from "../types";
 
 export interface CategoryMeta {
   id: SourceCategory;
@@ -16,9 +16,9 @@ export interface CategoryMeta {
   subtitle: string;
   image: string;
   icon: LucideIcon;
+  dotClass: string;
   stripClass: string;
   badgeClass: string;
-  activeCardClass: string;
   iconBgClass: string;
 }
 
@@ -29,10 +29,10 @@ export const CATEGORY_META: Record<SourceCategory, CategoryMeta> = {
     subtitle: "官方发布 · 模型与定价",
     image: "/images/cat-company.jpg",
     icon: Building2,
-    stripClass: "bg-blue-600",
-    badgeClass: "bg-blue-50 text-blue-800 border-blue-200",
-    activeCardClass: "border-blue-600 ring-2 ring-blue-600/20 bg-blue-50/40",
-    iconBgClass: "bg-blue-100 text-blue-700",
+    dotClass: "bg-sky-400",
+    stripClass: "bg-sky-400",
+    badgeClass: "bg-sky-500/15 text-sky-300 border-sky-400/30",
+    iconBgClass: "bg-sky-500/15 text-sky-300",
   },
   media: {
     id: "media",
@@ -40,10 +40,10 @@ export const CATEGORY_META: Record<SourceCategory, CategoryMeta> = {
     subtitle: "行业报道 · 深度解析",
     image: "/images/cat-media.jpg",
     icon: Newspaper,
-    stripClass: "bg-amber-500",
-    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
-    activeCardClass: "border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/40",
-    iconBgClass: "bg-amber-100 text-amber-700",
+    dotClass: "bg-amber-400",
+    stripClass: "bg-amber-400",
+    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-400/30",
+    iconBgClass: "bg-amber-500/15 text-amber-300",
   },
   community: {
     id: "community",
@@ -51,10 +51,10 @@ export const CATEGORY_META: Record<SourceCategory, CategoryMeta> = {
     subtitle: "HN / Dev.to · 开发者讨论",
     image: "/images/cat-community.jpg",
     icon: MessageSquare,
-    stripClass: "bg-violet-600",
-    badgeClass: "bg-violet-50 text-violet-800 border-violet-200",
-    activeCardClass: "border-violet-600 ring-2 ring-violet-600/20 bg-violet-50/40",
-    iconBgClass: "bg-violet-100 text-violet-700",
+    dotClass: "bg-violet-400",
+    stripClass: "bg-violet-400",
+    badgeClass: "bg-violet-500/15 text-violet-300 border-violet-400/30",
+    iconBgClass: "bg-violet-500/15 text-violet-300",
   },
   opensource: {
     id: "opensource",
@@ -62,10 +62,10 @@ export const CATEGORY_META: Record<SourceCategory, CategoryMeta> = {
     subtitle: "GitHub / HF · 工具与模型",
     image: "/images/cat-opensource.jpg",
     icon: GitBranch,
-    stripClass: "bg-emerald-600",
-    badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    activeCardClass: "border-emerald-600 ring-2 ring-emerald-600/20 bg-emerald-50/40",
-    iconBgClass: "bg-emerald-100 text-emerald-700",
+    dotClass: "bg-emerald-400",
+    stripClass: "bg-emerald-400",
+    badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
+    iconBgClass: "bg-emerald-500/15 text-emerald-300",
   },
   research: {
     id: "research",
@@ -73,10 +73,10 @@ export const CATEGORY_META: Record<SourceCategory, CategoryMeta> = {
     subtitle: "arXiv / Papers · 前沿论文",
     image: "/images/cat-research.jpg",
     icon: GraduationCap,
-    stripClass: "bg-indigo-600",
-    badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200",
-    activeCardClass: "border-indigo-600 ring-2 ring-indigo-600/20 bg-indigo-50/40",
-    iconBgClass: "bg-indigo-100 text-indigo-700",
+    dotClass: "bg-indigo-400",
+    stripClass: "bg-indigo-400",
+    badgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
+    iconBgClass: "bg-indigo-500/15 text-indigo-300",
   },
   jobs: {
     id: "jobs",
@@ -84,10 +84,10 @@ export const CATEGORY_META: Record<SourceCategory, CategoryMeta> = {
     subtitle: "实习 · 初级工程 / 科研",
     image: "/images/cat-jobs.jpg",
     icon: Briefcase,
-    stripClass: "bg-cyan-600",
-    badgeClass: "bg-cyan-50 text-cyan-800 border-cyan-200",
-    activeCardClass: "border-cyan-600 ring-2 ring-cyan-600/20 bg-cyan-50/40",
-    iconBgClass: "bg-cyan-100 text-cyan-700",
+    dotClass: "bg-cyan-400",
+    stripClass: "bg-cyan-400",
+    badgeClass: "bg-cyan-500/15 text-cyan-300 border-cyan-400/30",
+    iconBgClass: "bg-cyan-500/15 text-cyan-300",
   },
   learning: {
     id: "learning",
@@ -95,10 +95,10 @@ export const CATEGORY_META: Record<SourceCategory, CategoryMeta> = {
     subtitle: "课程 · 黑客松 · 福利",
     image: "/images/cat-learning.jpg",
     icon: Compass,
-    stripClass: "bg-rose-500",
-    badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
-    activeCardClass: "border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/40",
-    iconBgClass: "bg-rose-100 text-rose-700",
+    dotClass: "bg-rose-400",
+    stripClass: "bg-rose-400",
+    badgeClass: "bg-rose-500/15 text-rose-300 border-rose-400/30",
+    iconBgClass: "bg-rose-500/15 text-rose-300",
   },
 };
 
@@ -111,3 +111,52 @@ export const ALL_CATEGORIES: SourceCategory[] = [
   "jobs",
   "learning",
 ];
+
+export function getSourceRoleLabel(tier: CredibilityTier, category: SourceCategory): string {
+  if (category === "research" && tier === "academic") return "原始论文";
+  if (category === "opensource" && (tier === "official" || tier === "aggregator")) return "项目仓库";
+  if (tier === "official") return "官方公告";
+  if (tier === "academic") return "原始论文";
+  if (tier === "mainstream_media") return "媒体报道";
+  if (tier === "community") return "社区原帖";
+  if (tier === "aggregator") return "聚合来源";
+  return "待核实";
+}
+
+export function getActionLinkLabel(eventType: string | undefined, category: SourceCategory): string {
+  if (eventType === "学生优惠") return "查看优惠条款";
+  if (eventType === "招聘实习" || category === "jobs") return "申请岗位";
+  if (eventType === "学习活动") return "活动报名";
+  return "阅读原文";
+}
+
+export function getItemHeadline(item: RadarItem): string {
+  return item.analysis?.headline_zh?.trim() || item.title;
+}
+
+export function getItemSummary(item: RadarItem): string {
+  return (
+    item.analysis?.summary_zh?.trim() ||
+    item.analysis?.what_happened?.trim() ||
+    item.summary.trim()
+  );
+}
+
+export function getItemTypeTopicEntities(item: RadarItem): string {
+  const parts: string[] = [];
+  if (item.analysis?.event_type) parts.push(item.analysis.event_type);
+  if (item.analysis?.topic) parts.push(item.analysis.topic);
+  if (item.analysis?.entities && item.analysis.entities.length > 0) {
+    parts.push(item.analysis.entities.slice(0, 2).join(" / "));
+  }
+  if (parts.length === 0) {
+    parts.push(CATEGORY_META[item.category].label);
+    parts.push(item.source_id);
+  }
+  return parts.join(" · ");
+}
+
+export function renderStarsText(stars: number | null | undefined): string {
+  if (typeof stars !== "number" || stars < 1 || stars > 5) return "待核实";
+  return "★".repeat(stars) + "☆".repeat(5 - stars);
+}

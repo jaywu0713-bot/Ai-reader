@@ -4,27 +4,27 @@ import type { CredibilityTier, SourceCategory } from "../types";
 const TIER_META: Record<CredibilityTier, { label: string; className: string }> = {
   official: {
     label: "官方公告",
-    className: "bg-blue-50 text-blue-800 border-blue-200",
+    className: "bg-[#79DFC0]/12 text-[#79DFC0] border-[#79DFC0]/30",
   },
   academic: {
-    label: "学术研究",
-    className: "bg-indigo-50 text-indigo-800 border-indigo-200",
+    label: "原始论文",
+    className: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
   },
   mainstream_media: {
     label: "媒体报道",
-    className: "bg-slate-100 text-slate-700 border-slate-300",
+    className: "bg-white/5 text-[#B7BDB8] border-white/15",
   },
   community: {
-    label: "社区观点",
-    className: "bg-amber-50 text-amber-800 border-amber-200",
+    label: "社区原帖",
+    className: "bg-amber-500/15 text-amber-300 border-amber-400/30",
   },
   aggregator: {
     label: "聚合来源",
-    className: "bg-zinc-100 text-zinc-700 border-zinc-300",
+    className: "bg-white/5 text-[#B7BDB8] border-white/15",
   },
   unverified: {
-    label: "未证实",
-    className: "bg-rose-50 text-rose-800 border-rose-200",
+    label: "待核实",
+    className: "bg-rose-500/15 text-rose-300 border-rose-400/30",
   },
 };
 

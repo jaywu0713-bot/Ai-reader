@@ -177,12 +177,21 @@ class LLMAnalysisDraft(BaseModel):
     """Structured output returned by LLMProvider (never contains URLs or source names)."""
 
     item_id: str
+    headline_zh: str = ""
+    event_type: str = ""
+    topic: str = ""
+    entities: list[str] = Field(default_factory=list)
+    summary_zh: str = ""
     what_happened: str = Field(..., min_length=1)
     why_important: str = Field(..., min_length=1)
     relevance_to_me: str = Field(..., min_length=1)
     action_advice: str = Field(..., min_length=1)
     subtext_and_context: str = ""
     key_terms: list[KeyTermNote] = Field(default_factory=list)
+    credibility_stars: int | None = Field(default=None, ge=1, le=5)
+    credibility_reason: str = ""
+    student_relevance_level: str = ""  # "高" | "中" | "低"
+    student_relevance_reason: str = ""
     importance_score: int = Field(..., ge=1, le=10)
     personal_relevance_score: int = Field(..., ge=1, le=10)
     tags: list[str] = Field(default_factory=list)
@@ -203,12 +212,21 @@ class AnalyzedItem(BaseModel):
     credibility_tier: CredibilityTier
     source_label: str
     original_url: str
+    headline_zh: str = ""
+    event_type: str = ""
+    topic: str = ""
+    entities: list[str] = Field(default_factory=list)
+    summary_zh: str = ""
     what_happened: str
     why_important: str
     relevance_to_me: str
     action_advice: str
     subtext_and_context: str = ""
     key_terms: list[KeyTermNote] = Field(default_factory=list)
+    credibility_stars: int | None = Field(default=None, ge=1, le=5)
+    credibility_reason: str = ""
+    student_relevance_level: str = ""
+    student_relevance_reason: str = ""
     importance_score: int = Field(..., ge=1, le=10)
     personal_relevance_score: int = Field(..., ge=1, le=10)
     tags: list[str] = Field(default_factory=list)

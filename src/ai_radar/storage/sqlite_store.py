@@ -65,6 +65,15 @@ CREATE TABLE IF NOT EXISTS analyses (
     action_advice TEXT NOT NULL,
     subtext_and_context TEXT NOT NULL DEFAULT '',
     key_terms_json TEXT NOT NULL DEFAULT '[]',
+    headline_zh TEXT NOT NULL DEFAULT '',
+    event_type TEXT NOT NULL DEFAULT '',
+    topic TEXT NOT NULL DEFAULT '',
+    entities_json TEXT NOT NULL DEFAULT '[]',
+    summary_zh TEXT NOT NULL DEFAULT '',
+    credibility_stars INTEGER,
+    credibility_reason TEXT NOT NULL DEFAULT '',
+    student_relevance_level TEXT NOT NULL DEFAULT '',
+    student_relevance_reason TEXT NOT NULL DEFAULT '',
     importance_score INTEGER NOT NULL,
     personal_relevance_score INTEGER NOT NULL,
     tags_json TEXT NOT NULL DEFAULT '[]',
@@ -130,6 +139,19 @@ class SQLiteStorage(StorageBackend):
             self._conn.execute(
                 "ALTER TABLE analyses ADD COLUMN key_terms_json TEXT NOT NULL DEFAULT '[]'"
             )
+        for col, ddl in (
+            ("headline_zh", "TEXT NOT NULL DEFAULT ''"),
+            ("event_type", "TEXT NOT NULL DEFAULT ''"),
+            ("topic", "TEXT NOT NULL DEFAULT ''"),
+            ("entities_json", "TEXT NOT NULL DEFAULT '[]'"),
+            ("summary_zh", "TEXT NOT NULL DEFAULT ''"),
+            ("credibility_stars", "INTEGER"),
+            ("credibility_reason", "TEXT NOT NULL DEFAULT ''"),
+            ("student_relevance_level", "TEXT NOT NULL DEFAULT ''"),
+            ("student_relevance_reason", "TEXT NOT NULL DEFAULT ''"),
+        ):
+            if col not in anz_cols:
+                self._conn.execute(f"ALTER TABLE analyses ADD COLUMN {col} {ddl}")
         dig_cols = {
             row[1] for row in self._conn.execute("PRAGMA table_info(module_digests)").fetchall()
         }
@@ -332,8 +354,11 @@ class SQLiteStorage(StorageBackend):
             INSERT INTO analyses (
                 item_id, what_happened, why_important, relevance_to_me, action_advice,
                 subtext_and_context, key_terms_json,
+                headline_zh, event_type, topic, entities_json, summary_zh,
+                credibility_stars, credibility_reason,
+                student_relevance_level, student_relevance_reason,
                 importance_score, personal_relevance_score, tags_json, model_used, analyzed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(item_id) DO UPDATE SET
                 what_happened = excluded.what_happened,
                 why_important = excluded.why_important,
@@ -341,6 +366,15 @@ class SQLiteStorage(StorageBackend):
                 action_advice = excluded.action_advice,
                 subtext_and_context = excluded.subtext_and_context,
                 key_terms_json = excluded.key_terms_json,
+                headline_zh = excluded.headline_zh,
+                event_type = excluded.event_type,
+                topic = excluded.topic,
+                entities_json = excluded.entities_json,
+                summary_zh = excluded.summary_zh,
+                credibility_stars = excluded.credibility_stars,
+                credibility_reason = excluded.credibility_reason,
+                student_relevance_level = excluded.student_relevance_level,
+                student_relevance_reason = excluded.student_relevance_reason,
                 importance_score = excluded.importance_score,
                 personal_relevance_score = excluded.personal_relevance_score,
                 tags_json = excluded.tags_json,
@@ -356,6 +390,15 @@ class SQLiteStorage(StorageBackend):
                     a.action_advice,
                     a.subtext_and_context,
                     json.dumps([kt.model_dump() for kt in a.key_terms], ensure_ascii=False),
+                    a.headline_zh,
+                    a.event_type,
+                    a.topic,
+                    json.dumps(a.entities, ensure_ascii=False),
+                    a.summary_zh,
+                    a.credibility_stars,
+                    a.credibility_reason,
+                    a.student_relevance_level,
+                    a.student_relevance_reason,
                     a.importance_score,
                     a.personal_relevance_score,
                     json.dumps(a.tags, ensure_ascii=False),
@@ -399,6 +442,15 @@ class SQLiteStorage(StorageBackend):
                         KeyTermNote.model_validate(kt)
                         for kt in json.loads(row["key_terms_json"])
                     ],
+                    headline_zh=row["headline_zh"],
+                    event_type=row["event_type"],
+                    topic=row["topic"],
+                    entities=json.loads(row["entities_json"]),
+                    summary_zh=row["summary_zh"],
+                    credibility_stars=row["credibility_stars"],
+                    credibility_reason=row["credibility_reason"],
+                    student_relevance_level=row["student_relevance_level"],
+                    student_relevance_reason=row["student_relevance_reason"],
                     importance_score=row["importance_score"],
                     personal_relevance_score=row["personal_relevance_score"],
                     tags=json.loads(row["tags_json"]),

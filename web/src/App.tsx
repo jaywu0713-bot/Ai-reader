@@ -1,14 +1,36 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, Bot, ChevronDown, ChevronUp, Filter, Radar, Search } from "lucide-react";
+import {
+  Activity,
+  BookOpen,
+  Bot,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Filter,
+  GraduationCap,
+  Radar,
+  Search,
+} from "lucide-react";
 import { BriefChatDrawer } from "./components/BriefChatDrawer";
 import { DetailPanel } from "./components/DetailPanel";
 import { FeedCard } from "./components/FeedCard";
+import { GlossaryText } from "./components/GlossaryText";
 import { HealthView } from "./components/HealthView";
 import { ModuleDigestCard } from "./components/ModuleDigestCard";
 import { ModuleHub } from "./components/ModuleHub";
+import {
+  CATEGORY_META,
+  getActionLinkLabel,
+  getItemHeadline,
+  getItemSummary,
+  getItemTypeTopicEntities,
+  getSourceRoleLabel,
+  renderStarsText,
+} from "./config/categories";
 import { loadRadarData } from "./data/loader";
 import type {
   CredibilityTier,
+  GlossaryEntry,
   ModuleDigest,
   RadarItem,
   RadarPayload,
@@ -16,7 +38,7 @@ import type {
 } from "./types";
 
 type TabMode = "feed" | "health";
-type SortMode = "importance" | "relevance" | "recent";
+type SortMode = "recommended" | "recent";
 
 const READ_STORAGE_KEY = "ai_radar_read_ids_v1";
 
@@ -29,28 +51,241 @@ function loadReadIds(): Set<string> {
   }
 }
 
+function CoverStory({
+  item,
+  glossary,
+  onReadDetail,
+  onAskAI,
+}: {
+  item: RadarItem;
+  glossary: GlossaryEntry[];
+  onReadDetail: () => void;
+  onAskAI: () => void;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  useEffect(() => {
+    setImgFailed(false);
+  }, [item.id]);
+
+  const showImage = !imgFailed && Boolean(item.image_url);
+  const headline = getItemHeadline(item);
+  const summary = getItemSummary(item);
+  const typeTopic = getItemTypeTopicEntities(item);
+  const starsText = renderStarsText(item.analysis?.credibility_stars);
+  const sourceRole = getSourceRoleLabel(item.credibility_tier, item.category);
+  const ctaLabel = getActionLinkLabel(item.analysis?.event_type, item.category);
+  const studentLevel = item.analysis?.student_relevance_level;
+  const studentReason = item.analysis?.student_relevance_reason;
+
+  return (
+    <article className="bg-[#1B201E] border border-white/10 rounded-2xl overflow-hidden">
+      <div
+        className={`grid grid-cols-1 ${
+          showImage ? "lg:grid-cols-[1.22fr_1fr]" : ""
+        } items-stretch`}
+      >
+        {/* Left 55% Text Column (Always first on mobile too) */}
+        <div className="p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#79DFC0]">
+              <span className="uppercase tracking-wider">封面故事</span>
+              <span className="text-white/25">/</span>
+              <span className="text-[#B7BDB8]">{typeTopic}</span>
+            </div>
+
+            <h2 className="font-serif-editorial text-[30px] sm:text-[36px] lg:text-[46px] font-bold text-[#F3F1EA] leading-[1.16] tracking-tight break-words">
+              <GlossaryText text={headline} glossary={glossary} />
+            </h2>
+
+            {summary && (
+              <p className="text-sm sm:text-base text-[#B7BDB8] leading-relaxed max-w-2xl">
+                <GlossaryText text={summary} glossary={glossary} />
+              </p>
+            )}
+
+            {(studentLevel || studentReason) && (
+              <div className="flex items-start gap-2 text-xs sm:text-sm text-[#F3F1EA]/90 pt-1">
+                <GraduationCap className="w-4 h-4 text-[#79DFC0] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  <strong className="text-[#79DFC0] mr-1.5">
+                    学生关联 {studentLevel || ""}
+                  </strong>
+                  <span className="text-[#B7BDB8]">
+                    {studentReason || item.analysis?.relevance_to_me}
+                  </span>
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs font-mono text-[#B7BDB8] flex flex-wrap items-center gap-2">
+              <span className="text-[#79DFC0]">{starsText}</span>
+              <span>·</span>
+              <span>
+                {item.source_id} ({sourceRole})
+              </span>
+              {item.published_at && (
+                <>
+                  <span>·</span>
+                  <span>{new Date(item.published_at).toLocaleDateString("zh-CN")}</span>
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={onReadDetail}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-white/15 text-[#F3F1EA] hover:border-[#79DFC0]/60 hover:text-[#79DFC0] cursor-pointer transition-colors"
+              >
+                <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                读解析
+              </button>
+              <button
+                type="button"
+                onClick={onAskAI}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#79DFC0]/40 text-[#79DFC0] hover:bg-[#79DFC0]/10 cursor-pointer transition-colors"
+              >
+                <Bot className="w-3.5 h-3.5" aria-hidden="true" />
+                问 AI
+              </button>
+              <a
+                href={item.original_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#79DFC0] text-[#141716] hover:opacity-90 transition-opacity"
+              >
+                {ctaLabel}
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right 45% Cover Image (Hidden cleanly on missing/broken image) */}
+        {showImage && (
+          <div className="bg-[#141716] min-h-[220px] lg:min-h-[340px] border-t lg:border-t-0 lg:border-l border-white/10">
+            <img
+              src={item.image_url!}
+              alt={headline}
+              onLoad={(e) => {
+                if (e.currentTarget.naturalWidth < 20) setImgFailed(true);
+              }}
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function SecondaryStoryCard({
+  item,
+  glossary,
+  onReadDetail,
+  onAskAI,
+}: {
+  item: RadarItem;
+  glossary: GlossaryEntry[];
+  onReadDetail: () => void;
+  onAskAI: () => void;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const showImage = !imgFailed && Boolean(item.image_url);
+  const headline = getItemHeadline(item);
+  const summary = getItemSummary(item);
+  const starsText = renderStarsText(item.analysis?.credibility_stars);
+  const sourceRole = getSourceRoleLabel(item.credibility_tier, item.category);
+  const studentLevel = item.analysis?.student_relevance_level;
+
+  return (
+    <article className="bg-[#1B201E] border border-white/10 rounded-xl overflow-hidden flex flex-col">
+      {showImage && (
+        <div className="h-40 w-full bg-[#141716] border-b border-white/10 overflow-hidden">
+          <img
+            src={item.image_url!}
+            alt={headline}
+            loading="lazy"
+            onLoad={(e) => {
+              if (e.currentTarget.naturalWidth < 20) setImgFailed(true);
+            }}
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      )}
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#B7BDB8]">
+            <span className="text-[#79DFC0]">{CATEGORY_META[item.category].label}</span>
+            <span>{starsText}</span>
+          </div>
+          <h3 className="font-serif-editorial text-xl font-bold text-[#F3F1EA] leading-snug">
+            <GlossaryText text={headline} glossary={glossary} />
+          </h3>
+          {summary && (
+            <p className="text-xs text-[#B7BDB8] line-clamp-2 leading-relaxed">{summary}</p>
+          )}
+        </div>
+
+        <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="font-mono text-[11px] text-[#B7BDB8] truncate">
+            {studentLevel ? `学生:${studentLevel} · ` : ""}
+            {item.source_id} ({sourceRole})
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onReadDetail}
+              className="text-[#B7BDB8] hover:text-[#79DFC0] cursor-pointer"
+            >
+              读解析
+            </button>
+            <button
+              type="button"
+              onClick={onAskAI}
+              className="text-[#79DFC0] hover:underline cursor-pointer"
+            >
+              问 AI
+            </button>
+            <a
+              href={item.original_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`打开原文：${headline}`}
+              className="text-[#F3F1EA] hover:text-[#79DFC0]"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function App() {
   const [data, setData] = useState<RadarPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<TabMode>("feed");
   const [category, setCategory] = useState<SourceCategory | "all">("all");
-  const [showRawItems, setShowRawItems] = useState(false);
+  const [showArchive, setShowArchive] = useState(false);
   const [tier, setTier] = useState<CredibilityTier | "all">("all");
   const [eligibleJobsOnly, setEligibleJobsOnly] = useState(true);
-  const [sortBy, setSortBy] = useState<SortMode>("recent");
+  const [sortBy, setSortBy] = useState<SortMode>("recommended");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  const [detailItem, setDetailItem] = useState<RadarItem | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatFocusDigest, setChatFocusDigest] = useState<ModuleDigest | null>(null);
+  const [chatFocusItem, setChatFocusItem] = useState<RadarItem | null>(null);
   const [readIds, setReadIds] = useState<Set<string>>(() => loadReadIds());
 
   useEffect(() => {
     loadRadarData()
-      .then((payload) => {
-        setData(payload);
-        setSelectedId(payload.items[0]?.id ?? null);
-      })
+      .then((payload) => setData(payload))
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : "无法加载数据");
       });
@@ -64,30 +299,58 @@ export default function App() {
       try {
         localStorage.setItem(READ_STORAGE_KEY, JSON.stringify([...next]));
       } catch {
-        // ignore storage quota issues
+        // ignore
       }
       return next;
     });
   };
 
-  const visibleDigests = useMemo(() => {
-    const all = data?.module_digests ?? [];
-    if (category === "all") return all;
-    return all.filter((d) => d.category === category);
-  }, [data, category]);
-
-  const filteredItems = useMemo(() => {
+  // Deduplicated curated stream for Cover Story / Category feed
+  const curatedItems = useMemo(() => {
     if (!data) return [];
-    const q = query.trim().toLowerCase();
-    const list = data.items.filter((item) => {
-      if (category !== "all" && item.category !== category) return false;
-      if (tier !== "all" && item.credibility_tier !== tier) return false;
+    const seen = new Set<string>();
+    const unique: RadarItem[] = [];
+    for (const item of data.items) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      if (category !== "all" && item.category !== category) continue;
       if (
         category === "jobs" &&
         eligibleJobsOnly &&
         item.job_match &&
         !item.job_match.eligible
       ) {
+        continue;
+      }
+      unique.push(item);
+    }
+
+    return unique.sort((a, b) => {
+      if (sortBy === "recommended") {
+        const aHas = a.analysis ? 1 : 0;
+        const bHas = b.analysis ? 1 : 0;
+        if (bHas !== aHas) return bHas - aHas;
+        const sa = (a.analysis?.importance_score ?? 0) + (a.analysis?.personal_relevance_score ?? 0);
+        const sb = (b.analysis?.importance_score ?? 0) + (b.analysis?.personal_relevance_score ?? 0);
+        if (sb !== sa) return sb - sa;
+        const aRich = (a.published_at ? 2 : 0) + (a.summary ? 1 : 0);
+        const bRich = (b.published_at ? 2 : 0) + (b.summary ? 1 : 0);
+        if (bRich !== aRich) return bRich - aRich;
+      }
+      const ta = new Date(a.published_at ?? a.collected_at).getTime();
+      const tb = new Date(b.published_at ?? b.collected_at).getTime();
+      return tb - ta;
+    });
+  }, [data, category, eligibleJobsOnly, sortBy]);
+
+  // Archive search/filter list
+  const archiveItems = useMemo(() => {
+    if (!data) return [];
+    const q = query.trim().toLowerCase();
+    return data.items.filter((item) => {
+      if (category !== "all" && item.category !== category) return false;
+      if (tier !== "all" && item.credibility_tier !== tier) return false;
+      if (category === "jobs" && eligibleJobsOnly && item.job_match && !item.job_match.eligible) {
         return false;
       }
       if (q) {
@@ -96,32 +359,12 @@ export default function App() {
       }
       return true;
     });
+  }, [data, category, tier, eligibleJobsOnly, query]);
 
-    return [...list].sort((a, b) => {
-      if (sortBy === "importance") {
-        const sa = a.analysis?.importance_score ?? 0;
-        const sb = b.analysis?.importance_score ?? 0;
-        if (sb !== sa) return sb - sa;
-      } else if (sortBy === "relevance") {
-        const sa = a.analysis?.personal_relevance_score ?? 0;
-        const sb = b.analysis?.personal_relevance_score ?? 0;
-        if (sb !== sa) return sb - sa;
-      }
-      const ta = new Date(a.published_at ?? a.collected_at).getTime();
-      const tb = new Date(b.published_at ?? b.collected_at).getTime();
-      return tb - ta;
-    });
-  }, [data, category, tier, eligibleJobsOnly, query, sortBy]);
-
-  const selectedItem: RadarItem | null = useMemo(() => {
-    if (!data) return null;
-    return (
-      filteredItems.find((i) => i.id === selectedId) ??
-      data.items.find((i) => i.id === selectedId) ??
-      filteredItems[0] ??
-      null
-    );
-  }, [data, filteredItems, selectedId]);
+  const activeCategoryDigest = useMemo(() => {
+    if (category === "all" || !data?.module_digests) return null;
+    return data.module_digests.find((d) => d.category === category) ?? null;
+  }, [data, category]);
 
   const okSourcesCount = useMemo(
     () => data?.source_health.filter((s) => s.status === "ok").length ?? 0,
@@ -131,8 +374,8 @@ export default function App() {
   if (error) {
     return (
       <main className="max-w-4xl mx-auto p-6">
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-4 text-sm">
-          数据加载失败：{error}。
+        <div className="bg-rose-500/10 border border-rose-400/30 text-rose-200 rounded-xl p-4 text-sm">
+          数据加载失败：{error}
         </div>
       </main>
     );
@@ -140,59 +383,63 @@ export default function App() {
 
   if (!data) {
     return (
-      <main className="max-w-7xl mx-auto p-6 text-sm text-slate-500">
-        正在加载 AI Radar 板块综述...
+      <main className="max-w-7xl mx-auto p-6 text-sm text-[#B7BDB8]">
+        正在加载 AI Radar 封面情报...
       </main>
     );
   }
 
   const glossary = data.glossary ?? [];
+  const briefDate = new Date(data.generated_at).toLocaleDateString("zh-CN");
+  const coverStory = category === "all" ? curatedItems[0] : undefined;
+  const secondaryStories = category === "all" ? curatedItems.slice(1, 3) : [];
+  const compactListItems =
+    category === "all" ? curatedItems.slice(3, 18) : curatedItems.slice(0, 20);
+
+  const openDetail = (item: RadarItem) => {
+    setDetailItem(item);
+    markAsRead(item.id);
+  };
+
+  const openAskItem = (item: RadarItem) => {
+    setChatFocusItem(item);
+    setChatFocusDigest(null);
+    setChatOpen(true);
+  };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
-      {/* Top Navigation & KPI Strip */}
-      <header className="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div className="min-h-screen bg-[#141716] text-[#F3F1EA]">
+      {/* Top Magazine Header */}
+      <header className="bg-[#141716]/95 backdrop-blur-xs border-b border-white/10 sticky top-0 z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-800 to-indigo-700 text-white flex items-center justify-center shadow-xs">
-              <Radar className="w-4.5 h-4.5" aria-hidden="true" />
+            <div className="w-8 h-8 rounded-lg bg-[#79DFC0]/15 border border-[#79DFC0]/40 text-[#79DFC0] flex items-center justify-center">
+              <Radar className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-slate-900 leading-tight">AI Radar</h1>
-              <p className="text-xs text-slate-500">
-                7 大板块每日 AI 短篇综述 · 点击虚线词条可看大白话解释
+              <div className="flex items-center gap-2.5">
+                <h1 className="text-base font-bold tracking-tight text-[#F3F1EA]">AI Radar</h1>
+                <span className="text-[11px] font-mono text-[#B7BDB8]">{briefDate}</span>
+              </div>
+              <p className="text-[11px] font-mono text-[#B7BDB8]/80">
+                综述 {data.module_digests?.length ?? 0}/7 · 收录 {data.stats.total_items} · 信源{" "}
+                {okSourcesCount}/{data.source_health.length}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-5 text-xs">
-            <div className="hidden md:flex items-center gap-4 font-mono text-slate-600">
-              <span>
-                板块综述{" "}
-                <strong className="text-blue-800">{data.module_digests?.length ?? 0}/7</strong>
-              </span>
-              <span>
-                原始收录 <strong className="text-slate-900">{data.stats.total_items}</strong>
-              </span>
-              <span>
-                信源正常{" "}
-                <strong className="text-emerald-700">
-                  {okSourcesCount}/{data.source_health.length}
-                </strong>
-              </span>
-            </div>
-
+          <div className="flex items-center gap-2.5">
             <nav
               aria-label="视图切换"
-              className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100/80"
+              className="inline-flex rounded-lg border border-white/10 p-0.5 bg-[#1B201E]"
             >
               <button
                 type="button"
                 onClick={() => setTab("feed")}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-blue-700 ${
+                className={`px-3 py-1 text-xs font-medium rounded-md cursor-pointer transition-colors ${
                   tab === "feed"
-                    ? "bg-white text-blue-800 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#79DFC0]/15 text-[#79DFC0]"
+                    : "text-[#B7BDB8] hover:text-[#F3F1EA]"
                 }`}
               >
                 板块综述
@@ -200,10 +447,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setTab("health")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-blue-700 ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md cursor-pointer transition-colors ${
                   tab === "health"
-                    ? "bg-white text-blue-800 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#79DFC0]/15 text-[#79DFC0]"
+                    : "text-[#B7BDB8] hover:text-[#F3F1EA]"
                 }`}
               >
                 <Activity className="w-3.5 h-3.5" aria-hidden="true" />
@@ -214,10 +461,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                setChatFocusDigest(null);
+                setChatFocusItem(null);
+                setChatFocusDigest(activeCategoryDigest);
                 setChatOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-800 text-white hover:bg-blue-900 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#79DFC0] text-[#141716] hover:opacity-90 cursor-pointer transition-opacity"
             >
               <Bot className="w-3.5 h-3.5" aria-hidden="true" />
               AI 问简报
@@ -226,12 +474,12 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
         {tab === "health" ? (
           <HealthView entries={data.source_health} />
         ) : (
           <>
-            {/* 7-Module Bento Navigation Hub */}
+            {/* Compact Category Bar */}
             <ModuleHub
               activeCategory={category}
               onSelect={setCategory}
@@ -239,132 +487,213 @@ export default function App() {
               byCategory={data.stats.by_category}
             />
 
-            {/* Primary View: Per-Module AI Short-Essay Digests */}
-            <section aria-label="每日板块短篇解析" className="space-y-3">
-              {visibleDigests.length === 0 ? (
-                <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-500">
-                  暂无板块短篇解析，请运行 <code className="font-mono">ai-radar digest</code> 生成。
-                </div>
-              ) : (
-                <div
-                  className={`grid gap-4 ${
-                    visibleDigests.length === 1
-                      ? "grid-cols-1"
-                      : "grid-cols-1 lg:grid-cols-2"
-                  }`}
-                >
-                  {visibleDigests.map((digest) => (
-                    <ModuleDigestCard
-                      key={`${digest.category}-${digest.digest_date}`}
-                      digest={digest}
-                      glossary={glossary}
-                      onSelectCategory={() => setCategory(digest.category)}
-                      onAskAI={(d) => {
-                        setChatFocusDigest(d);
-                        setChatOpen(true);
-                      }}
-                    />
-                  ))}
-                </div>
-              )}
-            </section>
+            {/* Category View: Show Module Digest First */}
+            {category !== "all" && activeCategoryDigest && (
+              <ModuleDigestCard
+                digest={activeCategoryDigest}
+                glossary={glossary}
+                onAskAI={(d) => {
+                  setChatFocusItem(null);
+                  setChatFocusDigest(d);
+                  setChatOpen(true);
+                }}
+              />
+            )}
 
-            {/* Collapsible Raw Collected Archive */}
-            <section aria-label="原始收录条目" className="pt-2 border-t border-slate-200 space-y-3">
+            {/* Cover Story Homepage Layout */}
+            {category === "all" && coverStory && (
+              <CoverStory
+                item={coverStory}
+                glossary={glossary}
+                onReadDetail={() => openDetail(coverStory)}
+                onAskAI={() => openAskItem(coverStory)}
+              />
+            )}
+
+            {category === "all" && secondaryStories.length > 0 && (
+              <section
+                aria-label="次要故事"
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
+                {secondaryStories.map((item) => (
+                  <SecondaryStoryCard
+                    key={item.id}
+                    item={item}
+                    glossary={glossary}
+                    onReadDetail={() => openDetail(item)}
+                    onAskAI={() => openAskItem(item)}
+                  />
+                ))}
+              </section>
+            )}
+
+            {/* Compact Event List */}
+            {compactListItems.length > 0 && (
+              <section aria-label="情报速览列表" className="bg-[#1B201E] border border-white/10 rounded-xl overflow-hidden">
+                <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between text-xs text-[#B7BDB8]">
+                  <span className="font-semibold text-[#F3F1EA]">
+                    {category === "all"
+                      ? "更多具体动态"
+                      : `${CATEGORY_META[category].label}具体事件`}
+                  </span>
+                  {category === "jobs" && (
+                    <label className="inline-flex items-center gap-1.5 text-[#79DFC0] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={eligibleJobsOnly}
+                        onChange={(e) => setEligibleJobsOnly(e.target.checked)}
+                      />
+                      <span>仅看实习/新手 &amp; 洛杉矶周边</span>
+                    </label>
+                  )}
+                </div>
+                <ul className="divide-y divide-white/10">
+                  {compactListItems.map((item) => {
+                    const headline = getItemHeadline(item);
+                    const starsText = renderStarsText(item.analysis?.credibility_stars);
+                    const studentLvl = item.analysis?.student_relevance_level;
+                    const eventType =
+                      item.analysis?.event_type || CATEGORY_META[item.category].label;
+                    const cta = getActionLinkLabel(item.analysis?.event_type, item.category);
+                    const isRead = readIds.has(item.id);
+
+                    return (
+                      <li
+                        key={item.id}
+                        className="px-4 py-3 hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => openDetail(item)}
+                          className="text-left min-w-0 flex-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#79DFC0] rounded"
+                        >
+                          <div className="flex items-center gap-2">
+                            {!isRead && (
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-[#79DFC0] shrink-0"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span
+                              className={`text-sm font-medium leading-snug ${
+                                isRead ? "text-[#B7BDB8]" : "text-[#F3F1EA]"
+                              }`}
+                            >
+                              {headline}
+                            </span>
+                          </div>
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#B7BDB8]">
+                            <span>{eventType}</span>
+                            <span>·</span>
+                            <span className="text-[#79DFC0]">{starsText}</span>
+                            {studentLvl && (
+                              <>
+                                <span>·</span>
+                                <span>学生:{studentLvl}</span>
+                              </>
+                            )}
+                            <span>·</span>
+                            <span>{item.source_id}</span>
+                          </div>
+                        </button>
+
+                        <div className="flex items-center gap-3 shrink-0 text-xs">
+                          <button
+                            type="button"
+                            onClick={() => openDetail(item)}
+                            className="text-[#B7BDB8] hover:text-[#79DFC0] cursor-pointer"
+                          >
+                            详情/依据
+                          </button>
+                          <a
+                            href={item.original_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#79DFC0] hover:underline"
+                          >
+                            {cta}
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {/* Collapsible Raw Archive */}
+            <section aria-label="原始收录归档" className="pt-2 border-t border-white/10 space-y-3">
               <button
                 type="button"
-                onClick={() => setShowRawItems((v) => !v)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700"
+                onClick={() => setShowArchive((v) => !v)}
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#B7BDB8] bg-[#1B201E] border border-white/10 rounded-lg hover:text-[#F3F1EA] hover:border-white/25 cursor-pointer transition-colors"
               >
-                {showRawItems ? (
+                {showArchive ? (
                   <ChevronUp className="w-4 h-4" aria-hidden="true" />
                 ) : (
                   <ChevronDown className="w-4 h-4" aria-hidden="true" />
                 )}
                 <span>
-                  {showRawItems ? "收起原始收录条目" : "展开查看原始收录条目"}（
-                  {filteredItems.length} 条）
+                  {showArchive ? "收起原始收录归档" : "展开查看全部原始收录归档"}（
+                  {archiveItems.length} 条）
                 </span>
               </button>
 
-              {showRawItems && (
+              {showArchive && (
                 <div className="space-y-4">
-                  <div className="bg-white border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+                  <div className="bg-[#1B201E] border border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
                     <div className="relative flex-1 min-w-[220px]">
                       <Search
-                        className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                        className="w-4 h-4 text-[#B7BDB8] absolute left-3 top-1/2 -translate-y-1/2"
                         aria-hidden="true"
                       />
                       <input
                         type="search"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="在原始条目中搜索标题、关键词、来源..."
-                        aria-label="搜索原始条目"
-                        className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                        placeholder="搜索全部原始收录（标题、摘要、来源）..."
+                        aria-label="搜索原始收录"
+                        className="w-full pl-9 pr-3 py-1.5 text-sm border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] placeholder-[#B7BDB8]/60 focus:outline-none focus:ring-2 focus:ring-[#79DFC0]"
                       />
                     </div>
-
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <Filter className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+                      <Filter className="w-3.5 h-3.5 text-[#B7BDB8]" aria-hidden="true" />
                       <select
                         aria-label="按可信度筛选"
                         value={tier}
                         onChange={(e) => setTier(e.target.value as CredibilityTier | "all")}
-                        className="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer"
+                        className="px-2.5 py-1.5 border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] cursor-pointer"
                       >
-                        <option value="all">全部可信度</option>
+                        <option value="all">全部来源角色</option>
                         <option value="official">官方公告</option>
-                        <option value="academic">学术研究</option>
+                        <option value="academic">原始论文</option>
                         <option value="mainstream_media">媒体报道</option>
-                        <option value="community">社区观点</option>
+                        <option value="community">社区原帖</option>
                         <option value="aggregator">聚合来源</option>
                       </select>
-
                       <select
                         aria-label="排序方式"
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as SortMode)}
-                        className="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer"
+                        className="px-2.5 py-1.5 border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] cursor-pointer"
                       >
-                        <option value="recent">按最新发布排序</option>
-                        <option value="importance">按重要性排序</option>
-                        <option value="relevance">按相关性排序</option>
+                        <option value="recommended">推荐优先</option>
+                        <option value="recent">最新发布</option>
                       </select>
-
-                      {category === "jobs" && (
-                        <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-emerald-200 rounded-lg bg-emerald-50/70 text-emerald-900 cursor-pointer select-none">
-                          <input
-                            type="checkbox"
-                            checked={eligibleJobsOnly}
-                            onChange={(e) => setEligibleJobsOnly(e.target.checked)}
-                            className="rounded border-emerald-300 text-emerald-700"
-                          />
-                          <span>仅看实习/新手 &amp; 洛杉矶周边</span>
-                        </label>
-                      )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                    <div className="lg:col-span-7 space-y-2.5">
-                      {filteredItems.map((item) => (
-                        <FeedCard
-                          key={item.id}
-                          item={item}
-                          isSelected={selectedItem?.id === item.id}
-                          isRead={readIds.has(item.id)}
-                          onSelect={() => {
-                            setSelectedId(item.id);
-                            markAsRead(item.id);
-                            setMobileDetailOpen(true);
-                          }}
-                        />
-                      ))}
-                    </div>
-                    <aside className="hidden lg:block lg:col-span-5 sticky top-20">
-                      <DetailPanel item={selectedItem} glossary={glossary} />
-                    </aside>
+                  <div className="space-y-2.5">
+                    {archiveItems.map((item) => (
+                      <FeedCard
+                        key={item.id}
+                        item={item}
+                        isSelected={detailItem?.id === item.id}
+                        isRead={readIds.has(item.id)}
+                        onSelect={() => openDetail(item)}
+                      />
+                    ))}
                   </div>
                 </div>
               )}
@@ -373,13 +702,24 @@ export default function App() {
         )}
       </main>
 
-      {mobileDetailOpen && selectedItem && (
-        <div className="lg:hidden fixed inset-0 z-30 bg-slate-900/40 flex items-end sm:items-center justify-center p-3">
-          <div className="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-xl shadow-xl">
+      {/* Event Detail Modal / Drawer (works seamlessly on Desktop & Mobile) */}
+      {detailItem && (
+        <div
+          className="fixed inset-0 z-30 bg-black/70 flex items-end sm:items-center justify-center p-3"
+          onClick={() => setDetailItem(null)}
+        >
+          <div
+            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <DetailPanel
-              item={selectedItem}
+              item={detailItem}
               glossary={glossary}
-              onClose={() => setMobileDetailOpen(false)}
+              onClose={() => setDetailItem(null)}
+              onAskAI={(item) => {
+                setDetailItem(null);
+                openAskItem(item);
+              }}
             />
           </div>
         </div>
@@ -390,6 +730,7 @@ export default function App() {
         onClose={() => setChatOpen(false)}
         digests={data.module_digests ?? []}
         focusedDigest={chatFocusDigest}
+        focusedItem={chatFocusItem}
       />
     </div>
   );

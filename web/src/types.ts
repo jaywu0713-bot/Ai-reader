@@ -35,12 +35,21 @@ export interface GlossaryEntry {
 }
 
 export interface ItemAnalysis {
+  headline_zh?: string;
+  event_type?: string;
+  topic?: string;
+  entities?: string[];
+  summary_zh?: string;
   what_happened: string;
   why_important: string;
   relevance_to_me: string;
   action_advice: string;
   subtext_and_context?: string;
   key_terms?: KeyTermNote[];
+  credibility_stars?: number | null;
+  credibility_reason?: string;
+  student_relevance_level?: "高" | "中" | "低" | "";
+  student_relevance_reason?: string;
   importance_score: number;
   personal_relevance_score: number;
   tags: string[];

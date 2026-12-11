@@ -31,6 +31,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ai-radar ingest --limit 10
 
+      - name: Analyze top individual events with Gemini
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: ai-radar analyze --limit 21 --batch-size 7
+
       - name: Generate per-module AI short-essay digests
         env:
           LLM_PROVIDER: gemini

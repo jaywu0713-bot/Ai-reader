@@ -1,6 +1,14 @@
-import { BookOpen, ExternalLink, MessageCircleQuestion, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Bot, ExternalLink, GraduationCap, ShieldCheck, Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { CATEGORY_META } from "../config/categories";
+import {
+  CATEGORY_META,
+  getActionLinkLabel,
+  getItemHeadline,
+  getItemSummary,
+  getItemTypeTopicEntities,
+  getSourceRoleLabel,
+  renderStarsText,
+} from "../config/categories";
 import type { GlossaryEntry, RadarItem } from "../types";
 import { CategoryBadge, CredibilityBadge } from "./Badge";
 import { GlossaryText } from "./GlossaryText";
@@ -9,26 +17,10 @@ interface DetailPanelProps {
   item: RadarItem | null;
   glossary: GlossaryEntry[];
   onClose?: () => void;
+  onAskAI?: (item: RadarItem) => void;
 }
 
-function ScoreBar({ label, score, barClass }: { label: string; score: number; barClass: string }) {
-  return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between text-xs">
-        <span className="text-slate-600 font-medium">{label}</span>
-        <span className="font-mono font-semibold text-slate-900">{score}/10</span>
-      </div>
-      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-        <div
-          className={`h-full rounded-full transition-all duration-300 ${barClass}`}
-          style={{ width: `${Math.min(100, Math.max(0, score * 10))}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
-export function DetailPanel({ item, glossary, onClose }: DetailPanelProps) {
+export function DetailPanel({ item, glossary, onClose, onAskAI }: DetailPanelProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
@@ -37,157 +29,187 @@ export function DetailPanel({ item, glossary, onClose }: DetailPanelProps) {
 
   if (!item) {
     return (
-      <div className="bg-white border border-slate-200 rounded-xl p-6 text-slate-500 text-sm">
-        点击左侧任意一条情报，查看完整的 6 问结构化解析与原始出处。
+      <div className="bg-[#1B201E] border border-white/10 rounded-xl p-6 text-[#B7BDB8] text-sm">
+        点击任意情报卡，查看完整摘要、可信度依据、学生关联与全部原始来源。
       </div>
     );
   }
 
   const meta = CATEGORY_META[item.category];
-  const heroImage = !imgFailed && item.image_url ? item.image_url : meta.image;
+  const showImage = !imgFailed && Boolean(item.image_url);
+  const headline = getItemHeadline(item);
+  const shortSummary = getItemSummary(item);
+  const typeTopic = getItemTypeTopicEntities(item);
+  const stars = item.analysis?.credibility_stars;
+  const starsText = renderStarsText(stars);
+  const credibilityReason = item.analysis?.credibility_reason?.trim();
+  const studentLevel = item.analysis?.student_relevance_level?.trim();
+  const studentReason = item.analysis?.student_relevance_reason?.trim();
+  const sourceRole = getSourceRoleLabel(item.credibility_tier, item.category);
+  const ctaLabel = getActionLinkLabel(item.analysis?.event_type, item.category);
 
   return (
     <article
       aria-label="情报详情"
-      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs"
+      className="bg-[#1B201E] border border-white/10 rounded-xl overflow-hidden text-[#F3F1EA]"
     >
-      {/* Hero Cover Image */}
-      <div className="relative h-40 w-full bg-slate-100 overflow-hidden">
-        <img
-          src={heroImage}
-          alt={item.title}
-          onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <CategoryBadge category={item.category} />
-            <CredibilityBadge tier={item.credibility_tier} />
-          </div>
+      {showImage && (
+        <div className="relative h-44 w-full bg-[#141716] overflow-hidden border-b border-white/10">
+          <img
+            src={item.image_url!}
+            alt={headline}
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover"
+          />
           {onClose && (
             <button
               type="button"
               onClick={onClose}
               aria-label="关闭详情"
-              className="lg:hidden p-1.5 rounded-full bg-white/90 text-slate-700 hover:bg-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-700"
+              className="absolute top-3 right-3 p-1.5 rounded-full bg-[#141716]/85 text-[#F3F1EA] hover:bg-[#141716] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#79DFC0]"
             >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
-        <div className="absolute bottom-3 left-4 right-4 text-white">
-          <p className="text-[11px] font-mono text-slate-200">
-            {item.source_id}
+      )}
+
+      <div className="p-5 space-y-4">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <CategoryBadge category={item.category} />
+            <CredibilityBadge tier={item.credibility_tier} />
+          </div>
+          <div className="flex items-center gap-2">
+            {onAskAI && (
+              <button
+                type="button"
+                onClick={() => onAskAI(item)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-[#79DFC0]/40 text-[#79DFC0] hover:bg-[#79DFC0]/10 cursor-pointer"
+              >
+                <Bot className="w-3.5 h-3.5" aria-hidden="true" />
+                问 AI
+              </button>
+            )}
+            {!showImage && onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="关闭详情"
+                className="p-1.5 rounded-md text-[#B7BDB8] hover:bg-white/10 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-mono text-[#79DFC0]">{typeTopic}</p>
+          <h2 className="mt-1 font-serif-editorial text-xl font-bold text-[#F3F1EA] leading-snug">
+            <GlossaryText text={headline} glossary={glossary} />
+          </h2>
+          {headline !== item.title && (
+            <p className="mt-1 text-xs text-[#B7BDB8]">{item.title}</p>
+          )}
+          <p className="mt-1.5 text-xs font-mono text-[#B7BDB8]">
+            {item.source_id} · {sourceRole}
             {item.published_at
-              ? ` · ${new Date(item.published_at).toLocaleString("zh-CN")}`
+              ? ` · ${new Date(item.published_at).toLocaleDateString("zh-CN")}`
               : ""}
           </p>
         </div>
-      </div>
 
-      <div className="p-5 space-y-5">
-        <h2 className="text-base font-bold text-slate-900 leading-snug">
-          <GlossaryText text={item.title} glossary={glossary} />
-        </h2>
-
-        {glossary.length > 0 && (
-          <p className="text-[11px] text-slate-500 flex items-center gap-1">
-            <BookOpen className="w-3.5 h-3.5 text-blue-600 shrink-0" aria-hidden="true" />
-            <span>带蓝色虚线下划线的 AI 词汇/公司可直接点击查看通俗解释</span>
+        {/* Short summary */}
+        {shortSummary && (
+          <p className="text-sm text-[#F3F1EA]/90 leading-relaxed border-t border-white/10 pt-3">
+            <GlossaryText text={shortSummary} glossary={glossary} />
           </p>
         )}
 
-        {item.analysis ? (
-          <>
-            <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-              <ScoreBar
-                label="行业重要度"
-                score={item.analysis.importance_score}
-                barClass="bg-amber-500"
-              />
-              <ScoreBar
-                label="个人相关性"
-                score={item.analysis.personal_relevance_score}
-                barClass="bg-blue-700"
-              />
+        {/* Credibility & Student Relevance Evidence */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-3 rounded-lg bg-[#141716] border border-white/10 space-y-1">
+            <div className="font-semibold text-[#F3F1EA] flex items-center justify-between">
+              <span>可信程度</span>
+              <span className="font-mono text-[#79DFC0]">{starsText}</span>
             </div>
+            <p className="text-[#B7BDB8] leading-relaxed">
+              {credibilityReason || "待核实：暂无额外人工或模型证据说明。"}
+            </p>
+          </div>
 
-            <dl className="space-y-3 text-sm">
-              <div className="p-3 rounded-lg bg-slate-50/70 border border-slate-100">
-                <dt className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
-                  1. 发生了什么
-                </dt>
-                <dd className="mt-1 text-slate-700 leading-relaxed">
-                  <GlossaryText text={item.analysis.what_happened} glossary={glossary} />
-                </dd>
-              </div>
-              <div className="p-3 rounded-lg bg-slate-50/70 border border-slate-100">
-                <dt className="text-xs font-semibold text-slate-800">2. 为什么重要</dt>
-                <dd className="mt-1 text-slate-700 leading-relaxed">
-                  <GlossaryText text={item.analysis.why_important} glossary={glossary} />
-                </dd>
-              </div>
-              <div className="p-3 rounded-lg bg-slate-50/70 border border-slate-100">
-                <dt className="text-xs font-semibold text-slate-800">3. 与我的关系</dt>
-                <dd className="mt-1 text-slate-700 leading-relaxed">
-                  <GlossaryText text={item.analysis.relevance_to_me} glossary={glossary} />
-                </dd>
-              </div>
-              <div className="p-3 rounded-lg bg-blue-50/50 border border-blue-100">
-                <dt className="text-xs font-semibold text-blue-900">4. 行动建议</dt>
-                <dd className="mt-1 text-slate-700 leading-relaxed">
-                  <GlossaryText text={item.analysis.action_advice} glossary={glossary} />
-                </dd>
-              </div>
-              {item.analysis.subtext_and_context && (
-                <div className="p-3 rounded-lg bg-amber-50/60 border border-amber-200/80">
-                  <dt className="text-xs font-semibold text-amber-900 flex items-center gap-1.5">
-                    <MessageCircleQuestion className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
-                    语境与动机解读（为什么这么说）
-                  </dt>
-                  <dd className="mt-1 text-slate-700 leading-relaxed">
-                    <GlossaryText text={item.analysis.subtext_and_context} glossary={glossary} />
-                  </dd>
-                </div>
-              )}
-            </dl>
+          <div className="p-3 rounded-lg bg-[#141716] border border-white/10 space-y-1">
+            <div className="font-semibold text-[#F3F1EA] flex items-center justify-between">
+              <span className="inline-flex items-center gap-1">
+                <GraduationCap className="w-3.5 h-3.5 text-[#79DFC0]" aria-hidden="true" />
+                学生关联度
+              </span>
+              <span className="font-mono text-[#79DFC0]">
+                {studentLevel || "待评估"}
+              </span>
+            </div>
+            <p className="text-[#B7BDB8] leading-relaxed">
+              {studentReason ||
+                item.analysis?.relevance_to_me ||
+                "未提供具体学生关联说明，可点击原文核对。"}
+            </p>
+          </div>
+        </div>
 
-            {item.analysis.key_terms && item.analysis.key_terms.length > 0 && (
-              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80 space-y-2">
-                <div className="text-xs font-semibold text-slate-800">本条关键生词速解</div>
-                <ul className="space-y-1.5 text-xs text-slate-700">
-                  {item.analysis.key_terms.map((kt) => (
-                    <li key={kt.term}>
-                      <strong className="text-slate-900">{kt.term}</strong>：{kt.explanation}
-                    </li>
-                  ))}
-                </ul>
+        {/* Existing Dynamic / Impact / Advice + Subtext */}
+        {item.analysis && (
+          <dl className="space-y-2.5 text-xs border-t border-white/10 pt-3">
+            <div>
+              <dt className="font-semibold text-[#79DFC0] flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                动态
+              </dt>
+              <dd className="mt-0.5 text-[#F3F1EA]/90 leading-relaxed">
+                <GlossaryText text={item.analysis.what_happened} glossary={glossary} />
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-amber-300">影响</dt>
+              <dd className="mt-0.5 text-[#F3F1EA]/90 leading-relaxed">
+                <GlossaryText text={item.analysis.why_important} glossary={glossary} />
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-sky-300">建议</dt>
+              <dd className="mt-0.5 text-[#F3F1EA]/90 leading-relaxed">
+                <GlossaryText text={item.analysis.action_advice} glossary={glossary} />
+              </dd>
+            </div>
+            {item.analysis.subtext_and_context && (
+              <div className="p-2.5 rounded-lg bg-[#141716] border border-white/10">
+                <dt className="font-semibold text-[#F3F1EA]">语境与背景</dt>
+                <dd className="mt-0.5 text-[#B7BDB8] leading-relaxed">
+                  <GlossaryText text={item.analysis.subtext_and_context} glossary={glossary} />
+                </dd>
               </div>
             )}
-          </>
-        ) : (
-          <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/70 space-y-1.5 text-sm">
-            <p className="text-xs font-medium text-slate-500">
-              尚未经过 AI 解析（原始清洗摘要）
-            </p>
-            <p className="text-slate-700 leading-relaxed">
-              {item.summary ? (
-                <GlossaryText text={item.summary} glossary={glossary} />
-              ) : (
-                "该条目暂无正文摘要，请点击下方原始链接查看详情。"
-              )}
-            </p>
-          </div>
+          </dl>
         )}
 
-        <div className="border-t border-slate-100 pt-4 space-y-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-            <ShieldCheck className="w-4 h-4 text-blue-700" aria-hidden="true" />
-            <span>5. 信息来自哪里 &amp; 6. 原始链接</span>
+        {/* Original Links & Sources */}
+        <div className="border-t border-white/10 pt-3 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F1EA]">
+              <ShieldCheck className="w-4 h-4 text-[#79DFC0]" aria-hidden="true" />
+              原文与全部来源（{meta.label}）
+            </span>
+            <a
+              href={item.original_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-[#79DFC0] text-[#141716] hover:opacity-90 transition-opacity"
+            >
+              {ctaLabel}
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
           </div>
-          <ul className="space-y-1.5">
+          <ul className="space-y-1">
             {(item.related_sources.length > 0
               ? item.related_sources
               : [
@@ -203,10 +225,10 @@ export function DetailPanel({ item, glossary, onClose }: DetailPanelProps) {
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-blue-700 hover:text-blue-900 hover:underline break-all focus:outline-none focus:ring-2 focus:ring-blue-700 rounded"
+                  className="inline-flex items-center gap-1.5 text-[#79DFC0] hover:underline break-all"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="font-mono text-slate-600">[{ref.source_id}]</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-[#B7BDB8]">[{ref.source_id}]</span>
                   <span>{ref.url}</span>
                 </a>
               </li>

@@ -1,7 +1,7 @@
 import { Bot, RotateCcw, Send, Settings, X } from "lucide-react";
 import { useState } from "react";
-import { CATEGORY_META } from "../config/categories";
-import type { ModuleDigest } from "../types";
+import { CATEGORY_META, getItemHeadline, getItemSummary } from "../config/categories";
+import type { ModuleDigest, RadarItem } from "../types";
 
 type ProviderKind = "gemini" | "openai" | "ollama";
 
@@ -40,32 +40,70 @@ interface BriefChatDrawerProps {
   onClose: () => void;
   digests: ModuleDigest[];
   focusedDigest: ModuleDigest | null;
+  focusedItem: RadarItem | null;
 }
 
-function buildContextPrompt(digests: ModuleDigest[], focused: ModuleDigest | null): string {
-  const target = focused ? [focused] : digests;
-  const blocks = target.map((d) => {
-    const label = CATEGORY_META[d.category]?.label ?? d.category;
-    const links = d.citations.map((c) => `- ${c.title} (${c.url})`).join("\n");
-    return (
-      `[${label}] ${d.headline}\n` +
-      `动态: ${d.dynamic_summary ?? ""}\n` +
-      `影响: ${d.impact_summary ?? ""}\n` +
-      `建议: ${d.action_advice ?? ""}\n` +
-      `学生关联: ${d.student_relevance ?? ""}\n` +
-      `深度解析: ${d.deep_analysis || d.short_essay}\n` +
-      `链接:\n${links}`
-    );
-  });
+function buildContextPrompt(
+  digests: ModuleDigest[],
+  focusedDigest: ModuleDigest | null,
+  focusedItem: RadarItem | null
+): string {
+  let body = "";
+  if (focusedItem) {
+    const label = CATEGORY_META[focusedItem.category]?.label ?? focusedItem.category;
+    const sources = (
+      focusedItem.related_sources.length > 0
+        ? focusedItem.related_sources
+        : [
+            {
+              source_id: focusedItem.source_id,
+              url: focusedItem.original_url,
+              credibility_tier: focusedItem.credibility_tier,
+            },
+          ]
+    )
+      .map((s) => `- [${s.source_id}] ${s.url}`)
+      .join("\n");
+    body =
+      `【当前聚焦事件 · ${label}】${getItemHeadline(focusedItem)}\n` +
+      `原始标题: ${focusedItem.title}\n` +
+      `摘要: ${getItemSummary(focusedItem)}\n` +
+      `动态: ${focusedItem.analysis?.what_happened ?? ""}\n` +
+      `影响: ${focusedItem.analysis?.why_important ?? ""}\n` +
+      `建议: ${focusedItem.analysis?.action_advice ?? ""}\n` +
+      `可信度: ${focusedItem.analysis?.credibility_stars ?? "待核实"} (${
+        focusedItem.analysis?.credibility_reason ?? ""
+      })\n` +
+      `学生关联: ${focusedItem.analysis?.student_relevance_level ?? ""} (${
+        focusedItem.analysis?.student_relevance_reason ?? ""
+      })\n` +
+      `来源链接:\n${sources}`;
+  } else {
+    const target = focusedDigest ? [focusedDigest] : digests;
+    body = target
+      .map((d) => {
+        const label = CATEGORY_META[d.category]?.label ?? d.category;
+        const links = d.citations.map((c) => `- ${c.title} (${c.url})`).join("\n");
+        return (
+          `[${label}] ${d.headline}\n` +
+          `动态: ${d.dynamic_summary ?? ""}\n` +
+          `影响: ${d.impact_summary ?? ""}\n` +
+          `建议: ${d.action_advice ?? ""}\n` +
+          `学生关联: ${d.student_relevance ?? ""}\n` +
+          `深度解析: ${d.deep_analysis || d.short_essay}\n` +
+          `链接:\n${links}`
+        );
+      })
+      .join("\n\n---\n\n");
+  }
+
   return (
-    "你是 AI Radar 的随身技术导师与阅读伙伴。用户是正在学习 AI 的计算机本科生/初学者，" +
-    "请用自然、友好、通俗易懂的聊天语气（多用生活化类比，少用官腔）进行多轮对话：\n" +
-    "1. **新闻事实与链接**：严格以以下今日简报为准，绝不编造简报之外的新闻或 URL。\n" +
-    "2. **概念科普与历史对比**：当用户让你“讲讲这两个东西”、“我是技术小白”或“这和以前有什么不同”时，" +
-    "请结合前几轮对话上下文，主动调用你的通用技术知识，把底层原理、前因后果、和过去方案的区别讲透。\n" +
-    "3. 回答简洁有重点，需要引用新闻时附上对应链接。\n\n" +
-    "【今日简报内容】\n" +
-    blocks.join("\n\n---\n\n")
+    "你是 AI Radar 的随身技术导师与阅读伙伴。用户是正在学习 AI 并寻找实习的大学生，" +
+    "请用自然、友好、通俗易懂的聊天语气进行多轮对话：\n" +
+    "1. **新闻事实与链接**：严格以以下简报/事件内容为准，绝不编造不存在的新闻或 URL。\n" +
+    "2. **概念科普与对比**：当用户让你科普概念、讲前因后果或与以前方案对比时，结合前几轮上下文通俗讲解。\n" +
+    "3. 需要引用时附上对应原始链接。\n\n" +
+    body
   );
 }
 
@@ -74,7 +112,6 @@ async function callUserLLM(
   systemContext: string,
   history: ChatMessage[]
 ): Promise<string> {
-  // Keep last 12 turns to stay fast and token-efficient
   const recentHistory = history.slice(-12);
 
   if (cfg.provider === "gemini") {
@@ -95,9 +132,7 @@ async function callUserLLM(
         })),
       }),
     });
-    if (!resp.ok) {
-      throw new Error(`Gemini API 错误 (HTTP ${resp.status})`);
-    }
+    if (!resp.ok) throw new Error(`Gemini API 错误 (HTTP ${resp.status})`);
     const data = (await resp.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };
@@ -115,9 +150,7 @@ async function callUserLLM(
         messages: [{ role: "system", content: systemContext }, ...recentHistory],
       }),
     });
-    if (!resp.ok) {
-      throw new Error(`Ollama 错误 (HTTP ${resp.status})，请确认本地 Ollama 已启动并允许跨域。`);
-    }
+    if (!resp.ok) throw new Error(`Ollama 错误 (HTTP ${resp.status})`);
     const data = (await resp.json()) as { message?: { content?: string } };
     return data.message?.content ?? "未返回内容。";
   }
@@ -137,9 +170,7 @@ async function callUserLLM(
       messages: [{ role: "system", content: systemContext }, ...recentHistory],
     }),
   });
-  if (!resp.ok) {
-    throw new Error(`OpenAI 兼容接口错误 (HTTP ${resp.status})`);
-  }
+  if (!resp.ok) throw new Error(`OpenAI 兼容接口错误 (HTTP ${resp.status})`);
   const data = (await resp.json()) as {
     choices?: Array<{ message?: { content?: string } }>;
   };
@@ -151,6 +182,7 @@ export function BriefChatDrawer({
   onClose,
   digests,
   focusedDigest,
+  focusedItem,
 }: BriefChatDrawerProps) {
   const [config, setConfig] = useState<BYOKConfig>(() => loadConfig());
   const [showSettings, setShowSettings] = useState(() => !loadConfig().apiKey);
@@ -177,7 +209,7 @@ export function BriefChatDrawer({
     setMessages(nextHistory);
     setLoading(true);
     try {
-      const ctx = buildContextPrompt(digests, focusedDigest);
+      const ctx = buildContextPrompt(digests, focusedDigest, focusedItem);
       const reply = await callUserLLM(config, ctx, nextHistory);
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
     } catch (err: unknown) {
@@ -188,32 +220,34 @@ export function BriefChatDrawer({
     }
   };
 
-  const scopeLabel = focusedDigest
-    ? `当前聚焦：${CATEGORY_META[focusedDigest.category].label}`
-    : `全部 ${digests.length} 个板块今日简报`;
+  const scopeLabel = focusedItem
+    ? `当前事件：${getItemHeadline(focusedItem).slice(0, 26)}...`
+    : focusedDigest
+      ? `当前板块：${CATEGORY_META[focusedDigest.category].label}`
+      : `全部 ${digests.length} 个板块今日简报`;
 
   return (
-    <div className="fixed inset-0 z-40 bg-slate-900/40 flex justify-end">
+    <div className="fixed inset-0 z-40 bg-black/60 flex justify-end">
       <section
         aria-label="AI 问简报助手"
-        className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-slate-200"
+        className="w-full max-w-md bg-[#1B201E] text-[#F3F1EA] h-full flex flex-col shadow-2xl border-l border-white/10"
       >
-        <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Bot className="w-4.5 h-4.5 text-blue-700" aria-hidden="true" />
-            <div>
-              <h2 className="text-sm font-bold text-slate-900">AI 问简报（多轮随身导师）</h2>
-              <p className="text-[11px] text-slate-500">{scopeLabel}</p>
+        <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+          <div className="flex items-center gap-2 min-w-0">
+            <Bot className="w-4.5 h-4.5 text-[#79DFC0] shrink-0" aria-hidden="true" />
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold text-[#F3F1EA]">AI 问简报（多轮随身导师）</h2>
+              <p className="text-[11px] text-[#B7BDB8] truncate">{scopeLabel}</p>
             </div>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             {messages.length > 0 && (
               <button
                 type="button"
                 onClick={() => setMessages([])}
                 title="清空对话"
                 aria-label="清空对话"
-                className="p-1.5 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-md text-[#B7BDB8] hover:bg-white/10 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -222,7 +256,7 @@ export function BriefChatDrawer({
               type="button"
               onClick={() => setShowSettings((s) => !s)}
               aria-label="模型设置"
-              className="p-1.5 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="p-1.5 rounded-md text-[#B7BDB8] hover:bg-white/10 cursor-pointer"
             >
               <Settings className="w-4 h-4" />
             </button>
@@ -230,7 +264,7 @@ export function BriefChatDrawer({
               type="button"
               onClick={onClose}
               aria-label="关闭问答"
-              className="p-1.5 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="p-1.5 rounded-md text-[#B7BDB8] hover:bg-white/10 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -238,13 +272,13 @@ export function BriefChatDrawer({
         </div>
 
         {showSettings && (
-          <div className="p-4 bg-slate-50 border-b border-slate-200 space-y-2.5 text-xs">
-            <p className="text-[11px] text-slate-600">
+          <div className="p-4 bg-[#141716] border-b border-white/10 space-y-2.5 text-xs">
+            <p className="text-[11px] text-[#B7BDB8]">
               密钥仅保存在你自己的浏览器本地（localStorage），绝不上传服务器。
             </p>
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1">
-                <span className="text-slate-600 font-medium">模型提供方</span>
+                <span className="text-[#B7BDB8] font-medium">模型提供方</span>
                 <select
                   value={config.provider}
                   onChange={(e) => {
@@ -259,7 +293,7 @@ export function BriefChatDrawer({
                       p === "ollama" ? "http://localhost:11434" : "https://api.openai.com/v1";
                     saveConfig({ ...config, provider: p, model: defaultModel, baseUrl: defaultBase });
                   }}
-                  className="w-full px-2 py-1.5 border border-slate-200 rounded bg-white"
+                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA]"
                 >
                   <option value="gemini">Google Gemini</option>
                   <option value="openai">OpenAI 兼容 (DeepSeek/OpenRouter)</option>
@@ -267,35 +301,35 @@ export function BriefChatDrawer({
                 </select>
               </label>
               <label className="space-y-1">
-                <span className="text-slate-600 font-medium">模型名</span>
+                <span className="text-[#B7BDB8] font-medium">模型名</span>
                 <input
                   type="text"
                   value={config.model}
                   onChange={(e) => saveConfig({ ...config, model: e.target.value })}
-                  className="w-full px-2 py-1.5 border border-slate-200 rounded bg-white font-mono"
+                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA] font-mono"
                 />
               </label>
             </div>
             {config.provider !== "gemini" && (
               <label className="block space-y-1">
-                <span className="text-slate-600 font-medium">API Base URL</span>
+                <span className="text-[#B7BDB8] font-medium">API Base URL</span>
                 <input
                   type="text"
                   value={config.baseUrl}
                   onChange={(e) => saveConfig({ ...config, baseUrl: e.target.value })}
-                  className="w-full px-2 py-1.5 border border-slate-200 rounded bg-white font-mono"
+                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA] font-mono"
                 />
               </label>
             )}
             {config.provider !== "ollama" && (
               <label className="block space-y-1">
-                <span className="text-slate-600 font-medium">你的 API Key</span>
+                <span className="text-[#B7BDB8] font-medium">你的 API Key</span>
                 <input
                   type="password"
                   value={config.apiKey}
                   placeholder="粘贴你的 API Key..."
                   onChange={(e) => saveConfig({ ...config, apiKey: e.target.value })}
-                  className="w-full px-2 py-1.5 border border-slate-200 rounded bg-white font-mono"
+                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA] font-mono"
                 />
               </label>
             )}
@@ -305,17 +339,17 @@ export function BriefChatDrawer({
         <div className="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
           {messages.length === 0 && (
             <div className="space-y-2">
-              <p className="text-xs text-slate-500">支持连续多轮追问！你可以点击下面问题或自由提问：</p>
+              <p className="text-xs text-[#B7BDB8]">支持连续多轮追问！你可以点击下面问题或自由提问：</p>
               {[
-                "今天最值得关注的技术变化是什么？",
-                "哪条消息最适合我写进实习简历或 GitHub 项目？",
-                "用大白话给我讲讲今天最难懂的技术概念和背景",
+                "用大白话给我讲讲这件事的前因后果",
+                "这和学生学习、项目或实习有什么关系？",
+                "这个消息的依据有多可靠，还需要注意什么？",
               ].map((q) => (
                 <button
                   key={q}
                   type="button"
                   onClick={() => handleSend(q)}
-                  className="block w-full text-left px-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-slate-700 cursor-pointer transition-colors"
+                  className="block w-full text-left px-3 py-2 text-xs rounded-lg border border-white/10 bg-[#141716] hover:border-[#79DFC0]/50 text-[#F3F1EA] cursor-pointer transition-colors"
                 >
                   {q}
                 </button>
@@ -328,15 +362,15 @@ export function BriefChatDrawer({
               key={idx}
               className={`p-3 rounded-xl text-xs leading-relaxed whitespace-pre-wrap ${
                 m.role === "user"
-                  ? "bg-blue-800 text-white ml-8"
-                  : "bg-slate-100 text-slate-800 mr-6"
+                  ? "bg-[#79DFC0] text-[#141716] font-medium ml-8"
+                  : "bg-[#141716] text-[#F3F1EA] border border-white/10 mr-6"
               }`}
             >
               {m.content}
             </div>
           ))}
 
-          {loading && <p className="text-xs text-slate-400">正在思考中...</p>}
+          {loading && <p className="text-xs text-[#B7BDB8]">正在思考中...</p>}
         </div>
 
         <form
@@ -344,20 +378,20 @@ export function BriefChatDrawer({
             e.preventDefault();
             handleSend();
           }}
-          className="p-3 border-t border-slate-200 flex gap-2"
+          className="p-3 border-t border-white/10 flex gap-2"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="针对当前简报提问或连续追问..."
-            className="flex-1 px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700"
+            placeholder="针对当前内容提问或连续追问..."
+            className="flex-1 px-3 py-2 text-sm border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] placeholder-[#B7BDB8]/60 focus:outline-none focus:ring-2 focus:ring-[#79DFC0]"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
             aria-label="发送问题"
-            className="px-3.5 py-2 rounded-lg bg-blue-800 text-white hover:bg-blue-900 disabled:opacity-40 cursor-pointer"
+            className="px-3.5 py-2 rounded-lg bg-[#79DFC0] text-[#141716] font-semibold hover:opacity-90 disabled:opacity-40 cursor-pointer"
           >
             <Send className="w-4 h-4" />
           </button>

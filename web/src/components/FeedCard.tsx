@@ -1,6 +1,6 @@
 import { ExternalLink, MapPin, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { CATEGORY_META } from "../config/categories";
+import { CATEGORY_META, getItemHeadline, getItemSummary, renderStarsText } from "../config/categories";
 import type { RadarItem } from "../types";
 import { CategoryBadge, CredibilityBadge } from "./Badge";
 
@@ -14,7 +14,7 @@ interface FeedCardProps {
 export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) {
   const meta = CATEGORY_META[item.category];
   const [imgFailed, setImgFailed] = useState(false);
-  const displayImg = !imgFailed && item.image_url ? item.image_url : meta.image;
+  const showThumb = !imgFailed && Boolean(item.image_url);
 
   const locationHint =
     item.category === "jobs" && item.summary.startsWith("Location:")
@@ -32,50 +32,46 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
           onSelect();
         }
       }}
-      className={`group relative overflow-hidden bg-white border rounded-xl p-3.5 pl-4 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-700 ${
+      className={`group relative overflow-hidden bg-[#1B201E] border rounded-xl p-3.5 pl-4 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#79DFC0] ${
         isSelected
-          ? "border-blue-700 ring-2 ring-blue-700/15 shadow-xs"
-          : "border-slate-200 hover:border-slate-300"
+          ? "border-[#79DFC0] ring-1 ring-[#79DFC0]/40"
+          : "border-white/10 hover:border-white/25"
       }`}
     >
-      {/* Left category color bar */}
       <span
         aria-hidden="true"
         className={`absolute left-0 top-0 bottom-0 w-1 ${meta.stripClass}`}
       />
 
       <div className="flex gap-3.5 items-start">
-        {/* Thumbnail */}
-        <div className="hidden sm:block w-24 h-20 shrink-0 rounded-lg overflow-hidden bg-slate-100 border border-slate-200/80">
-          <img
-            src={displayImg}
-            alt={item.title}
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
+        {showThumb && (
+          <div className="hidden sm:block w-24 h-20 shrink-0 rounded-lg overflow-hidden bg-[#141716] border border-white/10">
+            <img
+              src={item.image_url!}
+              alt={item.title}
+              loading="lazy"
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
 
-        {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {!isRead && (
-                <span
-                  title="未读"
-                  className="w-2 h-2 rounded-full bg-blue-600 shrink-0"
-                />
+                <span title="未读" className="w-2 h-2 rounded-full bg-[#79DFC0] shrink-0" />
               )}
               <CategoryBadge category={item.category} />
               <CredibilityBadge tier={item.credibility_tier} />
-              {item.analysis && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-mono font-semibold rounded bg-amber-50 text-amber-800 border border-amber-200">
+              {item.analysis?.credibility_stars && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-mono rounded bg-white/5 text-[#79DFC0] border border-white/10">
                   <Sparkles className="w-3 h-3" aria-hidden="true" />
-                  {item.analysis.importance_score}/10
+                  {renderStarsText(item.analysis.credibility_stars)}
                 </span>
               )}
               {locationHint && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] rounded bg-cyan-50 text-cyan-800 border border-cyan-200">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
                   <MapPin className="w-3 h-3" aria-hidden="true" />
                   {locationHint}
                 </span>
@@ -84,12 +80,12 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
                 <span
                   className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border ${
                     item.job_match.eligible
-                      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                      : "bg-slate-100 text-slate-600 border-slate-200"
+                      ? "bg-[#79DFC0]/15 text-[#79DFC0] border-[#79DFC0]/30"
+                      : "bg-white/5 text-[#B7BDB8] border-white/10"
                   }`}
                 >
                   {item.job_match.eligible
-                    ? `实习/新手适配 ${item.job_match.match_score}%`
+                    ? `实习适配 ${item.job_match.match_score}%`
                     : item.job_match.location_fit === "too_far"
                       ? "地点偏远"
                       : "非实习/高门槛"}
@@ -103,7 +99,7 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               aria-label={`打开原始链接：${item.title}`}
-              className="p-1 text-slate-400 hover:text-blue-700 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700 shrink-0"
+              className="p-1 text-[#B7BDB8] hover:text-[#79DFC0] rounded transition-colors shrink-0"
             >
               <ExternalLink className="w-4 h-4" />
             </a>
@@ -111,18 +107,17 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
 
           <h3
             className={`mt-1.5 text-sm font-semibold leading-snug ${
-              isRead ? "text-slate-600" : "text-slate-900"
+              isRead ? "text-[#B7BDB8]" : "text-[#F3F1EA]"
             }`}
           >
-            {item.title}
+            {getItemHeadline(item)}
           </h3>
 
-          <p className="mt-1 text-xs text-slate-600 line-clamp-2 leading-relaxed">
-            {item.analysis?.what_happened ??
-              (item.summary || "暂无摘要，点击查看详情与原始链接。")}
+          <p className="mt-1 text-xs text-[#B7BDB8] line-clamp-2 leading-relaxed">
+            {getItemSummary(item) || "暂无摘要，点击查看详情与原始链接。"}
           </p>
 
-          <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-slate-500">
+          <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-[#B7BDB8]/80">
             <span>{item.source_id}</span>
             <span>
               {item.published_at
