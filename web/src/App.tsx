@@ -340,7 +340,7 @@ export default function App() {
                             onChange={(e) => setEligibleJobsOnly(e.target.checked)}
                             className="rounded border-emerald-300 text-emerald-700"
                           />
-                          <span>仅看实习/新手 &amp; 本地/远程</span>
+                          <span>仅看实习/新手 &amp; 洛杉矶周边</span>
                         </label>
                       )}
                     </div>

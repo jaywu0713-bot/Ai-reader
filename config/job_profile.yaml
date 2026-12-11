@@ -1,18 +1,8 @@
 # Local Job & Internship Matching Profile (100% local deterministic rules, no PII sent to LLMs)
 
 target_locations:
-  # Irvine & Orange County
-  - irvine
-  - orange county
-  - costa mesa
-  - newport beach
-  - tustin
-  - santa ana
-  - anaheim
-  - fullerton
-  - lake forest
-  - mission viejo
-  # Baldwin Park & San Gabriel Valley / LA County
+  # Los Angeles & San Gabriel Valley (Baldwin Park / El Monte / Pasadena)
+  - los angeles
   - baldwin park
   - el monte
   - pasadena
@@ -22,13 +12,27 @@ target_locations:
   - west covina
   - monterey park
   - city of industry
-  - los angeles
+  - burbank
+  - glendale
+  - santa monica
+  - culver city
+  - el segundo
+  - torrance
+  - long beach
+  # Orange County / Irvine (Greater LA Metro)
+  - irvine
+  - orange county
+  - costa mesa
+  - newport beach
+  - tustin
+  - santa ana
+  - anaheim
+  - fullerton
   - southern california
   - socal
-  # Remote
-  - remote
 
 far_location_keywords:
+  - remote
   - new york
   - nyc
   - san francisco

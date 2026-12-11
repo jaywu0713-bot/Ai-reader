@@ -80,7 +80,7 @@ def score_job_item(item: ProcessedItem, profile: JobProfile) -> JobMatchResult:
     clamped = max(0, min(100, score))
     eligible = (
         level_fit == "entry_or_intern"
-        and location_fit != "too_far"
+        and location_fit == "local_or_remote"
         and clamped >= 50
     )
     return JobMatchResult(

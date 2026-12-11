@@ -31,13 +31,15 @@ _ENTRY_JOB_HINTS = (
     "apprentice",
 )
 _LOCAL_JOB_HINTS = (
-    "irvine",
+    "los angeles",
     "baldwin park",
     "el monte",
-    "orange county",
-    "los angeles",
     "pasadena",
-    "remote",
+    "santa monica",
+    "burbank",
+    "glendale",
+    "irvine",
+    "orange county",
 )
 _SENIOR_JOB_HINTS = (
     "senior",
