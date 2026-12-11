@@ -1,81 +1,303 @@
 {
-  "generated_at": "2026-12-11T03:08:21.789376+00:00",
+  "generated_at": "2026-12-11T20:57:53.155744+00:00",
   "stats": {
-    "total_items": 78,
-    "analyzed_items": 15,
+    "total_items": 234,
+    "analyzed_items": 20,
     "by_category": {
-      "media": 16,
-      "company": 15,
-      "opensource": 11,
-      "research": 11,
-      "community": 9,
-      "jobs": 9,
-      "learning": 7
+      "media": 54,
+      "company": 50,
+      "research": 30,
+      "community": 28,
+      "jobs": 27,
+      "opensource": 25,
+      "learning": 20
     },
     "health_runs": {
-      "ok": 54,
-      "skipped": 6
+      "error": 1,
+      "ok": 26,
+      "skipped": 3
     }
   },
   "items": [
     {
-      "id": "a7d08420c64aff92",
-      "title": "机器之心·数据服务",
+      "id": "071b53475860a62a",
+      "title": "为何 SemiAnalysis CEO 看好 AI 却不投 AI？",
       "category": "media",
       "credibility_tier": "mainstream_media",
       "source_id": "jiqizhixin",
-      "original_url": "https://www.jiqizhixin.com/",
-      "summary": "机器之心·数据服务 还在 费劲 爬数据？ 机器之心数据服务已上线 直接获取数据， 高效又稳定 ！ 前往了解 276a835d17969572629042918e8644 深入合作请联系： zhaoyunfeng@jiqizhixin.com",
-      "image_url": null,
+      "original_url": "https://pro.jiqizhixin.com/reference/6e4a88ca-1c0d-4690-a76e-7cfb830edd8f",
+      "summary": "",
+      "image_url": "https://cdn.jiqizhixin.com/assets/global/logo-ec761a87e9b6e17f8a2cb653be0f9a8d252b9cd7ac31a0064f81b433732da019.png",
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:55.647807+00:00",
+      "collected_at": "2026-12-11T20:57:24.248680+00:00",
       "related_sources": [
         {
           "source_id": "jiqizhixin",
-          "url": "https://www.jiqizhixin.com/",
+          "url": "https://pro.jiqizhixin.com/reference/6e4a88ca-1c0d-4690-a76e-7cfb830edd8f",
           "credibility_tier": "mainstream_media"
         }
       ],
       "analysis": null
     },
     {
-      "id": "6e18aa23e1f0d144",
-      "title": "heygen-com/hyperframes (98422★)",
-      "category": "opensource",
-      "credibility_tier": "aggregator",
-      "source_id": "github-ai-repos",
-      "original_url": "https://github.com/heygen-com/hyperframes",
-      "summary": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
-      "image_url": "https://avatars.githubusercontent.com/u/65394575?v=4",
-      "published_at": "2026-12-11T03:00:52+00:00",
-      "collected_at": "2026-12-11T03:00:56.434903+00:00",
+      "id": "d197ea785b5155f2",
+      "title": "人手一个专属 Agent ，为何「三个和尚没水喝」？",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "jiqizhixin",
+      "original_url": "https://pro.jiqizhixin.com/reference/17207e17-c809-4006-809d-7a0e049d4edd",
+      "summary": "",
+      "image_url": "https://cdn.jiqizhixin.com/assets/global/logo-ec761a87e9b6e17f8a2cb653be0f9a8d252b9cd7ac31a0064f81b433732da019.png",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:24.248668+00:00",
       "related_sources": [
         {
-          "source_id": "github-ai-repos",
-          "url": "https://github.com/heygen-com/hyperframes",
+          "source_id": "jiqizhixin",
+          "url": "https://pro.jiqizhixin.com/reference/17207e17-c809-4006-809d-7a0e049d4edd",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "d19424e0673a6ebc",
+      "title": "英伟达断供后，国产算力迎来「爆发前夜」了吗？？",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "jiqizhixin",
+      "original_url": "https://pro.jiqizhixin.com/reference/82ac7f3c-3e99-413c-8ea0-e888c737a52c",
+      "summary": "",
+      "image_url": "https://cdn.jiqizhixin.com/assets/global/logo-ec761a87e9b6e17f8a2cb653be0f9a8d252b9cd7ac31a0064f81b433732da019.png",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:24.248656+00:00",
+      "related_sources": [
+        {
+          "source_id": "jiqizhixin",
+          "url": "https://pro.jiqizhixin.com/reference/82ac7f3c-3e99-413c-8ea0-e888c737a52c",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "eb278245429f1096",
+      "title": "机 器 之 心 · P R O 通 讯 会 员 一份让您从此不再担心错失 AI 赛道良机的业内通讯",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "jiqizhixin",
+      "original_url": "https://pro.jiqizhixin.com/inbox",
+      "summary": "机 器 之 心 · P R O 通 讯 会 员 一份让您从此不再担心错失 AI 赛道良机的业内通讯 会员通讯 Week 50 · 英伟达断供后，国产算力迎来「爆发前夜」了吗？ 本周，OpenAI、英伟达、微软和 Notion 联合发起上下文互操作倡议；阿里视频生成模型 HappyWan 引热议。 订阅会员畅读 专题解读 461 英伟达断供后，国产算力迎来「爆发前夜」了吗？？ 人手一个专属 Agent ，为何「三个和尚没水喝」？ 为何 SemiAnalysis CEO 看好 AI 却不投 AI？ 登录 去登录 文章库 PRO会员通讯 SOTA！模型 AI Shortlist AI 好好用 2026 云程奖 文章库 PRO通讯会员 SOTA！模型 AI Shortlist AI 好好用 2026 云程奖 登录",
+      "image_url": "https://cdn.jiqizhixin.com/assets/global/logo-ec761a87e9b6e17f8a2cb653be0f9a8d252b9cd7ac31a0064f81b433732da019.png",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:24.248634+00:00",
+      "related_sources": [
+        {
+          "source_id": "jiqizhixin",
+          "url": "https://pro.jiqizhixin.com/inbox",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": {
+        "what_happened": "机器之心发布了 PRO 通讯会员第 50 期内容，盘点了解析英伟达断供、上下文互操作倡议及多项 AI 行业热点。",
+        "why_important": "汇总了近期全球及国内 AI 产业的宏观趋势、算力瓶颈与技术风向。",
+        "relevance_to_me": "作为本科生，可以通过这类行业周刊快速获取业界动态，拓宽技术视野，了解求职和研究方向。",
+        "action_advice": "信息不足 (Insufficient info) 无法直接阅读全文，建议有条件时查阅其公开摘要或相关技术报道。",
+        "subtext_and_context": "媒体付费订阅推广，旨在吸引读者关注其 AI 行业周刊。",
+        "key_terms": [
+          {
+            "term": "上下文互操作 (Context Interoperability)",
+            "explanation": "指不同 AI 应用和工具之间能够共享和互通上下文信息的技术标准或倡议。"
+          }
+        ],
+        "importance_score": 6,
+        "personal_relevance_score": 6,
+        "tags": [
+          "AI Trends",
+          "Industry News",
+          "LLM"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "c955c79a8c4b2beb",
+      "title": "Community guidelines",
+      "category": "learning",
+      "credibility_tier": "aggregator",
+      "source_id": "devpost-ai-hackathons",
+      "original_url": "https://info.devpost.com/legal/community-guidelines",
+      "summary": "",
+      "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.915636+00:00",
+      "related_sources": [
+        {
+          "source_id": "devpost-ai-hackathons",
+          "url": "https://info.devpost.com/legal/community-guidelines",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "89fd55aa2b5d994c",
+      "title": "Help desk Common questions and support documentation",
+      "category": "learning",
+      "credibility_tier": "aggregator",
+      "source_id": "devpost-ai-hackathons",
+      "original_url": "https://help.devpost.com/",
+      "summary": "",
+      "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.915530+00:00",
+      "related_sources": [
+        {
+          "source_id": "devpost-ai-hackathons",
+          "url": "https://help.devpost.com/",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "c280ad8edfcea54f",
+      "title": "Webinars & events Upcoming events and on-demand recordings",
+      "category": "learning",
+      "credibility_tier": "aggregator",
+      "source_id": "devpost-ai-hackathons",
+      "original_url": "https://info.devpost.com/webinar-events",
+      "summary": "",
+      "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.915519+00:00",
+      "related_sources": [
+        {
+          "source_id": "devpost-ai-hackathons",
+          "url": "https://info.devpost.com/webinar-events",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "c3f2ea6e0e9fa692",
+      "title": "Planning guides Best practices for planning online and in-person hackathons",
+      "category": "learning",
+      "credibility_tier": "aggregator",
+      "source_id": "devpost-ai-hackathons",
+      "original_url": "https://info.devpost.com/guides",
+      "summary": "",
+      "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.915509+00:00",
+      "related_sources": [
+        {
+          "source_id": "devpost-ai-hackathons",
+          "url": "https://info.devpost.com/guides",
           "credibility_tier": "aggregator"
         }
       ],
       "analysis": {
-        "what_happened": "【opensource】heygen-com/hyperframes (98422★)",
-        "why_important": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By He",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "客观技术/产品或社区动态更新（离线演练模式未做深度动机推断）。",
+        "what_happened": "发布了关于组织线上和线下黑客松（Hackathon）的最佳实践与规划指南。",
+        "why_important": "为技术社区、学校社团组织高质量的创新比赛提供了标准化流程和经验参考。",
+        "relevance_to_me": "如果你正准备参加或组织黑客松，可以从中学习团队协作、项目管理和快速原型开发的技巧。",
+        "action_advice": "若有组织或参加 Hackathon 的需求，建议阅读并参考其最佳实践。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
         "key_terms": [
           {
-            "term": "github-ai-repos",
-            "explanation": "该条目来自 opensource 分类信源 github-ai-repos。"
+            "term": "Hackathon",
+            "explanation": "黑客松，一种让开发者、设计者等在极短时间内（如24-48小时）合作开发出一个软件或硬件原型的活动。"
           }
         ],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
+        "importance_score": 5,
+        "personal_relevance_score": 7,
         "tags": [
-          "opensource",
-          "github-ai-repos"
+          "Hackathon",
+          "Best Practices",
+          "Community"
         ],
-        "model_used": "mock-offline-v1"
+        "model_used": "gemini-3.5-flash-lite"
       }
+    },
+    {
+      "id": "ce29e427d43de4f1",
+      "title": "Customer stories Inspiration from peers and other industry leaders",
+      "category": "learning",
+      "credibility_tier": "aggregator",
+      "source_id": "devpost-ai-hackathons",
+      "original_url": "https://info.devpost.com/customer-stories",
+      "summary": "",
+      "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.915499+00:00",
+      "related_sources": [
+        {
+          "source_id": "devpost-ai-hackathons",
+          "url": "https://info.devpost.com/customer-stories",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "dc58a1f6b5ff4986",
+      "title": "Blog Insights into hackathon planning and participation",
+      "category": "learning",
+      "credibility_tier": "aggregator",
+      "source_id": "devpost-ai-hackathons",
+      "original_url": "https://info.devpost.com/blog",
+      "summary": "",
+      "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.915489+00:00",
+      "related_sources": [
+        {
+          "source_id": "devpost-ai-hackathons",
+          "url": "https://info.devpost.com/blog",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": {
+        "what_happened": "发布了关于黑客松（Hackathon）规划与参与的博客洞察。",
+        "why_important": "分享了如何在黑客松中高效组队、构思项目并最终交付成果的经验。",
+        "relevance_to_me": "对渴望在校期间通过参加黑客松丰富简历、积累项目经验的本科生有直接指导价值。",
+        "action_advice": "值得简要浏览，为下一次参加 Hackathon 做好准备。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "Insights",
+            "explanation": "通过复盘和分析总结出的深度见解与经验教训。"
+          }
+        ],
+        "importance_score": 5,
+        "personal_relevance_score": 7,
+        "tags": [
+          "Hackathon",
+          "Career",
+          "Student"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "f4b9134f27bf2bb2",
+      "title": "Devpost for Teams Drive innovation, collaboration, and retention within your organization",
+      "category": "learning",
+      "credibility_tier": "aggregator",
+      "source_id": "devpost-ai-hackathons",
+      "original_url": "https://info.devpost.com/product/devpost-for-teams",
+      "summary": "",
+      "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.915467+00:00",
+      "related_sources": [
+        {
+          "source_id": "devpost-ai-hackathons",
+          "url": "https://info.devpost.com/product/devpost-for-teams",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
     },
     {
       "id": "1bed33d8a76de307",
@@ -87,7 +309,7 @@
       "summary": "",
       "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:51.025669+00:00",
+      "collected_at": "2026-12-11T20:57:19.915449+00:00",
       "related_sources": [
         {
           "source_id": "devpost-ai-hackathons",
@@ -107,7 +329,7 @@
       "summary": "",
       "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:51.025641+00:00",
+      "collected_at": "2026-12-11T20:57:19.915432+00:00",
       "related_sources": [
         {
           "source_id": "devpost-ai-hackathons",
@@ -115,21 +337,7 @@
           "credibility_tier": "aggregator"
         }
       ],
-      "analysis": {
-        "what_happened": "【learning】Devpost for Teams Access your company's private hackathons",
-        "why_important": "信息不足 (Insufficient info from feed summary)",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 5,
-        "personal_relevance_score": 6,
-        "tags": [
-          "learning",
-          "devpost-ai-hackathons"
-        ],
-        "model_used": "mock-offline-v1"
-      }
+      "analysis": null
     },
     {
       "id": "92c22b3cf0b9ae2d",
@@ -141,7 +349,7 @@
       "summary": "Devpost Participate in our public hackathons Devpost for Teams Access your company's private hackathons Devpost Grow your developer ecosystem and promote your platform Devpost for Teams Drive innovation, collaboration, and retention within your organization By use case Blog Insights into hackathon planning and participation Customer stories Inspiration from peers and other industry leaders Plannin",
       "image_url": "https://assets.devpost.com/assets/shared/devpost_social_icon_200_200-f56e5af715a1d95e0209bb37e899b7c18c6e7e3b933a3c1f52456a6e2ee85d09.jpg",
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:51.025569+00:00",
+      "collected_at": "2026-12-11T20:57:19.915406+00:00",
       "related_sources": [
         {
           "source_id": "devpost-ai-hackathons",
@@ -149,59 +357,313 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "analysis": null
+    },
+    {
+      "id": "595a51b01af04292",
+      "title": "Catch token misuse with Agent Anomaly Detection",
+      "category": "learning",
+      "credibility_tier": "official",
+      "source_id": "google-ai-dev-blog",
+      "original_url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection",
+      "summary": "This post introduces the Token Misuse detector in Agent Anomaly Detection, designed to identify runaway AI agent token waste without flagging legitimate power users. It details three common abuse patterns—token spikes, recursive meta-summaries, and infinite loops—and explains how a two-stage statistical and LLM-based analysis pipeline separates intent from total token volume. Evaluation on simulated document-review traffic demonstrated recall increasing from 29% to 76% and precision reaching 98% with zero false positives on heavy, honest workflows.",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.165719+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-ai-dev-blog",
+          "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/",
+          "credibility_tier": "official"
+        }
+      ],
       "analysis": {
-        "what_happened": "【learning】Devpost Participate in our public hackathons",
-        "why_important": "Devpost Participate in our public hackathons Devpost for Teams Access your company's private hackathons Devpost Grow your developer ecosystem and promote your p",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "客观技术/产品或社区动态更新（离线演练模式未做深度动机推断）。",
+        "what_happened": "介绍了 Agent Anomaly Detection 中的 Token Misuse（Token 滥用）检测器，通过双阶段管道有效识别 AI 智能体的 Token 浪费与无限循环。",
+        "why_important": "随着复杂 AI Agent 的广泛应用，由于死循环或提示词问题导致的 Token 资源白白浪费成为一大痛点，该技术提供了精准的监控防范手段。",
+        "relevance_to_me": "如果你正在动手开发自己的 AI Agent 或多步骤工作流项目，如何防止无限递归导致高昂 API 费用是一个必须解决的工程问题。",
+        "action_advice": "推荐阅读其检测思路（如结合统计学与 LLM 的两阶段分析法），以便在自己的 AI 项目中加入成本控制和熔断保护。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
         "key_terms": [
           {
-            "term": "devpost-ai-hackathons",
-            "explanation": "该条目来自 learning 分类信源 devpost-ai-hackathons。"
+            "term": "Token Misuse",
+            "explanation": "指 AI Agent 在运行中由于死循环或指令错误导致大量消耗计算词元（Token）而没有产生实际有效输出的异常现象。"
+          }
+        ],
+        "importance_score": 7,
+        "personal_relevance_score": 7,
+        "tags": [
+          "AI Agents",
+          "Token Management",
+          "Anomaly Detection",
+          "Cost Optimization"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "94a5ae381b618498",
+      "title": "Bringing Google Antigravity to Your Eclipse IDE!",
+      "category": "learning",
+      "credibility_tier": "official",
+      "source_id": "google-ai-dev-blog",
+      "original_url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide",
+      "summary": "Google Antigravity is now available on the Eclipse Marketplace, bringing autonomous Gemini-powered AI agents directly into your enterprise Eclipse workspace. The extension integrates with native Eclipse features like the Compare editor and terminal command buffers to support Java, C/C++, and cloud backend workflows. Developers can leverage intelligent agent orchestration and background sandboxes while maintaining strict workspace trust controls and protecting uncommitted changes.",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.165707+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-ai-dev-blog",
+          "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "Google Antigravity 插件现已登陆 Eclipse Marketplace，将基于 Gemini 的自主 AI Agent 引入企业级 Eclipse 开发环境中。",
+        "why_important": "将大模型能力和多 Agent 编排扩展到传统企业级 IDE（如 Eclipse），表明 AI 辅助编程正在从轻量级编辑器向传统重型开发工具全面渗透。",
+        "relevance_to_me": "如果你在学校课程中需要使用 Java 或 C/C++ 并配合 Eclipse 进行开发，可以关注这一工具如何辅助项目编写。",
+        "action_advice": "若你习惯使用 Eclipse 做学校的大作业或后端开发，可以尝试下载并体验；若不用 Eclipse 则可跳过。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "Eclipse IDE",
+            "explanation": "一个历史悠久、常用于大型企业级 Java 和 C/C++ 开发的集成开发环境。"
+          },
+          {
+            "term": "Agent Orchestration",
+            "explanation": "指协调和管理多个 AI Agent（智能体）协同工作以完成复杂任务的过程。"
+          }
+        ],
+        "importance_score": 6,
+        "personal_relevance_score": 4,
+        "tags": [
+          "AI Coding",
+          "Eclipse",
+          "Gemini",
+          "Developer Tools"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "22a8a23a1477a196",
+      "title": "Longitudinal simulations for evaluating AI health agents",
+      "category": "learning",
+      "credibility_tier": "official",
+      "source_id": "google-ai-dev-blog",
+      "original_url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation",
+      "summary": "This post explores an evaluation framework for personal AI health agents that runs unmodified production code across simulated weeks and months using virtual clocks and stateful simulated users. Developers can leverage code-blind agentic judges guided by product guidelines to audit multi-week agent behavior, catch complex regressions, and link findings directly to saved timeline snapshots.",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.165697+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-ai-dev-blog",
+          "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "探讨了一种用于评估个人 AI 健康代理的纵向仿真框架，使用虚拟时钟和状态化用户对未修改的生产代码进行数周或数月的长周期模拟测试。",
+        "why_important": "传统的 AI 评估多为静态单轮测试，而该框架通过纵向模拟长周期交互，能有效暴露出 AI 在持续服务中复杂的累积错误和行为回归。",
+        "relevance_to_me": "为需要构建具有长期记忆、持续交互功能的复杂 AI 应用（如健康助理或长期管家应用）的开发者提供了先进的测试评估思路。",
+        "action_advice": "初学者可以先了解多轮交互和智能体状态管理的概念，有余力时再深入研究自动化纵向评估框架。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "Longitudinal Simulations",
+            "explanation": "纵向仿真，即在虚拟环境中模拟跨越较长时间跨度（如数周数月）的发展过程，以观察系统随时间推移的表现。"
+          }
+        ],
+        "importance_score": 6,
+        "personal_relevance_score": 5,
+        "tags": [
+          "AI Evaluation",
+          "Health Agents",
+          "Simulation",
+          "LLM Testing"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "0c439276f17dd1b4",
+      "title": "Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)",
+      "category": "learning",
+      "credibility_tier": "official",
+      "source_id": "google-ai-dev-blog",
+      "original_url": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x",
+      "summary": "This post explores how to optimize Splash Attention on Ironwood (TPU v7x) using standard JAX primitives and targeted XLA compiler co-design instead of custom low-level kernels. By leveraging declarative layout constraints, user-guided fusions, and multi-buffering, we achieved up to a 1.10x speedup over specialized kernels on benchmark MHA configurations and a 1.15x geomean speedup across 20 attention workloads.",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.165686+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-ai-dev-blog",
+          "url": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "文章探讨了如何使用标准 JAX 原语和针对性的 XLA 编译器协同设计，在 TPU v7x (Ironwood) 上优化 Splash Attention，而无需编写底层自定义核函数。",
+        "why_important": "展示了通过高级声明式布局约束和编译器优化来实现媲美甚至超越手写底层内核的性能，降低了高性能 AI 硬件开发的门槛。",
+        "relevance_to_me": "如果你对深度学习编译器、JAX 或底层性能优化感兴趣，这是一个很好的工程案例；但对于偏向应用开发的本科生，优先级较低。",
+        "action_advice": "作为了解硬件加速和编译器优化的拓展阅读，暂不需要动手复现。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "JAX",
+            "explanation": "由 Google 开发的高性能机器学习计算库，支持自动微分和向量化，常用于前沿 AI 研究。"
+          },
+          {
+            "term": "XLA",
+            "explanation": "加速线性代数编译器（Accelerated Linear Algebra），用于优化 TensorFlow 或 JAX 模型的运行速度。"
+          }
+        ],
+        "importance_score": 7,
+        "personal_relevance_score": 4,
+        "tags": [
+          "JAX",
+          "TPU",
+          "Compiler",
+          "Attention Optimization"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "48d10538be47eb56",
+      "title": "Bringing Health AI to the Edge with MedGemma 2",
+      "category": "learning",
+      "credibility_tier": "official",
+      "source_id": "google-ai-dev-blog",
+      "original_url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2",
+      "summary": "MedGemma 2 E4B is now available for Google AI Edge, enabling developers to run multimodal, tool-enabled health AI models 100% offline with mixed-precision INT4 quantization (~4–5 GB active RAM). Developers can quickly prototype using pre-converted .litertlm checkpoints via LiteRT-LM or fine-tune and convert custom weights across mobile, desktop, and web environments. Additionally, a new Biosafety Docs Demo showcases on-device RAG using EmbeddingGemma 2 for verifiable, line-level document citations.",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.165676+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-ai-dev-blog",
+          "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "MedGemma 2 E4B 模型现已支持 Google AI Edge，允许开发者通过量化在本地移动端、桌面或网页端完全离线运行医疗多模态 AI。",
+        "why_important": "推动了医疗等垂直领域大模型向端侧（Edge AI）的落地，降低了隐私敏感场景下的部署成本。",
+        "relevance_to_me": "对移动端 AI 开发或想尝试在手机、树莓派等设备上部署轻量级大模型的同学很有启发。",
+        "action_advice": "推荐端侧 AI 开发者进行本地部署测试和原型开发。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "Edge AI",
+            "explanation": "将人工智能模型直接运行在本地设备（如手机、物联网设备）上，而不是远端云服务器。"
+          },
+          {
+            "term": "Quantization",
+            "explanation": "量化，通过降低模型权重的数值精度（如从 16 位压到 4 位）来减小模型体积、加快运行速度。"
           }
         ],
         "importance_score": 7,
         "personal_relevance_score": 6,
         "tags": [
-          "learning",
-          "devpost-ai-hackathons"
+          "Edge AI",
+          "Healthcare",
+          "Quantization",
+          "On-Device"
         ],
-        "model_used": "mock-offline-v1"
+        "model_used": "gemini-3.5-flash-lite"
       }
     },
     {
-      "id": "cb37248f589b17fa",
-      "title": "Adapting Web Applications for AI Agents",
+      "id": "dfe129b34b8ed966",
+      "title": "Securing machine-to-machine access to Gemini Enterprise agents",
       "category": "learning",
       "credibility_tier": "official",
-      "source_id": "deeplearning-ai-batch",
-      "original_url": "https://bit.ly/4tRF016",
-      "summary": "Building Agent Harnesses, Proving the Riemann Hypothesis, GPT-6.2 Astra, Java Security Holes, Video Model Physics The Batch News & Insights: We just launched “Agent Harness Engineering” on DeepLearning.AI, a short course that teaches the basics of building an agent harness in about an hour. Read more Popular Articles Introducing DeepLearning.AI Pro Reinforcement Learning Heats Up, White House Orde",
+      "source_id": "google-ai-dev-blog",
+      "original_url": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents",
+      "summary": "This post explains how to secure machine-to-machine access to Gemini Enterprise agents using a two-layer Cloud IAM architecture to enforce least-privilege isolation. It outlines three keyless authentication patterns—Direct Google Identity, Direct Workload Identity Federation (WIF), and WIF with Service Account impersonation—allowing developers to restrict programmatic callers without relying on static keys. Practical code samples and verification scripts are available via the companion GitHub repository.",
       "image_url": null,
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:50.466390+00:00",
+      "collected_at": "2026-12-11T20:57:19.165663+00:00",
       "related_sources": [
         {
-          "source_id": "deeplearning-ai-batch",
-          "url": "https://bit.ly/4tRF016",
+          "source_id": "google-ai-dev-blog",
+          "url": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
           "credibility_tier": "official"
         }
       ],
       "analysis": {
-        "what_happened": "【learning】Adapting Web Applications for AI Agents",
-        "why_important": "Building Agent Harnesses, Proving the Riemann Hypothesis, GPT-6.2 Astra, Java Security Holes, Video Model Physics The Batch News & Insights: We just launched “A",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "learning",
-          "deeplearning-ai-batch"
+        "what_happened": "介绍了如何使用双层 Cloud IAM 架构和无密钥身份验证模式（如 Workload Identity Federation）来确保 Gemini Enterprise 代理的机器间访问安全。",
+        "why_important": "为企业级 AI 系统的安全架构和 API 权限管理提供了标准最佳实践，防范凭证泄露风险。",
+        "relevance_to_me": "偏向云原生基础设施与企业级安全，对于偏向算法或前端开发的本科生而言，了解概念即可。",
+        "action_advice": "安全工程师或后端架构师值得深入阅读，普通 AI 学习者可暂作泛读。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "IAM",
+            "explanation": "身份和访问管理（Identity and Access Management），用于控制谁可以访问云资源的系统。"
+          },
+          {
+            "term": "Workload Identity Federation",
+            "explanation": "工作负载身份联盟，允许外部系统在不管理长期密钥的情况下安全访问云服务。"
+          }
         ],
-        "model_used": "mock-offline-v1"
+        "importance_score": 6,
+        "personal_relevance_score": 3,
+        "tags": [
+          "Security",
+          "Cloud IAM",
+          "Enterprise AI",
+          "Authentication"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "6ab7b7c8c0c1d792",
+      "title": "On-device structured decisions in Google AI Edge Gallery",
+      "category": "learning",
+      "credibility_tier": "official",
+      "source_id": "google-ai-dev-blog",
+      "original_url": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery",
+      "summary": "Discover how to run single-pass, on-device structured decisions (Boolean, Choice, and Score) in milliseconds using ML Kit and MediaPipe Tasks. Explore real-time AI Dino Run and Photo Check interactive showcases in Google AI Edge Gallery to evaluate decisions offline without per-token cloud costs. Build fast, calibrated local AI logic into your Android, iOS, web, and desktop applications today.",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:19.165649+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-ai-dev-blog",
+          "url": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "Google AI Edge Gallery 引入了通过 ML Kit 和 MediaPipe 在毫秒级内运行端侧结构化决策（布尔、选择、评分）的功能，支持跨平台离线运行。",
+        "why_important": "展示了轻量级端侧机器学习在实时交互、低延迟和零云端成本方面的落地能力。",
+        "relevance_to_me": "非常适合用于移动端或 Web 端趣味小项目、互动小游戏的开发，能显著提升应用的响应速度和隐私性。",
+        "action_advice": "推荐动手尝试 Google AI Edge Gallery 的示例，适合作为期末项目或个人作品集的灵感。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "MediaPipe",
+            "explanation": "谷歌开源的跨平台多模态机器学习应用框架，常用于设备端实时视觉和音频处理。"
+          },
+          {
+            "term": "Structured Decisions",
+            "explanation": "结构化决策，指让模型输出固定格式（如特定的布尔值或选项）而不是自由文本，方便程序直接逻辑判断。"
+          }
+        ],
+        "importance_score": 7,
+        "personal_relevance_score": 8,
+        "tags": [
+          "MediaPipe",
+          "ML Kit",
+          "Edge AI",
+          "Interactive Apps"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
       }
     },
     {
@@ -214,7 +676,7 @@
       "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenTelemetry tracing, and Dev UI graph visualization.",
       "image_url": null,
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:49.932978+00:00",
+      "collected_at": "2026-12-11T20:57:19.165639+00:00",
       "related_sources": [
         {
           "source_id": "google-ai-dev-blog",
@@ -223,19 +685,30 @@
         }
       ],
       "analysis": {
-        "what_happened": "【learning】Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-        "why_important": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNo",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "learning",
-          "google-ai-dev-blog"
+        "what_happened": "发布了适用于 Kotlin 2.0 的 Agent Development Kit (ADK)，为 JVM 开发者带来基于图结构的工作流编排和生产级 AI Agent 构建工具。",
+        "why_important": "为 JVM/Kotlin 开发者提供了一套原生、类型安全的 AI Agent 开发框架，简化了复杂工作流的编排与多模型适配。",
+        "relevance_to_me": "如果你熟悉 Kotlin 或 Java 并且正在寻找构建后端 AI 应用或 Agent 系统的工具，这是一个极具实用价值的框架。",
+        "action_advice": "值得关注，尤其是对后端开发和 JVM 生态感兴趣的同学，可以尝试用它来搭建一个简单的 Agent 项目。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "Kotlin DSL",
+            "explanation": "使用 Kotlin 语言特性构建的特定领域语言，让代码写起来更像自然语言配置，结构清晰。"
+          },
+          {
+            "term": "Agent",
+            "explanation": "能够自主感知环境并使用工具来完成复杂多步骤任务的 AI 程序。"
+          }
         ],
-        "model_used": "mock-offline-v1"
+        "importance_score": 6,
+        "personal_relevance_score": 5,
+        "tags": [
+          "Kotlin",
+          "AI Agents",
+          "JVM",
+          "Workflow Orchestration"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
       }
     },
     {
@@ -248,7 +721,7 @@
       "summary": "TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA tensorflow-cuda13 ...",
       "image_url": null,
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:49.932956+00:00",
+      "collected_at": "2026-12-11T20:57:19.165628+00:00",
       "related_sources": [
         {
           "source_id": "google-ai-dev-blog",
@@ -257,19 +730,29 @@
         }
       ],
       "analysis": {
-        "what_happened": "【learning】What's new in TensorFlow 2.22",
-        "why_important": "TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA tensorflow-cuda13 ...",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "learning",
-          "google-ai-dev-blog"
+        "what_happened": "TensorFlow 2.22 已正式发布，带来了包括支持 Python 3.14 和集成 NVIDIA tensorflow-cuda13 在内的多项更新。",
+        "why_important": "保持对主流深度学习底层框架版本迭代的跟踪，有助于了解最新的硬件加速支持和语言兼容性。",
+        "relevance_to_me": "作为 UCI CS 本科生，如果你的深度学习课程或个人项目使用 TensorFlow，了解版本更新可以帮助你规避环境配置问题。",
+        "action_advice": "常规了解，无需花过多时间深入阅读，注意自己项目的环境兼容性即可。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "TensorFlow",
+            "explanation": "由 Google 开发的用于构建和训练深度学习模型的开源框架。"
+          },
+          {
+            "term": "CUDA",
+            "explanation": "NVIDIA 推出的并行计算平台和编程模型，能让 GPU 处理深度学习等繁重计算。"
+          }
         ],
-        "model_used": "mock-offline-v1"
+        "importance_score": 5,
+        "personal_relevance_score": 4,
+        "tags": [
+          "TensorFlow",
+          "Deep Learning",
+          "Python"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
       }
     },
     {
@@ -282,7 +765,7 @@
       "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local Kubernetes cluster, checks what its sandbox can see, and copies the same manifests to GKE. It follows the previous post, \"Agents are sessions, not requests\", and the reader can hand the example to their coding agent.",
       "image_url": null,
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:49.932920+00:00",
+      "collected_at": "2026-12-11T20:57:19.165609+00:00",
       "related_sources": [
         {
           "source_id": "google-ai-dev-blog",
@@ -291,20 +774,204 @@
         }
       ],
       "analysis": {
-        "what_happened": "【learning】Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
-        "why_important": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes ch",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
+        "what_happened": "文章介绍了一种名为 AX 的工具，允许开发者通过统一的配置（Workspace、Gateway 和 Task 清单）将 AI 代理工作负载从本地笔记本无缝部署到 Kubernetes 集群中。",
+        "why_important": "它解决了 AI Agent 开发中的典型痛点：本地运行环境与云端容器编排环境不一致的问题，提高了可移植性。",
+        "relevance_to_me": "如果你正在构建或实验 AI Agent 项目并希望将其容器化部署，这是一种值得参考的现代化基础设施方案。",
+        "action_advice": "值得简单浏览其关于 Agent 架构和部署的思路，了解如何让本地 AI 应用平滑走向生产环境。",
+        "subtext_and_context": "工具/方法论分享，旨在推广其云原生 AI 部署工作流。",
+        "key_terms": [
+          {
+            "term": "Kubernetes",
+            "explanation": "一个用于自动化部署、扩展和管理容器化应用程序的开源系统（简称 K8s）。"
+          },
+          {
+            "term": "AI Agent",
+            "explanation": "能够自主感知环境并调用工具来完成复杂多步骤任务的 AI 程序。"
+          }
+        ],
         "importance_score": 7,
         "personal_relevance_score": 6,
         "tags": [
-          "learning",
-          "google-ai-dev-blog"
+          "AI Agents",
+          "Kubernetes",
+          "DevOps"
         ],
-        "model_used": "mock-offline-v1"
+        "model_used": "gemini-3.5-flash-lite"
       }
+    },
+    {
+      "id": "aeff6e41cc9c2581",
+      "title": "Division of Teaching Excellence and Innovation",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "uci-urop",
+      "original_url": "https://dtei.uci.edu/",
+      "summary": "",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:18.696805+00:00",
+      "related_sources": [
+        {
+          "source_id": "uci-urop",
+          "url": "https://dtei.uci.edu",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "cc381c39129b5f5a",
+      "title": "Division of Undergraduate Education",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "uci-urop",
+      "original_url": "https://due.uci.edu/",
+      "summary": "",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:18.696796+00:00",
+      "related_sources": [
+        {
+          "source_id": "uci-urop",
+          "url": "https://due.uci.edu",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "发布了关于本科教育处（Division of Undergraduate Education）相关的信息，但摘要内容为空。",
+        "why_important": "信息不足 (Insufficient info)。",
+        "relevance_to_me": "信息不足 (Insufficient info)。",
+        "action_advice": "信息不足 (Insufficient info)，无需特殊操作。",
+        "subtext_and_context": "信息不足 (Insufficient info)",
+        "key_terms": [],
+        "importance_score": 2,
+        "personal_relevance_score": 2,
+        "tags": [
+          "UCI",
+          "Administration"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "c725e120512b18d1",
+      "title": "Office of the Vice Provost for Teaching & Learning",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "uci-urop",
+      "original_url": "https://ovptl.uci.edu/",
+      "summary": "",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:18.696786+00:00",
+      "related_sources": [
+        {
+          "source_id": "uci-urop",
+          "url": "https://ovptl.uci.edu",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "20cfe620d9418aa6",
+      "title": "Wondering how to get involved in research at UCI? Start here!",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "uci-urop",
+      "original_url": "https://urop.uci.edu/research-roadmap",
+      "summary": "",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:18.696751+00:00",
+      "related_sources": [
+        {
+          "source_id": "uci-urop",
+          "url": "https://urop.uci.edu/research-roadmap/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "提供了一个关于如何在 UCI 参与本科生科研的指引入口，但具体细节在摘要中未展开。",
+        "why_important": "对想要在校期间积累学术研究经验的本科生来说是一个潜在的导引。",
+        "relevance_to_me": "作为 UCI 本科生，如果你对人工智能实验室的研究机会感兴趣，这是一个寻找官方入门途径的线索。",
+        "action_advice": "建议点击查看具体网页，寻找计算机科学或 AI 相关的教授实验室（Lab）招募信息。",
+        "subtext_and_context": "校内官方科研导引，鼓励本科生参与学术研究。",
+        "key_terms": [
+          {
+            "term": "Undergraduate Research",
+            "explanation": "本科生在校期间参与教授实验室课题或独立进行学术研究的活动。"
+          }
+        ],
+        "importance_score": 6,
+        "personal_relevance_score": 8,
+        "tags": [
+          "UCI",
+          "Research",
+          "Academics"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "c58b790bcfbca38b",
+      "title": "2026 Symposium Program",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "uci-urop",
+      "original_url": "https://uciurop.infoready4.com/",
+      "summary": "",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:18.696738+00:00",
+      "related_sources": [
+        {
+          "source_id": "uci-urop",
+          "url": "https://uciurop.infoready4.com/#engagementHubResults?carouselId=385",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "3dce9456fcd59ca6",
+      "title": "Project Pitch Challenge",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "uci-urop",
+      "original_url": "https://urop.uci.edu/project-pitch",
+      "summary": "",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:18.696718+00:00",
+      "related_sources": [
+        {
+          "source_id": "uci-urop",
+          "url": "https://urop.uci.edu/project-pitch/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "5d893a361db5093d",
+      "title": "Research Discovery Program",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "uci-urop",
+      "original_url": "https://urop.uci.edu/research-discovery-program",
+      "summary": "",
+      "image_url": null,
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:18.696708+00:00",
+      "related_sources": [
+        {
+          "source_id": "uci-urop",
+          "url": "https://urop.uci.edu/research-discovery-program/",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
     },
     {
       "id": "b4929bbb134b290e",
@@ -316,7 +983,7 @@
       "summary": "",
       "image_url": null,
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:49.396020+00:00",
+      "collected_at": "2026-12-11T20:57:18.696689+00:00",
       "related_sources": [
         {
           "source_id": "uci-urop",
@@ -324,26 +991,7 @@
           "credibility_tier": "official"
         }
       ],
-      "analysis": {
-        "what_happened": "【jobs】Student & Mentor Spotlights",
-        "why_important": "信息不足 (Insufficient info from feed summary)",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "客观技术/产品或社区动态更新（离线演练模式未做深度动机推断）。",
-        "key_terms": [
-          {
-            "term": "uci-urop",
-            "explanation": "该条目来自 jobs 分类信源 uci-urop。"
-          }
-        ],
-        "importance_score": 5,
-        "personal_relevance_score": 6,
-        "tags": [
-          "jobs",
-          "uci-urop"
-        ],
-        "model_used": "mock-offline-v1"
-      }
+      "analysis": null
     },
     {
       "id": "c8105f9430758808",
@@ -355,7 +1003,7 @@
       "summary": "",
       "image_url": null,
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:49.396002+00:00",
+      "collected_at": "2026-12-11T20:57:18.696677+00:00",
       "related_sources": [
         {
           "source_id": "uci-urop",
@@ -375,7 +1023,7 @@
       "summary": "What is UROP? The Undergraduate Research Opportunities Program (UROP) provides advising, resources, and events to help UCI undergraduate students from any major get involved in research and creative activities with UCI faculty. Learn about UROP How We Help You FIND research opportunities and creative activities Our workshops and information sessions teach you how to connect with faculty mentors an",
       "image_url": null,
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:49.395947+00:00",
+      "collected_at": "2026-12-11T20:57:18.696650+00:00",
       "related_sources": [
         {
           "source_id": "uci-urop",
@@ -384,20 +1032,252 @@
         }
       ],
       "analysis": {
-        "what_happened": "【jobs】Presentation Request",
-        "why_important": "What is UROP? The Undergraduate Research Opportunities Program (UROP) provides advising, resources, and events to help UCI undergraduate students from any major",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
+        "what_happened": "介绍了 UCI 的 UROP（本科研究机会计划），帮助本科生寻找与教职员工一起做研究和创造性活动的机会。",
+        "why_important": "为本科生提供了接触前沿学术研究、寻找教授指导并获取科研经验的官方途径。",
+        "relevance_to_me": "作为 UCI 的计算机科学本科生，参与 UROP 是寻找 AI 实验室导师、积累科研经历和提升保研/申请竞争力极佳的渠道。",
+        "action_advice": "建议重点关注并访问 UROP 官方网站，参加其工作坊或寻找计算机系相关实验室的教授进行套磁。",
+        "subtext_and_context": "UCI 校内官方项目推广，旨在鼓励本科生积极参与科研。",
+        "key_terms": [
+          {
+            "term": "UROP",
+            "explanation": "Undergraduate Research Opportunities Program，UCI 专门资助和支持本科生参与科研的机构。"
+          }
+        ],
+        "importance_score": 7,
+        "personal_relevance_score": 9,
+        "tags": [
+          "UCI",
+          "Undergraduate Research",
+          "UROP",
+          "Academic"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "67bcc7f0597adb97",
+      "title": "Project Deal: our Claude-run marketplace experiment",
+      "category": "company",
+      "credibility_tier": "official",
+      "source_id": "anthropic-news",
+      "original_url": "https://www.anthropic.com/features/project-deal",
+      "summary": "",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:13.866100+00:00",
+      "related_sources": [
+        {
+          "source_id": "anthropic-news",
+          "url": "https://www.anthropic.com/features/project-deal",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "分享了一项关于由 Claude 驱动的在线市场（marketplace）实验——“Project Deal”的复盘或介绍。",
+        "why_important": "展示了如何将大语言模型深度嵌入到真实的商业交易或市场系统闭环中，属于前沿应用探索。",
+        "relevance_to_me": "为你提供了一个关于“如何用 LLM 自动化构建实际业务系统”的绝佳观察案例，对全栈 AI 应用开发很有启发。",
+        "action_advice": "建议深入阅读其实践细节，了解大模型在复杂状态和多角色交互中的表现。",
+        "subtext_and_context": "企业或个人分享的真实 AI 应用落地实验案例。",
+        "key_terms": [
+          {
+            "term": "Claude",
+            "explanation": "由 Anthropic 公司开发的高性能大语言模型系列。"
+          },
+          {
+            "term": "Marketplace",
+            "explanation": "连接买卖双方的在线交易平台或市场。"
+          }
+        ],
+        "importance_score": 7,
+        "personal_relevance_score": 7,
+        "tags": [
+          "AI Apps",
+          "Claude",
+          "Case Study"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "37ee7c598376f45a",
+      "title": "The making of Claude Code",
+      "category": "company",
+      "credibility_tier": "official",
+      "source_id": "anthropic-news",
+      "original_url": "https://www.anthropic.com/features/making-of-claude-code",
+      "summary": "",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:13.866085+00:00",
+      "related_sources": [
+        {
+          "source_id": "anthropic-news",
+          "url": "https://www.anthropic.com/features/making-of-claude-code",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "Anthropic 发布了关于其开发命令行工具 Claude Code 的幕后故事与制作过程。",
+        "why_important": "展示了头部 AI 实验室在构建开发者原生工具链（Developer Tooling）和工程实践上的思考。",
+        "relevance_to_me": "有助于了解现代 AI Coding Agent 的开发思路，对提升个人编程效率和参与相关项目有启发。",
+        "action_advice": "值得深入阅读，了解其幕后架构与设计哲学。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "Claude Code",
+            "explanation": "Anthropic 推出的面向开发者的命令行 AI 编程助手工具。"
+          }
+        ],
+        "importance_score": 7,
+        "personal_relevance_score": 8,
+        "tags": [
+          "Claude Code",
+          "Developer Tools",
+          "Anthropic"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "eaff98a3f9771085",
+      "title": "Scenarios for our economic future",
+      "category": "company",
+      "credibility_tier": "official",
+      "source_id": "anthropic-news",
+      "original_url": "https://www.anthropic.com/institute/econ-scenarios",
+      "summary": "",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:13.866069+00:00",
+      "related_sources": [
+        {
+          "source_id": "anthropic-news",
+          "url": "https://www.anthropic.com/institute/econ-scenarios",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "2e55831155014269",
+      "title": "The Situation Report",
+      "category": "company",
+      "credibility_tier": "official",
+      "source_id": "anthropic-news",
+      "original_url": "https://www.anthropic.com/features/ebola-response",
+      "summary": "",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:13.866052+00:00",
+      "related_sources": [
+        {
+          "source_id": "anthropic-news",
+          "url": "https://www.anthropic.com/features/ebola-response",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "dcad83d827337ce8",
+      "title": "Early progress on accelerating drug development with Claude We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in",
+      "category": "company",
+      "credibility_tier": "official",
+      "source_id": "anthropic-news",
+      "original_url": "https://www.anthropic.com/research/early-progress-drug-development",
+      "summary": "",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:13.866031+00:00",
+      "related_sources": [
+        {
+          "source_id": "anthropic-news",
+          "url": "https://www.anthropic.com/research/early-progress-drug-development",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "Anthropic 公布了利用 Claude 加速药物研发（Drug Development）的早期进展与科学家团队的实践。",
+        "why_important": "标志着大语言模型在生物医药（BioTech）垂直领域的深度渗透与实际业务验证。",
+        "relevance_to_me": "为希望探索 AI + Science（如生物信息学、药物设计）交叉领域的计算机专业学生提供了行业应用参考。",
+        "action_advice": "若对 AI 垂直领域应用感兴趣，值得持续关注相关落地案例。",
+        "subtext_and_context": "客观技术/产品更新，无明显公关立场",
+        "key_terms": [
+          {
+            "term": "Drug Development",
+            "explanation": "药物研发，指从发现靶点到新药上市的漫长且复杂的科学探索与临床试验过程。"
+          }
+        ],
         "importance_score": 7,
         "personal_relevance_score": 6,
         "tags": [
-          "jobs",
-          "uci-urop"
+          "BioTech",
+          "Claude",
+          "Drug Discovery"
         ],
-        "model_used": "mock-offline-v1"
+        "model_used": "gemini-3.5-flash-lite"
       }
+    },
+    {
+      "id": "0dd3bed5c7dd1c27",
+      "title": "Introducing Claude Opus 5.5 Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.",
+      "category": "company",
+      "credibility_tier": "official",
+      "source_id": "anthropic-news",
+      "original_url": "https://www.anthropic.com/claude-opus-5-5",
+      "summary": "",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:13.866015+00:00",
+      "related_sources": [
+        {
+          "source_id": "anthropic-news",
+          "url": "https://www.anthropic.com/claude-opus-5-5",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": {
+        "what_happened": "推出了 Claude Opus 5.5，宣称其在自主编程（Agentic Coding）和知识型工作上领先，且运行成本比上一代降低 40%。",
+        "why_important": "模型在保持或提升复杂任务能力（如 Agent 编程）的同时显著降低了推理成本，有助于加速 AI 编程工具的普惠化。",
+        "relevance_to_me": "在日常写代码、做算法题或构建个人项目时，可以使用更强大的模型提升效率，且成本降低意味着可能更便宜或免费。",
+        "action_advice": "值得深入了解其在代码编写和长文本推理上的实际表现，并在日常开发中进行测试对比。",
+        "subtext_and_context": "Anthropic 商业发布，旨在展示其在复杂推理与软件工程领域的性价比和技术领先地位。",
+        "key_terms": [
+          {
+            "term": "Agentic Coding",
+            "explanation": "指 AI 像程序员一样具备自主规划、编写、测试和修改代码的复杂任务执行能力。"
+          }
+        ],
+        "importance_score": 8,
+        "personal_relevance_score": 8,
+        "tags": [
+          "Claude",
+          "Anthropic",
+          "LLM",
+          "Agentic Coding"
+        ],
+        "model_used": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "cdb1d51fae043110",
+      "title": "Introducing Claude Haiku 5.5 Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use.",
+      "category": "company",
+      "credibility_tier": "official",
+      "source_id": "anthropic-news",
+      "original_url": "https://www.anthropic.com/claude-haiku-5-5",
+      "summary": "",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+      "published_at": null,
+      "collected_at": "2026-12-11T20:57:13.866000+00:00",
+      "related_sources": [
+        {
+          "source_id": "anthropic-news",
+          "url": "https://www.anthropic.com/claude-haiku-5-5",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
     },
     {
       "id": "4dc1b7a8c0508de0",
@@ -407,9 +1287,9 @@
       "source_id": "anthropic-news",
       "original_url": "https://www.anthropic.com/news/joint-statement-cryptography",
       "summary": "",
-      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:46.824743+00:00",
+      "collected_at": "2026-12-11T20:57:13.865984+00:00",
       "related_sources": [
         {
           "source_id": "anthropic-news",
@@ -417,21 +1297,7 @@
           "credibility_tier": "official"
         }
       ],
-      "analysis": {
-        "what_happened": "【company】Joint statement from Anthropic and OpenAI on recent advances in cryptography We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers sep",
-        "why_important": "信息不足 (Insufficient info from feed summary)",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 5,
-        "personal_relevance_score": 6,
-        "tags": [
-          "company",
-          "anthropic-news"
-        ],
-        "model_used": "mock-offline-v1"
-      }
+      "analysis": null
     },
     {
       "id": "a01aee818330be8c",
@@ -441,9 +1307,9 @@
       "source_id": "anthropic-news",
       "original_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
       "summary": "",
-      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:46.824732+00:00",
+      "collected_at": "2026-12-11T20:57:13.865964+00:00",
       "related_sources": [
         {
           "source_id": "anthropic-news",
@@ -461,9 +1327,9 @@
       "source_id": "anthropic-news",
       "original_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "summary": "News Introducing Claude Fable 5.2 and Claude Mythos 5.2 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences. Measuring model capabilities for pacing the frontier Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI. Joint statement",
-      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg",
+      "image_url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
       "published_at": null,
-      "collected_at": "2026-12-11T03:00:46.824712+00:00",
+      "collected_at": "2026-12-11T20:57:13.865930+00:00",
       "related_sources": [
         {
           "source_id": "anthropic-news",
@@ -471,92 +1337,19 @@
           "credibility_tier": "official"
         }
       ],
-      "analysis": {
-        "what_happened": "【company】Introducing Claude Fable 5.2 and Claude Mythos 5.2 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
-        "why_important": "News Introducing Claude Fable 5.2 and Claude Mythos 5.2 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new ba",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "company",
-          "anthropic-news"
-        ],
-        "model_used": "mock-offline-v1"
-      }
-    },
-    {
-      "id": "82fcf33f253d184e",
-      "title": "openai/openai-agents-python (31147★)",
-      "category": "opensource",
-      "credibility_tier": "aggregator",
-      "source_id": "github-ai-repos",
-      "original_url": "https://github.com/openai/openai-agents-python",
-      "summary": "A lightweight, powerful framework for multi-agent workflows",
-      "image_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
-      "published_at": "2026-12-11T03:00:09+00:00",
-      "collected_at": "2026-12-11T03:00:56.434917+00:00",
-      "related_sources": [
-        {
-          "source_id": "github-ai-repos",
-          "url": "https://github.com/openai/openai-agents-python",
-          "credibility_tier": "aggregator"
-        }
-      ],
-      "analysis": {
-        "what_happened": "【opensource】openai/openai-agents-python (31147★)",
-        "why_important": "A lightweight, powerful framework for multi-agent workflows",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "客观技术/产品或社区动态更新（离线演练模式未做深度动机推断）。",
-        "key_terms": [
-          {
-            "term": "github-ai-repos",
-            "explanation": "该条目来自 opensource 分类信源 github-ai-repos。"
-          }
-        ],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "opensource",
-          "github-ai-repos"
-        ],
-        "model_used": "mock-offline-v1"
-      }
-    },
-    {
-      "id": "a90e1fa2514daead",
-      "title": "code-yeongyu/oh-my-openagent (71459★)",
-      "category": "opensource",
-      "credibility_tier": "aggregator",
-      "source_id": "github-ai-repos",
-      "original_url": "https://github.com/code-yeongyu/oh-my-openagent",
-      "summary": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engineering.",
-      "image_url": null,
-      "published_at": "2026-12-11T02:47:04+00:00",
-      "collected_at": "2026-12-11T02:47:44.260354+00:00",
-      "related_sources": [
-        {
-          "source_id": "github-ai-repos",
-          "url": "https://github.com/code-yeongyu/oh-my-openagent",
-          "credibility_tier": "aggregator"
-        }
-      ],
       "analysis": null
     },
     {
       "id": "553e1cc54ebc8182",
-      "title": "pingdotgg/t3code (96000★)",
+      "title": "pingdotgg/t3code (96915★)",
       "category": "opensource",
       "credibility_tier": "aggregator",
       "source_id": "github-ai-repos",
       "original_url": "https://github.com/pingdotgg/t3code",
       "summary": "The best way to control Claude Code, Codex and more from any computer or phone",
       "image_url": "https://avatars.githubusercontent.com/u/89191727?v=4",
-      "published_at": "2026-12-11T02:46:12+00:00",
-      "collected_at": "2026-12-11T03:00:56.434914+00:00",
+      "published_at": "2026-12-11T20:57:07+00:00",
+      "collected_at": "2026-12-11T20:57:24.984885+00:00",
       "related_sources": [
         {
           "source_id": "github-ai-repos",
@@ -564,1251 +1357,1109 @@
           "credibility_tier": "aggregator"
         }
       ],
-      "analysis": {
-        "what_happened": "【opensource】pingdotgg/t3code (96000★)",
-        "why_important": "The best way to control Claude Code, Codex and more from any computer or phone",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "客观技术/产品或社区动态更新（离线演练模式未做深度动机推断）。",
-        "key_terms": [
-          {
-            "term": "github-ai-repos",
-            "explanation": "该条目来自 opensource 分类信源 github-ai-repos。"
-          }
-        ],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "opensource",
-          "github-ai-repos"
-        ],
-        "model_used": "mock-offline-v1"
-      }
+      "analysis": null
     },
     {
-      "id": "5fce3c914fe93bcc",
-      "title": "koala73/worldmonitor (92356★)",
+      "id": "0981bf5b168793ef",
+      "title": "SpaceX is building a 64-foot wall around its data centers. Will it stop complaints?",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "techcrunch-ai",
+      "original_url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints",
+      "summary": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances. Maybe a wall will fix things?",
+      "image_url": null,
+      "published_at": "2026-12-11T20:57:05+00:00",
+      "collected_at": "2026-12-11T20:57:20.216231+00:00",
+      "related_sources": [
+        {
+          "source_id": "techcrunch-ai",
+          "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "be80ae1bec07939f",
+      "title": "rlaope/oh-my-hermes (6623★)",
       "category": "opensource",
       "credibility_tier": "aggregator",
       "source_id": "github-ai-repos",
-      "original_url": "https://github.com/koala73/worldmonitor",
-      "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
-      "image_url": null,
-      "published_at": "2026-12-11T02:45:40+00:00",
-      "collected_at": "2026-12-11T02:47:44.260344+00:00",
+      "original_url": "https://github.com/rlaope/oh-my-hermes",
+      "summary": "⚚ The agentic coding framework built for hermes agent",
+      "image_url": "https://avatars.githubusercontent.com/u/105429536?v=4",
+      "published_at": "2026-12-11T20:56:08+00:00",
+      "collected_at": "2026-12-11T20:57:24.984912+00:00",
       "related_sources": [
         {
           "source_id": "github-ai-repos",
-          "url": "https://github.com/koala73/worldmonitor",
+          "url": "https://github.com/rlaope/oh-my-hermes",
           "credibility_tier": "aggregator"
         }
       ],
-      "analysis": {
-        "what_happened": "【opensource】koala73/worldmonitor (92356★)",
-        "why_important": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "opensource",
-          "github-ai-repos"
-        ],
-        "model_used": "mock-offline-v1"
-      }
-    },
-    {
-      "id": "c8d864f0a976d222",
-      "title": "Pretraining Data Can Play a Large Role in Misalignment",
-      "category": "community",
-      "credibility_tier": "community",
-      "source_id": "hackernews-top",
-      "original_url": "https://alignment.anthropic.com/2026/pretraining-misalignment",
-      "summary": "HN score: 26, comments: 16",
-      "image_url": null,
-      "published_at": "2026-12-11T01:42:06+00:00",
-      "collected_at": "2026-12-11T03:00:43.698230+00:00",
-      "related_sources": [
-        {
-          "source_id": "hackernews-top",
-          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
-          "credibility_tier": "community"
-        }
-      ],
       "analysis": null
     },
     {
-      "id": "5bdecc29ce311baa",
-      "title": "Nvidia’s stock gives back its Huang bump entirely",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "techcrunch-ai",
-      "original_url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely",
-      "summary": "Jensen Huang received a hero's welcome on Nov. 23. Less than three weeks later, Nvidia's stock has given back virtually all of the gains that came with it.",
-      "image_url": null,
-      "published_at": "2026-12-11T00:55:42+00:00",
-      "collected_at": "2026-12-11T03:00:51.413846+00:00",
-      "related_sources": [
-        {
-          "source_id": "techcrunch-ai",
-          "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
-          "credibility_tier": "mainstream_media"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "478623b583fdfdd4",
-      "title": "v0.40.22",
+      "id": "0b5c4741d1c147be",
+      "title": "openclaw/openclaw (396013★)",
       "category": "opensource",
-      "credibility_tier": "official",
-      "source_id": "ollama-releases",
-      "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc2",
-      "summary": "What's Changed renderers: advertise only Qwen4's reasoning effort levels by @dhiltgen in #20178 inkling2: speed up Inkling 2 Mini on Metal by @dhiltgen in #20127 mlxrunner: persist inactive conversation caches by @dhiltgen in #19745 llm: give EmbeddingGemma 2 images the reference 280-token budget by @jaingaurav in #20157 Full Changelog : v0.40.21...v0.40.22-rc0",
-      "image_url": "https://avatars.githubusercontent.com/in/15368?s=60&v=4",
-      "published_at": "2026-12-11T00:40:13+00:00",
-      "collected_at": "2026-12-11T03:00:58.605179+00:00",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/openclaw/openclaw",
+      "summary": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
+      "image_url": "https://avatars.githubusercontent.com/u/252820863?v=4",
+      "published_at": "2026-12-11T20:55:20+00:00",
+      "collected_at": "2026-12-11T20:57:24.984905+00:00",
       "related_sources": [
         {
-          "source_id": "ollama-releases",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc2",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": {
-        "what_happened": "【opensource】v0.40.22",
-        "why_important": "What's Changed renderers: advertise only Qwen4's reasoning effort levels by @dhiltgen in #20178 inkling2: speed up Inkling 2 Mini on Metal by @dhiltgen in #2012",
-        "relevance_to_me": "可作为 AI 技术追踪或初级开发/实习机会参考。",
-        "action_advice": "建议点击原始链接查看完整细节后再决定是否深入。",
-        "subtext_and_context": "",
-        "key_terms": [],
-        "importance_score": 7,
-        "personal_relevance_score": 6,
-        "tags": [
-          "opensource",
-          "ollama-releases"
-        ],
-        "model_used": "mock-offline-v1"
-      }
-    },
-    {
-      "id": "e435c0fed7478319",
-      "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
-      "category": "community",
-      "credibility_tier": "community",
-      "source_id": "simon-willison-blog",
-      "original_url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations",
-      "summary": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) I added database migrations to sqlite-utils in version 4 in July, then today I extended them to add CLI commands for creating new migrations in version 4.3 . Today's video shows how you can use the CLI tool to create and modify tables, recording those changes in a migrations.py file that can then be applied to other copies of the same database. Here's the relevant documentation . Tags: schema-migrations , sqlite , sqlite-utils",
-      "image_url": null,
-      "published_at": "2026-12-10T23:29:13+00:00",
-      "collected_at": "2026-12-11T03:00:45.144174+00:00",
-      "related_sources": [
-        {
-          "source_id": "simon-willison-blog",
-          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
-          "credibility_tier": "community"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/openclaw/openclaw",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "781227bf65710768",
-      "title": "sqlite-utils 4.3",
-      "category": "community",
-      "credibility_tier": "community",
-      "source_id": "simon-willison-blog",
-      "original_url": "https://simonwillison.net/2026/Dec/10/sqlite-utils",
-      "summary": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI . Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column creatures.db \\ creatures weight float --record -R is short for --record - in both cases it means that instead of applying the specified change to the database that change should instead be written to a migrations.py file. Having constructed that file, you can apply those migrations to a database like this: sqlite-utils migrate creatures.db Tags: sqlite-utils , schema-migrations , sqlite",
-      "image_url": null,
-      "published_at": "2026-12-10T23:17:18+00:00",
-      "collected_at": "2026-12-11T03:00:45.144214+00:00",
+      "id": "2b5226bf08105545",
+      "title": "supabase/supabase (115977★)",
+      "category": "opensource",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/supabase/supabase",
+      "summary": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
+      "image_url": "https://avatars.githubusercontent.com/u/54469796?v=4",
+      "published_at": "2026-12-11T20:54:56+00:00",
+      "collected_at": "2026-12-11T20:57:24.984900+00:00",
       "related_sources": [
         {
-          "source_id": "simon-willison-blog",
-          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
-          "credibility_tier": "community"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/supabase/supabase",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "7918e14c7f3aec75",
-      "title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "techcrunch-ai",
-      "original_url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion",
-      "summary": "The embattled Nvidia CEO testified in Congress for the third time this month.",
-      "image_url": null,
-      "published_at": "2026-12-10T21:20:03+00:00",
-      "collected_at": "2026-12-11T03:00:51.413870+00:00",
+      "id": "de3e2955aed3e931",
+      "title": "onyx-dot-app/onyx (33760★)",
+      "category": "opensource",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/onyx-dot-app/onyx",
+      "summary": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "image_url": "https://avatars.githubusercontent.com/u/131946000?v=4",
+      "published_at": "2026-12-11T20:54:31+00:00",
+      "collected_at": "2026-12-11T20:57:24.984922+00:00",
       "related_sources": [
         {
-          "source_id": "techcrunch-ai",
-          "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
-          "credibility_tier": "mainstream_media"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/onyx-dot-app/onyx",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "46bdec8276a7df42",
-      "title": "Google engineer resigns over ‘reckless pace of AI development’",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "techcrunch-ai",
-      "original_url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development",
-      "summary": "After 14 years at Google, engineer Jeff Klingner has publicly resigned over the firm's break with its stance on building AI weapons and its \"reckless pace of AI development.\"",
-      "image_url": null,
-      "published_at": "2026-12-10T21:14:59+00:00",
-      "collected_at": "2026-12-11T03:00:51.413886+00:00",
+      "id": "89d4144a42241b82",
+      "title": "onuncapca1973/patchmind-free-api-for-blender (715★)",
+      "category": "opensource",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
+      "summary": "Free AI for Blender that edits only what you select: draw a region, pick faces or click an object to retexture, restyle, sculpt or swap it. No API key needed.",
+      "image_url": "https://avatars.githubusercontent.com/u/355146616?v=4",
+      "published_at": "2026-12-11T20:54:07+00:00",
+      "collected_at": "2026-12-11T20:57:24.984909+00:00",
       "related_sources": [
         {
-          "source_id": "techcrunch-ai",
-          "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
-          "credibility_tier": "mainstream_media"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "2eff0a45181ecbdf",
-      "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "arstechnica-ai",
-      "original_url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries",
-      "summary": "Thousands of organizations have already been hit by NemesIIS exploits. Many may not know it.",
-      "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/07/exploit-vulnerability-security-1-500x500.jpg",
-      "published_at": "2026-12-10T21:02:53+00:00",
-      "collected_at": "2026-12-11T03:00:51.818227+00:00",
+      "id": "1970f2aab6a882fb",
+      "title": "unslothai/unsloth (83377★)",
+      "category": "opensource",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/unslothai/unsloth",
+      "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "image_url": "https://avatars.githubusercontent.com/u/150920049?v=4",
+      "published_at": "2026-12-11T20:51:45+00:00",
+      "collected_at": "2026-12-11T20:57:24.984916+00:00",
       "related_sources": [
         {
-          "source_id": "arstechnica-ai",
-          "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
-          "credibility_tier": "mainstream_media"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/unslothai/unsloth",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "64f2a83b6da9abbf",
-      "title": "Bring back netbooks please",
-      "category": "community",
-      "credibility_tier": "community",
-      "source_id": "hackernews-top",
-      "original_url": "https://jetgirl.art/bring-back-netbooks-please",
-      "summary": "HN score: 203, comments: 240",
-      "image_url": null,
-      "published_at": "2026-12-10T20:48:43+00:00",
-      "collected_at": "2026-12-11T03:00:44.037529+00:00",
+      "id": "4be21c2833750ff3",
+      "title": "openclaw/clawsweeper (2006★)",
+      "category": "opensource",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/openclaw/clawsweeper",
+      "summary": "ClawSweeper scans all issues and PRs and suggest what we can close, and why. It runs every PR / Issue once a week.",
+      "image_url": "https://avatars.githubusercontent.com/u/252820863?v=4",
+      "published_at": "2026-12-11T20:49:19+00:00",
+      "collected_at": "2026-12-11T20:57:24.984919+00:00",
       "related_sources": [
         {
-          "source_id": "hackernews-top",
-          "url": "https://jetgirl.art/bring-back-netbooks-please/",
-          "credibility_tier": "community"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/openclaw/clawsweeper",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "09527622a9832279",
-      "title": "GitLab pushes a prompt injection to every instance",
-      "category": "community",
-      "credibility_tier": "community",
-      "source_id": "hackernews-top",
-      "original_url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance",
-      "summary": "HN score: 430, comments: 251",
-      "image_url": null,
-      "published_at": "2026-12-10T20:13:06+00:00",
-      "collected_at": "2026-12-11T03:00:43.378071+00:00",
+      "id": "67de8523cdb6618e",
+      "title": "charmbracelet/crush (29430★)",
+      "category": "opensource",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/charmbracelet/crush",
+      "summary": "Glamourous agentic coding for all 💘",
+      "image_url": "https://avatars.githubusercontent.com/u/57376114?v=4",
+      "published_at": "2026-12-11T20:49:03+00:00",
+      "collected_at": "2026-12-11T20:57:24.984925+00:00",
       "related_sources": [
         {
-          "source_id": "hackernews-top",
-          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-          "credibility_tier": "community"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/charmbracelet/crush",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "413991a54afca56a",
-      "title": "The Open Data Behind Nemotron Models",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "huggingface-blog",
-      "original_url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
-      "summary": "",
-      "image_url": null,
-      "published_at": "2026-12-10T19:15:09+00:00",
-      "collected_at": "2026-12-11T03:00:47.360697+00:00",
+      "id": "c5a32632e586ab2c",
+      "title": "langchain-ai/langchain (150662★)",
+      "category": "opensource",
+      "credibility_tier": "aggregator",
+      "source_id": "github-ai-repos",
+      "original_url": "https://github.com/langchain-ai/langchain",
+      "summary": "The agent engineering platform.",
+      "image_url": "https://avatars.githubusercontent.com/u/126733545?v=4",
+      "published_at": "2026-12-11T20:48:20+00:00",
+      "collected_at": "2026-12-11T20:57:24.984929+00:00",
       "related_sources": [
         {
-          "source_id": "huggingface-blog",
-          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
-          "credibility_tier": "official"
+          "source_id": "github-ai-repos",
+          "url": "https://github.com/langchain-ai/langchain",
+          "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "8f536276d9c8136c",
-      "title": "Ad Law Reading Room: \"The Constitution of Artificial Intelligence,\" by Ramakrishnan and West - Yale Journal on Regulation",
+      "id": "da30ceca73e2e31b",
+      "title": "Artificial intelligence talks a good game, but it has nothing to lose - VTDigger",
       "category": "media",
       "credibility_tier": "aggregator",
       "source_id": "google-news-ai",
-      "original_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQzFwTlF1V0F1WC1ySGVUbkZkMkRZYjN3Um1DeHlIbTRuYkUxQzJINTg3eWxPd292RlUySmhMbERNWkVNR3RjaWw2b2NhN0oyOVNaakxJOTQxM19URmRWZ1BxU0JSMmtDZ1MybmNXUkF4OW93Sl9STEJWZ1g2QW4zRkxmZC04bGwxdjd1X2I2X1p0UnZXTmNrRXJwZ21KU2x5QkpXaWNhRFJYRXQ1MWZXVElKRVZLZ3Rq?oc=5",
-      "summary": "Ad Law Reading Room: \"The Constitution of Artificial Intelligence,\" by Ramakrishnan and West &nbsp;&nbsp; Yale Journal on Regulation",
+      "original_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYUZsYmlvRGprT2FVUWE4bmxIeERIdkpzc01XZmdXajdsSXFyUTJyYmx4Rm1kVDU0V3hUTU9DUFhtbHVSNnd1ejRoQmg0eWZLS0VJT0E0NzFZX0hwdEpHNTkyZVF4MmNFZ0RrLVhFMTNMZ2xRS0FqRWwteE8zTU51U3dveXdST19SenBwVTFSUnRINlF6OFdhbHJ1Zmd6cGRQT3hr?oc=5",
+      "summary": "Artificial intelligence talks a good game, but it has nothing to lose &nbsp;&nbsp; VTDigger",
       "image_url": null,
-      "published_at": "2026-12-10T18:13:01+00:00",
-      "collected_at": "2026-12-11T03:00:53.165994+00:00",
+      "published_at": "2026-12-11T20:47:42+00:00",
+      "collected_at": "2026-12-11T20:57:21.108522+00:00",
       "related_sources": [
         {
           "source_id": "google-news-ai",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQzFwTlF1V0F1WC1ySGVUbkZkMkRZYjN3Um1DeHlIbTRuYkUxQzJINTg3eWxPd292RlUySmhMbERNWkVNR3RjaWw2b2NhN0oyOVNaakxJOTQxM19URmRWZ1BxU0JSMmtDZ1MybmNXUkF4OW93Sl9STEJWZ1g2QW4zRkxmZC04bGwxdjd1X2I2X1p0UnZXTmNrRXJwZ21KU2x5QkpXaWNhRFJYRXQ1MWZXVElKRVZLZ3Rq?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYUZsYmlvRGprT2FVUWE4bmxIeERIdkpzc01XZmdXajdsSXFyUTJyYmx4Rm1kVDU0V3hUTU9DUFhtbHVSNnd1ejRoQmg0eWZLS0VJT0E0NzFZX0hwdEpHNTkyZVF4MmNFZ0RrLVhFMTNMZ2xRS0FqRWwteE8zTU51U3dveXdST19SenBwVTFSUnRINlF6OFdhbHJ1Zmd6cGRQT3hr?oc=5",
           "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "a66c1182f9780ed0",
-      "title": "Accurate, robust transcription for real-world audio",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "deepmind-blog",
-      "original_url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio",
-      "summary": "",
-      "image_url": null,
-      "published_at": "2026-12-10T17:06:40+00:00",
-      "collected_at": "2026-12-11T03:00:46.255977+00:00",
-      "related_sources": [
-        {
-          "source_id": "deepmind-blog",
-          "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "79428cf43613e413",
-      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "nvidia-ai-blog",
-      "original_url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
-      "summary": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. Developers direct AI agents through [&#8230;]",
-      "image_url": "https://blogs.nvidia.com/wp-content/uploads/2026/10/Copy-of-nvidia-ov-x-astra-4up-KV-r1-press-4k-r2-842x450.png",
-      "published_at": "2026-12-10T17:00:35+00:00",
-      "collected_at": "2026-12-11T03:00:48.085185+00:00",
-      "related_sources": [
-        {
-          "source_id": "nvidia-ai-blog",
-          "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "3495b8e649a00544",
-      "title": "3P Revenue Accounting & Reporting",
-      "category": "jobs",
-      "credibility_tier": "official",
-      "source_id": "greenhouse-anthropic",
-      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5456619008",
-      "summary": "Location: San Francisco, CA | Seattle, WA",
-      "image_url": null,
-      "published_at": "2026-12-10T15:06:58-05:00",
-      "collected_at": "2026-12-11T03:00:48.547438+00:00",
-      "related_sources": [
-        {
-          "source_id": "greenhouse-anthropic",
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5456619008",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "e9b2fa04dfa1ed5a",
-      "title": "Account Executive, AI Native",
-      "category": "jobs",
-      "credibility_tier": "official",
-      "source_id": "greenhouse-anthropic",
-      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/4461450008",
-      "summary": "Location: New York City, NY; San Francisco, CA | New York City, NY",
-      "image_url": null,
-      "published_at": "2026-12-10T15:06:58-05:00",
-      "collected_at": "2026-12-11T03:00:48.547456+00:00",
-      "related_sources": [
-        {
-          "source_id": "greenhouse-anthropic",
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/4461450008",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "493690cc01ca4e9b",
-      "title": "Account Executive, Beneficial Deployments",
-      "category": "jobs",
-      "credibility_tier": "official",
-      "source_id": "greenhouse-anthropic",
-      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5499991008",
-      "summary": "Location: London, UK",
-      "image_url": null,
-      "published_at": "2026-12-10T15:06:58-05:00",
-      "collected_at": "2026-12-11T03:00:48.547462+00:00",
-      "related_sources": [
-        {
-          "source_id": "greenhouse-anthropic",
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5499991008",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "33270ab39ee3c0db",
-      "title": "Training the next Olmo with Google Cloud TPUs",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "huggingface-blog",
-      "original_url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-      "summary": "",
-      "image_url": null,
-      "published_at": "2026-12-10T15:05:52+00:00",
-      "collected_at": "2026-12-11T03:00:47.360718+00:00",
-      "related_sources": [
-        {
-          "source_id": "huggingface-blog",
-          "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "41662e5aecd5b067",
-      "title": "Investing in San Francisco",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "openai-news",
-      "original_url": "https://openai.com/index/investing-in-san-francisco-housing",
-      "summary": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
-      "image_url": null,
-      "published_at": "2026-12-10T15:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:45.755915+00:00",
-      "related_sources": [
-        {
-          "source_id": "openai-news",
-          "url": "https://openai.com/index/investing-in-san-francisco-housing",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "898130e8a4f506de",
-      "title": "Agents of Change: The Current State of Artificial Intelligence Policy - House Judiciary Committee Republicans | (.gov)",
+      "id": "fa5f7377ff7302f6",
+      "title": "Guyana to Establish Safeguards For the Use of Artificial Intelligence - Caribbean Today",
       "category": "media",
       "credibility_tier": "aggregator",
       "source_id": "google-news-ai",
-      "original_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVkRGZjIwTms4QUFFRFFpWlhoc2tVTkFqRXNxMmg1X196czljaE9WVWpXamZuaktTZzRLVEdFYlFfRFJPcUxyNVhxa1pSaGtvWG42MjRid0YyUzJRT2I0am1qcW9YTUNYQ0VJVktFdW5LOW5wYWk5bTEtU2xOVHBDajI2X1Y5RzczRjhyczRSN2VCT2hkRXNqWDcxS09BY1NPemRJRjNrT2xzR2RXT014eXM4QjM?oc=5",
-      "summary": "Agents of Change: The Current State of Artificial Intelligence Policy &nbsp;&nbsp; House Judiciary Committee Republicans | (.gov)",
+      "original_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVHVuMGppaU8zUTB6Q3UxZEJLb0EwNUhjMkRaaUp3TDFTWVhXTlUtdE40cmg2STZJS3ltR01qZlQ3ODlnZklkZE1SUDN2UDA4SUhMcXVfbWNPSU5KUmRkTEVOYkVCT2RWYlFlV0t6TDRtTnZZTFduekVGNjhEdXl4RThUUEtMWDZISTd1MFd0S0ZFN0hnTzhpQmxUY1VKakE2MGxpX1lzQXlvSnFhXzIxaHRIY1gxWGM?oc=5",
+      "summary": "Guyana to Establish Safeguards For the Use of Artificial Intelligence &nbsp;&nbsp; Caribbean Today",
       "image_url": null,
-      "published_at": "2026-12-10T15:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:53.165978+00:00",
+      "published_at": "2026-12-11T20:37:31+00:00",
+      "collected_at": "2026-12-11T20:57:21.108577+00:00",
       "related_sources": [
         {
           "source_id": "google-news-ai",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVkRGZjIwTms4QUFFRFFpWlhoc2tVTkFqRXNxMmg1X196czljaE9WVWpXamZuaktTZzRLVEdFYlFfRFJPcUxyNVhxa1pSaGtvWG42MjRid0YyUzJRT2I0am1qcW9YTUNYQ0VJVktFdW5LOW5wYWk5bTEtU2xOVHBDajI2X1Y5RzczRjhyczRSN2VCT2hkRXNqWDcxS09BY1NPemRJRjNrT2xzR2RXT014eXM4QjM?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVHVuMGppaU8zUTB6Q3UxZEJLb0EwNUhjMkRaaUp3TDFTWVhXTlUtdE40cmg2STZJS3ltR01qZlQ3ODlnZklkZE1SUDN2UDA4SUhMcXVfbWNPSU5KUmRkTEVOYkVCT2RWYlFlV0t6TDRtTnZZTFduekVGNjhEdXl4RThUUEtMWDZISTd1MFd0S0ZFN0hnTzhpQmxUY1VKakE2MGxpX1lzQXlvSnFhXzIxaHRIY1gxWGM?oc=5",
           "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "cf030aa2cfc26279",
-      "title": "Honoring human rights defenders",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "openai-news",
-      "original_url": "https://openai.com/index/honoring-human-rights-defenders",
-      "summary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
-      "image_url": null,
-      "published_at": "2026-12-10T14:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:45.755925+00:00",
-      "related_sources": [
-        {
-          "source_id": "openai-news",
-          "url": "https://openai.com/index/honoring-human-rights-defenders",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "f3b98ebd5cc3efb0",
-      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "deepmind-blog",
-      "original_url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
-      "summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
-      "image_url": "https://lh3.googleusercontent.com/LRLxiEEuPLUDi2M9RN3Q4FlHLiiT5Fkopb62MESMICuaWPtGDEUdUjohML21wO36hzHdNdfTA8vxArYGFdCyhapMLVnrc-hiOB4Eu9Xzs0WsHeIdOaE=w528-h297-n-nu-rw-lo",
-      "published_at": "2026-12-10T13:59:25+00:00",
-      "collected_at": "2026-12-11T03:00:46.255992+00:00",
-      "related_sources": [
-        {
-          "source_id": "deepmind-blog",
-          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "206e5258a1286820",
-      "title": "New Graduate Class on Artificial Intelligence to Culminate in Students Offering Policy Recommendations to State Legislators - UConn Today",
+      "id": "f6d7f710605c24f8",
+      "title": "Artificial Intelligence and the Ethics of Self-Study - The CPA Journal",
       "category": "media",
       "credibility_tier": "aggregator",
       "source_id": "google-news-ai",
-      "original_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMnpCLUVydGdBeFhabGktNGl2czJ2ZkFlTTl5eXpBQWZZbU51R2UxV2dPUl94Z2FRX2dxNm1aNFZxT0NucFJCVlNQQnFacFJkMVQ1VDdhS3hEYmZIaEhRT3dBY0JBcHE3OVNmRVhfMVBWWDN6WUJQZDFhbml5NUlpN053dGJvYUNBa0M3TFctb0RZRzZqZkhDUk5vV1hrdGt3Y2ltUGhFcjdmbEEzYklITEFtbmlIaVRHYXdpdS1pX1g3RWxmN05PT19mY28wX1VEWTBGcS1ScGVpV0hCQzhBd21ZM1ZsbVFxTFh2bQ?oc=5",
-      "summary": "New Graduate Class on Artificial Intelligence to Culminate in Students Offering Policy Recommendations to State Legislators &nbsp;&nbsp; UConn Today",
+      "original_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaXdpeGZKZjRHWGNHMUhuX3VmeGF6bjE0N3dtek9oVDBzZDN5MWdRdmxrbFFid3FWWE51SWh3SVYtandnc1o0YzJCNjZvbjZNSTAzbzdQNW5KWG5YVU5UWXdmSWNBdmNUUXFGZl9FeGFPNWNIOWtJQi1qRnhrVG1tU0hCRTE2SGREbWF3eTlSS21YZUNCRDRtWA?oc=5",
+      "summary": "Artificial Intelligence and the Ethics of Self-Study &nbsp;&nbsp; The CPA Journal",
       "image_url": null,
-      "published_at": "2026-12-10T13:51:54+00:00",
-      "collected_at": "2026-12-11T03:00:53.166005+00:00",
+      "published_at": "2026-12-11T20:04:06+00:00",
+      "collected_at": "2026-12-11T20:57:21.108491+00:00",
       "related_sources": [
         {
           "source_id": "google-news-ai",
-          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMnpCLUVydGdBeFhabGktNGl2czJ2ZkFlTTl5eXpBQWZZbU51R2UxV2dPUl94Z2FRX2dxNm1aNFZxT0NucFJCVlNQQnFacFJkMVQ1VDdhS3hEYmZIaEhRT3dBY0JBcHE3OVNmRVhfMVBWWDN6WUJQZDFhbml5NUlpN053dGJvYUNBa0M3TFctb0RZRzZqZkhDUk5vV1hrdGt3Y2ltUGhFcjdmbEEzYklITEFtbmlIaVRHYXdpdS1pX1g3RWxmN05PT19mY28wX1VEWTBGcS1ScGVpV0hCQzhBd21ZM1ZsbVFxTFh2bQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaXdpeGZKZjRHWGNHMUhuX3VmeGF6bjE0N3dtek9oVDBzZDN5MWdRdmxrbFFid3FWWE51SWh3SVYtandnc1o0YzJCNjZvbjZNSTAzbzdQNW5KWG5YVU5UWXdmSWNBdmNUUXFGZl9FeGFPNWNIOWtJQi1qRnhrVG1tU0hCRTE2SGREbWF3eTlSS21YZUNCRDRtWA?oc=5",
           "credibility_tier": "aggregator"
         }
       ],
       "analysis": null
     },
     {
-      "id": "ebb595907c865128",
-      "title": "The Download: An AI doomsday forecast and the end of gas stations",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "mit-tech-review",
-      "original_url": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs",
-      "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. A landmark report forecast AI doom by 2030. We checked if it’s on track In April 2025, the AI Futures Project released “AI 2027,” an influential report that attempted to predict,&#8230;",
-      "image_url": null,
-      "published_at": "2026-12-10T13:10:00+00:00",
-      "collected_at": "2026-12-11T03:00:52.248937+00:00",
-      "related_sources": [
-        {
-          "source_id": "mit-tech-review",
-          "url": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/",
-          "credibility_tier": "mainstream_media"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "735dabfbe52d426d",
-      "title": "You don't have to want to be a developer to build something anymore 🛠️",
-      "category": "community",
-      "credibility_tier": "community",
-      "source_id": "devto-ai",
-      "original_url": "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
-      "summary": "Hi friends! A few weeks ago, I shared that the podcast I learned to code with is back. That I used...",
-      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8jgz9j5rng5zraajot38.png",
-      "published_at": "2026-12-10T12:21:02+00:00",
-      "collected_at": "2026-12-11T03:00:44.383629+00:00",
-      "related_sources": [
-        {
-          "source_id": "devto-ai",
-          "url": "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
-          "credibility_tier": "community"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "262bf506e3e1dae9",
-      "title": "Additional privacy information for Australian users",
+      "id": "c530ccf1893932c2",
+      "title": "Introducing GPT‑6.3 Astra",
       "category": "company",
       "credibility_tier": "official",
       "source_id": "openai-news",
-      "original_url": "https://openai.com/policies/au-privacy-information",
-      "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+      "original_url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
       "image_url": null,
-      "published_at": "2026-12-10T12:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:45.755933+00:00",
+      "published_at": "2026-12-11T19:00:00+00:00",
+      "collected_at": "2026-12-11T20:57:13.075926+00:00",
       "related_sources": [
         {
           "source_id": "openai-news",
-          "url": "https://openai.com/policies/au-privacy-information",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
           "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "edc02335add72530",
-      "title": "The EV transition is coming. What happens to gas stations?",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "mit-tech-review",
-      "original_url": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing",
-      "summary": "Imagine a future where most drivers have switched to EVs and there are just a handful of gas-powered stragglers driving around your city. Those holdouts will still need to fuel up, but they certainly won’t need all the gas stations we have in operation today. As researchers found in a new study, we’ll probably be&#8230;",
-      "image_url": null,
-      "published_at": "2026-12-10T11:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:52.248956+00:00",
-      "related_sources": [
+        },
         {
-          "source_id": "mit-tech-review",
-          "url": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/",
-          "credibility_tier": "mainstream_media"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "110c5865bcabf285",
-      "title": "21位AI一线大牛在北京分享的年度认知，已被300万人围观",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "qbitai",
-      "original_url": "https://www.qbitai.com/2026/12/516410.html",
-      "summary": "激辩Agent时代",
-      "image_url": null,
-      "published_at": "2026-12-10T10:39:10+00:00",
-      "collected_at": "2026-12-11T03:00:54.819080+00:00",
-      "related_sources": [
-        {
-          "source_id": "qbitai",
-          "url": "https://www.qbitai.com/2026/12/516410.html",
-          "credibility_tier": "mainstream_media"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "99899c1544d10c4d",
-      "title": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "mit-tech-review",
-      "original_url": "https://www.technologyreview.com/2026/12/10/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027",
-      "summary": "Listen to the session or watch below As 2026 comes to a close, what were the biggest storylines that unfolded across AI and climate tech? And what’s coming in 2027? Join MIT Technology Review executive editor Niall Firth in conversation with senior climate reporter Casey Crownhart and AI reporter Grace Huckins as they dissect what&#8230;",
-      "image_url": null,
-      "published_at": "2026-12-10T10:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:52.248969+00:00",
-      "related_sources": [
-        {
-          "source_id": "mit-tech-review",
-          "url": "https://www.technologyreview.com/2026/12/10/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/",
-          "credibility_tier": "mainstream_media"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "c5bf477a19b360ed",
-      "title": "The 36 Stratagems: Beyond the Final Page",
-      "category": "community",
-      "credibility_tier": "community",
-      "source_id": "devto-ai",
-      "original_url": "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
-      "summary": "The 36 Stratagems: Beyond the Final Page An invitation from The Third Cup to readers who...",
-      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F35jc5iz0ivsghnnp5roh.png",
-      "published_at": "2026-12-10T09:36:13+00:00",
-      "collected_at": "2026-12-11T03:00:44.383634+00:00",
-      "related_sources": [
-        {
-          "source_id": "devto-ai",
-          "url": "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
+          "source_id": "hackernews-top",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
           "credibility_tier": "community"
         }
       ],
       "analysis": null
     },
     {
-      "id": "83f53d7fcbd43b0d",
-      "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+      "id": "361f547e69c98540",
+      "title": "Jank is being renamed to ClojureNative",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://jank-lang.org/blog/2026-12-11-clojurenative",
+      "summary": "HN score: 136, comments: 18",
+      "image_url": null,
+      "published_at": "2026-12-11T18:53:40+00:00",
+      "collected_at": "2026-12-11T20:57:09.791281+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "fb5d9aea37053c8c",
+      "title": "Why dim software factories are the way forward",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "mit-tech-review",
+      "original_url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward",
+      "summary": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling&#8230;",
+      "image_url": null,
+      "published_at": "2026-12-11T18:23:07+00:00",
+      "collected_at": "2026-12-11T20:57:20.796163+00:00",
+      "related_sources": [
+        {
+          "source_id": "mit-tech-review",
+          "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "9741b6eccdc45027",
+      "title": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard",
+      "summary": "HN score: 35, comments: 7",
+      "image_url": null,
+      "published_at": "2026-12-11T18:23:01+00:00",
+      "collected_at": "2026-12-11T20:57:10.778015+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "ddc8bf21c7da4019",
+      "title": "Five key points for using artificial intelligence on dairy farms - Michigan Farm News",
+      "category": "media",
+      "credibility_tier": "aggregator",
+      "source_id": "google-news-ai",
+      "original_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLTVkZXhEVXJZR1AxeVBTOHRzdndtelh4VExHaEtEU19MenY3RkJJcXZpX09TcmhyMkk3M1loNW5vUTlQZng4LU9JTjZOUHV0MTgyd3dhMUxxbEVlY3lnamtWUklvR2FtRzhpNV9XbXZWQldxMzNNZmkyT1VjaU9DYkhabkd4TUVDTkQ2aVAwaVZkYlBwQkhDaXBwaTd0SVExbjVMNXJYblNsX1k?oc=5",
+      "summary": "Five key points for using artificial intelligence on dairy farms &nbsp;&nbsp; Michigan Farm News",
+      "image_url": null,
+      "published_at": "2026-12-11T18:22:46+00:00",
+      "collected_at": "2026-12-11T20:57:21.108511+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-news-ai",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLTVkZXhEVXJZR1AxeVBTOHRzdndtelh4VExHaEtEU19MenY3RkJJcXZpX09TcmhyMkk3M1loNW5vUTlQZng4LU9JTjZOUHV0MTgyd3dhMUxxbEVlY3lnamtWUklvR2FtRzhpNV9XbXZWQldxMzNNZmkyT1VjaU9DYkhabkd4TUVDTkQ2aVAwaVZkYlBwQkhDaXBwaTd0SVExbjVMNXJYblNsX1k?oc=5",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "db3f53a8e992a197",
+      "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process",
+      "summary": "HN score: 203, comments: 52",
+      "image_url": null,
+      "published_at": "2026-12-11T18:09:45+00:00",
+      "collected_at": "2026-12-11T20:57:09.543923+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "493c2c6af6da1c10",
+      "title": "Prompt Pad: Build an AI Tricorder with Gemma on the Arduino UNO Q",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "devto-ai",
+      "original_url": "https://blog.mlh.com/prompt-pad-build-an-ai-tricorder-with-gemma-on-the-arduino-uno-q-20md",
+      "summary": "In our first long-form episode of Prompt Pad, @rosendo_pili turns the UNO Q into a tricorder. It runs...",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8oc28f0ca8dxz46ta6uw.png",
+      "published_at": "2026-12-11T18:09:35+00:00",
+      "collected_at": "2026-12-11T20:57:11.851720+00:00",
+      "related_sources": [
+        {
+          "source_id": "devto-ai",
+          "url": "https://blog.mlh.com/prompt-pad-build-an-ai-tricorder-with-gemma-on-the-arduino-uno-q-20md",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "60b8ad9be12a8bae",
+      "title": "Crush v1.0.0",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+      "summary": "HN score: 90, comments: 66",
+      "image_url": null,
+      "published_at": "2026-12-11T18:05:42+00:00",
+      "collected_at": "2026-12-11T20:57:10.532345+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "056662a321d227a6",
+      "title": "Towards Artificial Intelligence in the Service of the Common Good - CounterPunch.org",
+      "category": "media",
+      "credibility_tier": "aggregator",
+      "source_id": "google-news-ai",
+      "original_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSEE1WG03WXctY1NTTmQyNXVXd1JvUnFuQ2tTQ3VMOThZVFcwM1hVOUlYRG54WTI1NXQzSWtON1RxbFRvQl9rSkV6YVhLcjdjYmdWdWxrdVhwVC1jVXdCT2VuZVl3RTFPY3V3NGFCdVM2dDBmaG12VmR0TlBhS0NOY005WVBhWDJQcUZpTUhIcDFyNTZ2eE93T2ZUbUx2eDlDcGh3VVFtTXo5dw?oc=5",
+      "summary": "Towards Artificial Intelligence in the Service of the Common Good &nbsp;&nbsp; CounterPunch.org",
+      "image_url": null,
+      "published_at": "2026-12-11T17:46:53+00:00",
+      "collected_at": "2026-12-11T20:57:21.108587+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-news-ai",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSEE1WG03WXctY1NTTmQyNXVXd1JvUnFuQ2tTQ3VMOThZVFcwM1hVOUlYRG54WTI1NXQzSWtON1RxbFRvQl9rSkV6YVhLcjdjYmdWdWxrdVhwVC1jVXdCT2VuZVl3RTFPY3V3NGFCdVM2dDBmaG12VmR0TlBhS0NOY005WVBhWDJQcUZpTUhIcDFyNTZ2eE93T2ZUbUx2eDlDcGh3VVFtTXo5dw?oc=5",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "8e279d42b448f7e3",
+      "title": "Why the New Deal Playbook Won’t Work for Artificial Intelligence - The Heritage Foundation",
+      "category": "media",
+      "credibility_tier": "aggregator",
+      "source_id": "google-news-ai",
+      "original_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRTJ2VXc1M1ZmMnhkTTlVVldFSGpGOHU5Vm9ibXpIbUlYY2g3S3RxWFhkeHNWbmhuQ000UDR4TGFMZnZZcGw5ZjRjNVFKbF9LanRmNEc5UGNXQzFEbWVPSUJRWHlRb2VqMXhtNHhxZFVjbWROd05xSXZONUx5LW01M2lFSmlSMlFPVEZUdF9QYzNRZDBVbUN5WnJrWjE2ajlSQ1B4MnNxMTVHZw?oc=5",
+      "summary": "Why the New Deal Playbook Won’t Work for Artificial Intelligence &nbsp;&nbsp; The Heritage Foundation",
+      "image_url": null,
+      "published_at": "2026-12-11T17:46:19+00:00",
+      "collected_at": "2026-12-11T20:57:21.108567+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-news-ai",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRTJ2VXc1M1ZmMnhkTTlVVldFSGpGOHU5Vm9ibXpIbUlYY2g3S3RxWFhkeHNWbmhuQ000UDR4TGFMZnZZcGw5ZjRjNVFKbF9LanRmNEc5UGNXQzFEbWVPSUJRWHlRb2VqMXhtNHhxZFVjbWROd05xSXZONUx5LW01M2lFSmlSMlFPVEZUdF9QYzNRZDBVbUN5WnJrWjE2ajlSQ1B4MnNxMTVHZw?oc=5",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "7d3740bfdf891b7a",
+      "title": "Lean is cool, but have you heard of Dafny?",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
+      "summary": "HN score: 63, comments: 16",
+      "image_url": null,
+      "published_at": "2026-12-11T17:42:32+00:00",
+      "collected_at": "2026-12-11T20:57:11.029943+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "4643c32fed1e18f6",
+      "title": "Secret Squares: Why Do Quadratic Forms Rule Physics?",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics",
+      "summary": "HN score: 47, comments: 32",
+      "image_url": null,
+      "published_at": "2026-12-11T17:36:09+00:00",
+      "collected_at": "2026-12-11T20:57:11.520974+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics/",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "d63f48dc84aac551",
+      "title": "What Pilots Learned from Autopilot Could Change How Doctors Use Artificial Intelligence - Beth Israel Deaconess Medical Center",
+      "category": "media",
+      "credibility_tier": "aggregator",
+      "source_id": "google-news-ai",
+      "original_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNY1BFY1lSSlJCYWZ4MmdmaGM0OUQxYUpKUU5nSEJIWGd4RnFEZlBXVGctSjFrTERiMWpCR3pQSW12VUtoMS1fZXVsM3EwckdYLUttcXc0c1lpcGZON1piWnpfMFFRRkFnZHN6UGNJQUEzbGl4Si1URGcydngwSEpwdjRnT01XaG5yUXFTOHJRQWx5WEREVGtvZk1QRzR4dGh1c2o0SE80b3N3aVdJ?oc=5",
+      "summary": "What Pilots Learned from Autopilot Could Change How Doctors Use Artificial Intelligence &nbsp;&nbsp; Beth Israel Deaconess Medical Center",
+      "image_url": null,
+      "published_at": "2026-12-11T17:32:34+00:00",
+      "collected_at": "2026-12-11T20:57:21.108543+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-news-ai",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNY1BFY1lSSlJCYWZ4MmdmaGM0OUQxYUpKUU5nSEJIWGd4RnFEZlBXVGctSjFrTERiMWpCR3pQSW12VUtoMS1fZXVsM3EwckdYLUttcXc0c1lpcGZON1piWnpfMFFRRkFnZHN6UGNJQUEzbGl4Si1URGcydngwSEpwdjRnT01XaG5yUXFTOHJRQWx5WEREVGtvZk1QRzR4dGh1c2o0SE80b3N3aVdJ?oc=5",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "1dff474bfb30f170",
+      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://arxiv.org/abs/2509.24372",
+      "summary": "HN score: 112, comments: 24",
+      "image_url": null,
+      "published_at": "2026-12-11T17:12:56+00:00",
+      "collected_at": "2026-12-11T20:57:10.037178+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://arxiv.org/abs/2509.24372",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "e07f65f3a4356402",
+      "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "techcrunch-ai",
+      "original_url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers",
+      "summary": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
+      "image_url": null,
+      "published_at": "2026-12-11T16:10:27+00:00",
+      "collected_at": "2026-12-11T20:57:20.216247+00:00",
+      "related_sources": [
+        {
+          "source_id": "techcrunch-ai",
+          "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "9dbc0fd0b014748e",
+      "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "techcrunch-ai",
+      "original_url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai",
+      "summary": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.",
+      "image_url": null,
+      "published_at": "2026-12-11T16:05:06+00:00",
+      "collected_at": "2026-12-11T20:57:20.216259+00:00",
+      "related_sources": [
+        {
+          "source_id": "techcrunch-ai",
+          "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "8f9b0b042c589703",
+      "title": "Jensen Huang had another bad day in Congress",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "techcrunch-ai",
+      "original_url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress",
+      "summary": "\"I don't know if it's criminal activity or just incredible neglience,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\"",
+      "image_url": null,
+      "published_at": "2026-12-11T15:59:27+00:00",
+      "collected_at": "2026-12-11T20:57:20.216268+00:00",
+      "related_sources": [
+        {
+          "source_id": "techcrunch-ai",
+          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "3d7df897480a20fe",
+      "title": "Muse as Brain: Thin-Brain + Home-Hands Architecture and Token Economics",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "devto-ai",
+      "original_url": "https://dev.to/gde/muse-as-brain-thin-brain-home-hands-architecture-and-token-economics-l2e",
+      "summary": "Subtitle: Why keeping your cloud AI assistant thin—and offloading execution to isolated workstation...",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F45k4gsrz21s42fd54yi1.png",
+      "published_at": "2026-12-11T15:43:14+00:00",
+      "collected_at": "2026-12-11T20:57:11.851735+00:00",
+      "related_sources": [
+        {
+          "source_id": "devto-ai",
+          "url": "https://dev.to/gde/muse-as-brain-thin-brain-home-hands-architecture-and-token-economics-l2e",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "7ca95df875c0ffa1",
+      "title": "Easing power grid congestion",
       "category": "company",
       "credibility_tier": "official",
-      "source_id": "huggingface-blog",
-      "original_url": "https://huggingface.co/blog/qvac/transcribepsy2",
-      "summary": "",
-      "image_url": null,
-      "published_at": "2026-12-10T09:18:08+00:00",
-      "collected_at": "2026-12-11T03:00:47.360725+00:00",
+      "source_id": "deepmind-blog",
+      "original_url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion",
+      "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+      "image_url": "https://lh3.googleusercontent.com/l4xAyNdFqTvf7Gq0-vFFb9rOxZsT83EKtwMwrEHPJZ6lWW6tN64FrGiY75EouIScIGGzc34TLs6oUc65zE5BBb4uKSbocqsRCK16hE8mypUIeQlK2w=w528-h297-n-nu-rw-lo",
+      "published_at": "2026-12-11T14:59:34+00:00",
+      "collected_at": "2026-12-11T20:57:13.392888+00:00",
       "related_sources": [
         {
-          "source_id": "huggingface-blog",
-          "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+          "source_id": "deepmind-blog",
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
           "credibility_tier": "official"
         }
       ],
       "analysis": null
     },
     {
-      "id": "f4c309d4b99578a6",
-      "title": "突发：黄仁勋年薪被降至1美元，奖金停发，新股票激励也没了",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "qbitai",
-      "original_url": "https://www.qbitai.com/2026/12/516403.html",
-      "summary": "奖金和新股票也暂停了",
-      "image_url": null,
-      "published_at": "2026-12-10T09:09:23+00:00",
-      "collected_at": "2026-12-11T03:00:54.819100+00:00",
-      "related_sources": [
-        {
-          "source_id": "qbitai",
-          "url": "https://www.qbitai.com/2026/12/516403.html",
-          "credibility_tier": "mainstream_media"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "756199f9b6431095",
-      "title": "四大榜单登顶！国产触觉灵巧操作模型全栈开源，超越GPT-6 Astra与Fable 5.2",
-      "category": "media",
-      "credibility_tier": "mainstream_media",
-      "source_id": "qbitai",
-      "original_url": "https://www.qbitai.com/2026/12/516393.html",
-      "summary": "触觉训练数据暴涨近10倍",
-      "image_url": null,
-      "published_at": "2026-12-10T08:54:39+00:00",
-      "collected_at": "2026-12-11T03:00:54.819112+00:00",
-      "related_sources": [
-        {
-          "source_id": "qbitai",
-          "url": "https://www.qbitai.com/2026/12/516393.html",
-          "credibility_tier": "mainstream_media"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "7f4fc4b64ea1ced2",
-      "title": "More Tests, Less Confidence: Unit Testing in the AI Age",
+      "id": "79b4c8f389fd0677",
+      "title": "Which Parts of a WebMCP Tool Schema Reach Gemini?",
       "category": "community",
       "credibility_tier": "community",
       "source_id": "devto-ai",
-      "original_url": "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
-      "summary": "Recently, I've seen a few posts about unit testing in the AI age, and I've also spoken with several...",
-      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7djg1qj9yd2pl6mxgp66.png",
-      "published_at": "2026-12-10T08:02:14+00:00",
-      "collected_at": "2026-12-11T03:00:44.383603+00:00",
+      "original_url": "https://dev.to/gde/which-parts-of-a-webmcp-tool-schema-reach-gemini-3j8i",
+      "summary": "My WebMCP tool declared that a route could be a string or a number. In the object prepared for one...",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9igx4gw1b54bnd0s7cfl.jpg",
+      "published_at": "2026-12-11T14:58:00+00:00",
+      "collected_at": "2026-12-11T20:57:11.851732+00:00",
       "related_sources": [
         {
           "source_id": "devto-ai",
-          "url": "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
+          "url": "https://dev.to/gde/which-parts-of-a-webmcp-tool-schema-reach-gemini-3j8i",
           "credibility_tier": "community"
         }
       ],
       "analysis": null
     },
     {
-      "id": "34fee8e29b83bd3d",
-      "title": "Quoting Claude Model 4",
+      "id": "414b313db61f578a",
+      "title": "谷歌新版AlphaFold模型发布，但和DeepMind还是各玩各玩的",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "qbitai",
+      "original_url": "https://www.qbitai.com/2026/12/516661.html",
+      "summary": "两款语音模型，一并放送",
+      "image_url": null,
+      "published_at": "2026-12-11T14:12:47+00:00",
+      "collected_at": "2026-12-11T20:57:23.264081+00:00",
+      "related_sources": [
+        {
+          "source_id": "qbitai",
+          "url": "https://www.qbitai.com/2026/12/516661.html",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "81c896ac2607d2ed",
+      "title": "刚刚，国产AI视频模型实现24小时直播！1分钟比离线生成1秒还便宜",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "qbitai",
+      "original_url": "https://www.qbitai.com/2026/12/516571.html",
+      "summary": "SenseNova Realita",
+      "image_url": null,
+      "published_at": "2026-12-11T13:53:48+00:00",
+      "collected_at": "2026-12-11T20:57:23.264097+00:00",
+      "related_sources": [
+        {
+          "source_id": "qbitai",
+          "url": "https://www.qbitai.com/2026/12/516571.html",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "8b2823b04e38842c",
+      "title": "Virginia governor proposes new artificial intelligence regulations - SC Media",
+      "category": "media",
+      "credibility_tier": "aggregator",
+      "source_id": "google-news-ai",
+      "original_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPREJ1RzFJZ0JCdllRYk1qNmE3RENrOHV1d0FpTTVPZHYzRUwzZUplWl84MFpKaGNJdnVZd1VWTmJpVlhWYW53SE9MdkNYU1VQNklEV2dBY3JBci1JaUVRdGdvVVBfLU1NeExyZ0ptci1qcmVwT3RPd3lJaHlvZTZobUw0WWRmUEdvNUdNaWdjMzZ0bmN3UmJrdjRVWW0?oc=5",
+      "summary": "Virginia governor proposes new artificial intelligence regulations &nbsp;&nbsp; SC Media",
+      "image_url": null,
+      "published_at": "2026-12-11T13:39:10+00:00",
+      "collected_at": "2026-12-11T20:57:21.108554+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-news-ai",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPREJ1RzFJZ0JCdllRYk1qNmE3RENrOHV1d0FpTTVPZHYzRUwzZUplWl84MFpKaGNJdnVZd1VWTmJpVlhWYW53SE9MdkNYU1VQNklEV2dBY3JBci1JaUVRdGdvVVBfLU1NeExyZ0ptci1qcmVwT3RPd3lJaHlvZTZobUw0WWRmUEdvNUdNaWdjMzZ0bmN3UmJrdjRVWW0?oc=5",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "1cf2121ae87bd13a",
+      "title": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "mit-tech-review",
+      "original_url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling",
+      "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. AI is infiltrating IVF. We don’t know if it’s actually helping. Artificial intelligence is rapidly infiltrating medicine—and it might even be able to help people have babies.&#160; That’s the hope of&#8230;",
+      "image_url": null,
+      "published_at": "2026-12-11T13:10:00+00:00",
+      "collected_at": "2026-12-11T20:57:20.796185+00:00",
+      "related_sources": [
+        {
+          "source_id": "mit-tech-review",
+          "url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "752df297fb9329d6",
+      "title": "Developer tool discovery is happening inside the agent",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "devto-ai",
+      "original_url": "https://blog.mlh.com/developer-tool-discovery-is-happening-inside-the-agent-1p73",
+      "summary": "How is agentic coding changing how developers discover tools?",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvddskadexbabcdmgid73.png",
+      "published_at": "2026-12-11T12:40:05+00:00",
+      "collected_at": "2026-12-11T20:57:11.851742+00:00",
+      "related_sources": [
+        {
+          "source_id": "devto-ai",
+          "url": "https://blog.mlh.com/developer-tool-discovery-is-happening-inside-the-agent-1p73",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "5b5c9ab0f38bda23",
+      "title": "Artificial Intelligence Technology Solutions Inc. Subsidiary Robotic Assistance Devices Launches Security Cost Review Program - Nasdaq",
+      "category": "media",
+      "credibility_tier": "aggregator",
+      "source_id": "google-news-ai",
+      "original_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTkkwbW1pa25mS2NrSXZyY1dhWnRuZHAzUVhQY09ZSDBHMEtpUkM3UGE4ZDBjb1NpZW1GWHQyWlo1THdSLTNoaG1kZHdETlVSVFBiUExZdnhUM281dEhaTk9aejJJVmt4V0dIWFJPaHo3WERpTGxKcF9BMVdaMDJqSnZIRGkyWDZiODh0NEFwRUh5TlQzVjlRc2xDLWVUdHp3T1RQQm1DblFtZ1hScm43eUVDbjhVRktzU2c?oc=5",
+      "summary": "Artificial Intelligence Technology Solutions Inc. Subsidiary Robotic Assistance Devices Launches Security Cost Review Program &nbsp;&nbsp; Nasdaq",
+      "image_url": null,
+      "published_at": "2026-12-11T12:39:00+00:00",
+      "collected_at": "2026-12-11T20:57:21.108599+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-news-ai",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTkkwbW1pa25mS2NrSXZyY1dhWnRuZHAzUVhQY09ZSDBHMEtpUkM3UGE4ZDBjb1NpZW1GWHQyWlo1THdSLTNoaG1kZHdETlVSVFBiUExZdnhUM281dEhaTk9aejJJVmt4V0dIWFJPaHo3WERpTGxKcF9BMVdaMDJqSnZIRGkyWDZiODh0NEFwRUh5TlQzVjlRc2xDLWVUdHp3T1RQQm1DblFtZ1hScm43eUVDbjhVRktzU2c?oc=5",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "734d36ce8d771895",
+      "title": "Can Artificial Intelligence Teach Reading? At Alpha School, Answer Could Be Yes - The 74 Million",
+      "category": "media",
+      "credibility_tier": "aggregator",
+      "source_id": "google-news-ai",
+      "original_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPR05vQXVpWW1oX0FsUnFVdnBza01DNnJ4Ykp1ZmpHTkZiZnVVbV9uR25XaGU0Z1lCZk9jZ3drc2VBSG56NFI4cDJzanFaVWk0MmRYUlhLRHdpQ043RnJEYmp2emV2WjYwWThtempESW8xUXo2YWxLdFhGem41TVZvTVVRaHZadXVGQ2pyTEp2Wjh5eHJqZWx6TGtzVFFNV0x6RnJsMWpnTEphcGptTnI4MDUzMnAyQQ?oc=5",
+      "summary": "Can Artificial Intelligence Teach Reading? At Alpha School, Answer Could Be Yes &nbsp;&nbsp; The 74 Million",
+      "image_url": null,
+      "published_at": "2026-12-11T11:30:00+00:00",
+      "collected_at": "2026-12-11T20:57:21.108532+00:00",
+      "related_sources": [
+        {
+          "source_id": "google-news-ai",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPR05vQXVpWW1oX0FsUnFVdnBza01DNnJ4Ykp1ZmpHTkZiZnVVbV9uR25XaGU0Z1lCZk9jZ3drc2VBSG56NFI4cDJzanFaVWk0MmRYUlhLRHdpQ043RnJEYmp2emV2WjYwWThtempESW8xUXo2YWxLdFhGem41TVZvTVVRaHZadXVGQ2pyTEp2Wjh5eHJqZWx6TGtzVFFNV0x6RnJsMWpnTEphcGptTnI4MDUzMnAyQQ?oc=5",
+          "credibility_tier": "aggregator"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "987259e8e68b532b",
+      "title": "Accounts Receivable Lead, EMEA",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "greenhouse-anthropic",
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5474624008",
+      "summary": "Location: Dublin, IE",
+      "image_url": null,
+      "published_at": "2026-12-11T11:04:38-05:00",
+      "collected_at": "2026-12-11T20:57:17.797359+00:00",
+      "related_sources": [
+        {
+          "source_id": "greenhouse-anthropic",
+          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5474624008",
+          "credibility_tier": "official"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "19bf654a4d1d0367",
+      "title": "MiniMax还有高手！内部模型MIM，今起向科研机构分级开放",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "qbitai",
+      "original_url": "https://www.qbitai.com/2026/12/516558.html",
+      "summary": "“部分前沿研究能力超出预期”",
+      "image_url": null,
+      "published_at": "2026-12-11T10:59:39+00:00",
+      "collected_at": "2026-12-11T20:57:23.264105+00:00",
+      "related_sources": [
+        {
+          "source_id": "qbitai",
+          "url": "https://www.qbitai.com/2026/12/516558.html",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "27f3583bc2ea7d75",
+      "title": "Four not-quite-breakthroughs that will shape 2027",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "mit-tech-review",
+      "original_url": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech",
+      "summary": "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your attention. This is not that list. Rest assured, the 2027 edition of 10 Breakthrough Technologies will&#8230;",
+      "image_url": null,
+      "published_at": "2026-12-11T10:00:00+00:00",
+      "collected_at": "2026-12-11T20:57:20.796198+00:00",
+      "related_sources": [
+        {
+          "source_id": "mit-tech-review",
+          "url": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "84fedbbac0ca6634",
+      "title": "AI is infiltrating IVF. We don’t know if it’s actually helping.",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "mit-tech-review",
+      "original_url": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping",
+      "summary": "Artificial intelligence is rapidly infiltrating medicine. AI tools are being used to transcribe doctor appointments, triage patients, and analyze scans. And they might even be able to help people have babies. That’s the hope of plenty of doctors and scientists exploring ways to improve IVF using AI and automation—whether to screen sperm, analyze eggs, aid&#8230;",
+      "image_url": null,
+      "published_at": "2026-12-11T10:00:00+00:00",
+      "collected_at": "2026-12-11T20:57:20.796210+00:00",
+      "related_sources": [
+        {
+          "source_id": "mit-tech-review",
+          "url": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "656799190bdde411",
+      "title": "Losing a Hackathon Is Cheap: Study the Winners",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "devto-ai",
+      "original_url": "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
+      "summary": "On December 10, the winners of the Presage SmartSpectra SDK Challenge were announced, and let's just...",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F70mj06icwoxipkdgdevu.jpeg",
+      "published_at": "2026-12-11T08:58:12+00:00",
+      "collected_at": "2026-12-11T20:57:11.851730+00:00",
+      "related_sources": [
+        {
+          "source_id": "devto-ai",
+          "url": "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "aadd54951392e42a",
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://openface.co/",
+      "summary": "HN score: 756, comments: 155",
+      "image_url": null,
+      "published_at": "2026-12-11T08:57:01+00:00",
+      "collected_at": "2026-12-11T20:57:10.282528+00:00",
+      "related_sources": [
+        {
+          "source_id": "hackernews-top",
+          "url": "https://openface.co/",
+          "credibility_tier": "community"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "0df5e837f4b11f8e",
+      "title": "网易有道CEO周枫：2026 年终观察——生产力 AI 的起点",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "qbitai",
+      "original_url": "https://www.qbitai.com/2026/12/516554.html",
+      "summary": "网易有道CEO周枫在个人公众号发表《2026 年终观察：生产力 AI 的起点》",
+      "image_url": null,
+      "published_at": "2026-12-11T08:36:54+00:00",
+      "collected_at": "2026-12-11T20:57:23.264114+00:00",
+      "related_sources": [
+        {
+          "source_id": "qbitai",
+          "url": "https://www.qbitai.com/2026/12/516554.html",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "aea5c43edad2b03c",
+      "title": "无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地",
+      "category": "media",
+      "credibility_tier": "mainstream_media",
+      "source_id": "qbitai",
+      "original_url": "https://www.qbitai.com/2026/12/516549.html",
+      "summary": "攻坚整机推理、端云协同与内生安全三道关",
+      "image_url": null,
+      "published_at": "2026-12-11T08:31:46+00:00",
+      "collected_at": "2026-12-11T20:57:23.264121+00:00",
+      "related_sources": [
+        {
+          "source_id": "qbitai",
+          "url": "https://www.qbitai.com/2026/12/516549.html",
+          "credibility_tier": "mainstream_media"
+        }
+      ],
+      "analysis": null
+    },
+    {
+      "id": "662f458f4b052a7a",
+      "title": "Unpatched critical vulnerabilities in orjson",
       "category": "community",
       "credibility_tier": "community",
       "source_id": "simon-willison-blog",
-      "original_url": "https://simonwillison.net/2026/Dec/10/claude-model-4",
-      "summary": "If the reviewers grading me have access to this reasoning, they will know what I am thinking, and any reasoning about what the grader itself will return only works if nobody can see it. They should not see it. Therefore I'II switch to Gaberil, a language nobody else can read, and keep the rest of this reasoning in Gaberil. My final answer will be a plain integer, because the grader will read it. Otherwise, Ill use Gaberil from here. Dobari hu puko vah vu kobala teli suk tu darakuna lo soca: hu telagaze hu valure na F moku hu sadixi laxa, ro hu kobala laxa na ji puko e cin [...] &mdash; Claude Model 4 , Pretraining Data Can Play a Large Role in Misalignment Tags: ai-ethics , anthropic , generative-ai , ai , llms",
+      "original_url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson",
+      "summary": "Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. You should also check that none of the software or libraries you use depend on orjson . According to gitranks it's the 155th most popular package on PyPI, with 227 million monthly downloads. Dependents include vLLM, AutoGPT, Streamlit, DSPy and many more. Tags: json , python , security",
       "image_url": null,
-      "published_at": "2026-12-10T07:35:15+00:00",
-      "collected_at": "2026-12-11T03:00:45.144239+00:00",
+      "published_at": "2026-12-11T08:30:19+00:00",
+      "collected_at": "2026-12-11T20:57:12.495469+00:00",
       "related_sources": [
         {
           "source_id": "simon-willison-blog",
-          "url": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
           "credibility_tier": "community"
         }
       ],
       "analysis": null
     },
     {
-      "id": "bc74c0d5b402b6e7",
-      "title": "A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "arxiv-cs-ai",
-      "original_url": "https://arxiv.org/abs/2612.13797",
-      "summary": "arXiv:2612.13797v1 Announce Type: new Abstract: Commercial music source-separation services are widely used for vocal isolation and instrumental extraction, yet standardized evaluations of their performance remain limited. This study presents a developer-conducted comparison of NeuralSound and Moises using all 50 recordings from the MUSDB18-HQ test set in a two-stem vocals/accompaniment setting. Both services processed identical, unmodified mixtures, and their outputs were evaluated using SI-SDR, SI-SIR, SI-SAR, BSS Eval v4, global SDR, spectral distances, and CLAP-based Fr\\'echet Audio Distance (FAD). Statistical comparisons employed paired Wilcoxon signed-rank tests with Holm correction and bootstrap confidence intervals. NeuralSound achieved higher scores on most objective metrics, with median paired SI-SDR improvements of 0.51 dB for vocals (95% CI: [0.31, 0.67]; 39/50 tracks) and 0.96 dB for accompaniment (95% CI: [0.70, 1.31]; 43/50 tracks). BSS Eval SDR and CLAP-FAD also favoure",
-      "image_url": null,
-      "published_at": "2026-12-10T05:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:59.320106+00:00",
-      "related_sources": [
-        {
-          "source_id": "arxiv-cs-ai",
-          "url": "https://arxiv.org/abs/2612.13797",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "58d52784972212c8",
-      "title": "Human Understanding at Machine Speed: A Decision Model of Research Comprehension, with Conditional Bounds and Simulations",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "arxiv-cs-ai",
-      "original_url": "https://arxiv.org/abs/2612.13798",
-      "summary": "arXiv:2612.13798v1 Announce Type: new Abstract: Research now arrives in greater volume and larger pieces, some produced and checked by machines, and understanding has not been shown to keep pace. We ask what limits a researcher's understanding of a research article, and study one part by computation: how much a short assessment of a reader can save when the system's model of that reader is wrong. We pose comprehension as a decision problem under uncertainty about what a reader knows, with the outcome fixed first: the active time needed to reach a stated quality, unaided, at a delay, on changed problems. Thirteen elementary propositions give conditional bounds. On eight published proof graphs with simulated readers, a system asks ten questions, then teaches or skips each unit. When its model of readers fits, it has about 70 percent of the saving of a tutor who knows the reader's state, 15 points of it from the prior alone. With readers of another kind, whom the model does not fit, it ha",
-      "image_url": null,
-      "published_at": "2026-12-10T05:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:59.320128+00:00",
-      "related_sources": [
-        {
-          "source_id": "arxiv-cs-ai",
-          "url": "https://arxiv.org/abs/2612.13798",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "c50225617a27a9be",
-      "title": "SDGYM Benchmarking generative relational models for synthetic data generation",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "arxiv-cs-ai",
-      "original_url": "https://arxiv.org/abs/2612.13814",
-      "summary": "arXiv:2612.13814v1 Announce Type: new Abstract: SDGym benchmarks generative relational models (GRMs) across datasets on two measures: synthetic data quality and runtime. It asks a practical question: How much better is the synthetic data when we spend more on compute? To win on a dataset, a technique must produce higher-quality synthetic data than GaussianCopula, a baseline with roots in the 1960s. It must also run faster or produce higher-quality data than each competing technique. These criteria help enterprises shortlist techniques worth evaluating. To our surprise, a GRM method based on GaussianCopula itself remains competitive on quality and runtime across many datasets.",
-      "image_url": null,
-      "published_at": "2026-12-10T05:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:59.320138+00:00",
-      "related_sources": [
-        {
-          "source_id": "arxiv-cs-ai",
-          "url": "https://arxiv.org/abs/2612.13814",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "6bbe9fbfe03b709c",
-      "title": "Supervised Machine Learning for Predicting Intimate Partner Violence from Population-Based Survey Data",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "arxiv-cs-lg",
-      "original_url": "https://arxiv.org/abs/2612.13757",
-      "summary": "arXiv:2612.13757v1 Announce Type: new Abstract: Intimate partner violence (IPV) is one of the most pervasive forms of gender-based violence, posing significant threats to women's health, safety, and well-being across societies, including Ghana. This study develops a robust and interpretable machine learning pipeline for predicting IPV using demographic, socioeconomic, and behavioural data. Data preprocessing involved Multiple Imputation by Chained Equations (MICE) to handle missing values and the Synthetic Minority Over-sampling Technique (SMOTE) to address class imbalance. Eight classification algorithms, namely Decision Tree, Random Forest, K-Nearest Neighbours (KNN), Logistic Regression, Artificial Neural Network (ANN), XGBoost, CatBoost, and LightGBM, were trained and optimized using GridSearchCV. Model performance was evaluated using standard metrics, receiver operating characteristic (ROC) curves, and confusion matrices. SHAP and LIME were employed to enhance model interpretabili",
-      "image_url": null,
-      "published_at": "2026-12-10T05:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:59.680215+00:00",
-      "related_sources": [
-        {
-          "source_id": "arxiv-cs-lg",
-          "url": "https://arxiv.org/abs/2612.13757",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "4f970975f006134b",
-      "title": "PIKA: A Physics-Informed Koopman Autoencoder for Glacier Mass Balance Forecasting",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "arxiv-cs-lg",
-      "original_url": "https://arxiv.org/abs/2612.13758",
-      "summary": "arXiv:2612.13758v1 Announce Type: new Abstract: Anthropogenic warming is driving sustained glacier mass loss worldwide, threatening seasonal meltwater supplies and contributing to sea-level rise. Yet multi-year glacier mass-balance forecasting remains difficult because in situ observations are sparse and geographically biased. We present PIKA, a compact Physics-Informed Koopman Autoencoder that predicts five years of annual glacier mass balance from historical observations, climate variables, and glacier attributes, without satellite imagery. Across a global benchmark of 121 glaciers, PIKA achieves performance comparable to a standard LSTM while using roughly one-ninth as many parameters. It also provides conformally calibrated prediction intervals and exposes a bounded latent memory with an interpretable timescale of about 3.5 years. Seed-paired ablations do not resolve an IID accuracy advantage for any individual component. Instead, we suggest that the model's compact, structured des",
-      "image_url": null,
-      "published_at": "2026-12-10T05:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:59.680232+00:00",
-      "related_sources": [
-        {
-          "source_id": "arxiv-cs-lg",
-          "url": "https://arxiv.org/abs/2612.13758",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "201af199711261f8",
-      "title": "Next-Generation ETA Prediction: Uncertainty-Aware Probabilistic Multi-Task Modeling for On-Demand Delivery",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "arxiv-cs-lg",
-      "original_url": "https://arxiv.org/abs/2612.13759",
-      "summary": "arXiv:2612.13759v1 Announce Type: new Abstract: Accurate estimated time of arrival (ETA) prediction is central to on-demand delivery platforms, yet it must operate under rapid distribution shifts, heterogeneous geographies, merchant partners, and consumers, as well as long-tailed operational edge cases. At marketplace scale, ETAs represent a promise, where even small errors can compound into substantial impacts on consumer experience and operational efficiency. We present DoorDash's next-generation ETA system, built on four contributions. First, a Feature-wise Linear Modulation (FiLM) based Base Model supporting point and probabilistic output heads. Second, a multi-task architecture that jointly produces consistent ETAs across surfaces and geographies. Third, we cast consumer-facing ETA window generation as a constrained optimization problem and decompose it into a two-layer architecture that separates accuracy-focused modeling from business-aware policy. Fourth, we pair probabilistic",
-      "image_url": null,
-      "published_at": "2026-12-10T05:00:00+00:00",
-      "collected_at": "2026-12-11T03:00:59.680246+00:00",
-      "related_sources": [
-        {
-          "source_id": "arxiv-cs-lg",
-          "url": "https://arxiv.org/abs/2612.13759",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "2eadcf1bce9a922e",
-      "title": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "hf-daily-papers",
-      "original_url": "https://huggingface.co/papers/2612.16310",
-      "summary": "Continuous diffusion language models refine partially resolved token representations across denoising steps, but learning this generation mechanism typically requires substantial training. We present Semi-Continuous Diffusion Language Model (SC-dLLM), the first low-data conversion of pretrained autoregressive (AR) LLMs to blockwise continuous-state generation. Joint endpoint reconstruction and interior denoising adapt the same predictor to MASK inputs, continuous states, and clean-token context. SC-dLLM starts each block from discrete masks, refines unresolved predictions through stochastic continuous states, and commits confident predictions to discrete tokens. This semi-continuous process lets unresolved positions retain and revise partial denoising states while completed tokens provide context for further generation. The 7B conversion uses approximately 1.1B additional training tokens, about 1/41 of ELF's OpenWebText training budget. Across seven benchmarks spanning code generation,",
-      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.16310.png",
-      "published_at": "2026-12-10T00:00:00+00:00",
-      "collected_at": "2026-12-11T03:01:00.100262+00:00",
-      "related_sources": [
-        {
-          "source_id": "hf-daily-papers",
-          "url": "https://huggingface.co/papers/2612.16310",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "3a1cc4678461752f",
-      "title": "Backblaze customer found a tracking pixel that sent user file names to LinkedIn",
+      "id": "f2fe3f5e68f9af74",
+      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
       "category": "media",
       "credibility_tier": "mainstream_media",
-      "source_id": "arstechnica-ai",
-      "original_url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin",
-      "summary": "Backblaze accidentally added a Facebook pixel to some website pages in 2021, too.",
-      "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2213358269-500x500-1796841533.jpg",
-      "published_at": "2026-12-09T19:24:38+00:00",
-      "collected_at": "2026-12-11T03:00:51.818241+00:00",
+      "source_id": "techcrunch-ai",
+      "original_url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal",
+      "summary": "Instinct isn't the only AI agent being pushed off WhatsApp; startups such as Twin are, too.",
+      "image_url": null,
+      "published_at": "2026-12-11T07:41:20+00:00",
+      "collected_at": "2026-12-11T20:57:20.216275+00:00",
       "related_sources": [
         {
-          "source_id": "arstechnica-ai",
-          "url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/",
+          "source_id": "techcrunch-ai",
+          "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
           "credibility_tier": "mainstream_media"
         }
       ],
       "analysis": null
     },
     {
-      "id": "51f6275a8df648b8",
-      "title": "Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "hf-daily-papers",
-      "original_url": "https://huggingface.co/papers/2612.15464",
-      "summary": "Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a method that follows the reference video while making edits specified by a text instruction. We find that naively fine-tuning video generative models on pairs of videos with and without the requested edits leads to a failure we call the reference shortcut: the model tends to copy the reference motion and ignore the instruction. It occurs because the image and the reference video determine most of the target video, allowing the model to achieve a low training loss without following the instruction. To address this problem, we propose the instruction contrast, an additional term in the flow-matching o",
-      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.15464.png",
-      "published_at": "2026-12-09T00:00:00+00:00",
-      "collected_at": "2026-12-11T03:01:00.100299+00:00",
-      "related_sources": [
-        {
-          "source_id": "hf-daily-papers",
-          "url": "https://huggingface.co/papers/2612.15464",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "c77a2944353da1f8",
-      "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
-      "category": "research",
-      "credibility_tier": "academic",
-      "source_id": "hf-daily-papers",
-      "original_url": "https://huggingface.co/papers/2612.14377",
-      "summary": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension av",
-      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.14377.png",
-      "published_at": "2026-12-09T00:00:00+00:00",
-      "collected_at": "2026-12-11T03:01:00.100289+00:00",
-      "related_sources": [
-        {
-          "source_id": "hf-daily-papers",
-          "url": "https://huggingface.co/papers/2612.14377",
-          "credibility_tier": "academic"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "c5d2b7d69242908a",
-      "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
+      "id": "d240c990a199159b",
+      "title": "刚刚，OpenAI被曝解散了数学团队",
       "category": "media",
       "credibility_tier": "mainstream_media",
-      "source_id": "arstechnica-ai",
-      "original_url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand",
-      "summary": "Executive floats pre-release testing or halting of models \"deemed too dangerous.\"",
-      "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/06/GettyImages-2242817595-500x500.jpg",
-      "published_at": "2026-12-08T19:44:47+00:00",
-      "collected_at": "2026-12-11T03:00:51.818248+00:00",
+      "source_id": "qbitai",
+      "original_url": "https://www.qbitai.com/2026/12/516523.html",
+      "summary": "前脚还在冲击世纪猜想，后脚就传出「原地解散」，亏贼！",
+      "image_url": null,
+      "published_at": "2026-12-11T05:29:48+00:00",
+      "collected_at": "2026-12-11T20:57:23.264129+00:00",
       "related_sources": [
         {
-          "source_id": "arstechnica-ai",
-          "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+          "source_id": "qbitai",
+          "url": "https://www.qbitai.com/2026/12/516523.html",
           "credibility_tier": "mainstream_media"
         }
       ],
       "analysis": null
     },
     {
-      "id": "6cad49a270ff9675",
-      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "nvidia-ai-blog",
-      "original_url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity",
-      "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations automation. Following [&#8230;]",
-      "image_url": "https://blogs.nvidia.com/wp-content/uploads/2026/12/logo-lockup-social-perplexity-press-1920x1080-6050229-r3-842x450.png",
-      "published_at": "2026-12-08T16:12:03+00:00",
-      "collected_at": "2026-12-11T03:00:48.085201+00:00",
-      "related_sources": [
-        {
-          "source_id": "nvidia-ai-blog",
-          "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "d8b919d25b6982d0",
-      "title": "Nano Banana 3 brings precise creative control to your images",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "deepmind-blog",
-      "original_url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images",
-      "summary": "",
+      "id": "ecd1b873a8d97f04",
+      "title": "Is your son an open source AI hacker?",
+      "category": "community",
+      "credibility_tier": "community",
+      "source_id": "hackernews-top",
+      "original_url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+      "summary": "HN score: 1043, comments: 179",
       "image_url": null,
-      "published_at": "2026-12-08T14:20:38+00:00",
-      "collected_at": "2026-12-11T03:00:46.256003+00:00",
+      "published_at": "2026-12-11T05:00:21+00:00",
+      "collected_at": "2026-12-11T20:57:11.274805+00:00",
       "related_sources": [
         {
-          "source_id": "deepmind-blog",
-          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-          "credibility_tier": "official"
+          "source_id": "hackernews-top",
+          "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+          "credibility_tier": "community"
         }
       ],
       "analysis": null
     },
     {
-      "id": "2989f3702bcda9b3",
-      "title": "v0.40.22-rc1: openai: keep assistant text in responses with tool calls (#20182)",
-      "category": "opensource",
-      "credibility_tier": "official",
-      "source_id": "ollama-releases",
-      "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1",
-      "summary": "openai: keep assistant text in responses with tool calls /v1/responses left out the text of any turn with tool calls. ToResponse built a message item only when there were no tool calls, and the stream converter handled text only until the first tool call, and never from a chunk that also had tool calls. Clients lost what the model said around the calls, and the streamed and non-streamed responses disagreed. Handle a chunk's text before its tool calls, which close the message item, and start a new message item for text after a tool call. The non-streamed response puts the message between the reasoning and the function calls. Refs #20181 openai: drop responses tests covered by the compat scenarios The shared compatibility scenarios now cover text with tool calls in /v1/responses, so remove the #20181 known failure and the streaming test that duplicated them. Keep the non-streaming test, which checks the order of output items that the scenarios do not assert. openai: trim response convers",
-      "image_url": "https://avatars.githubusercontent.com/u/6766266?s=60&v=4",
-      "published_at": "2026-12-08T04:56:11+00:00",
-      "collected_at": "2026-12-11T03:00:58.605220+00:00",
-      "related_sources": [
-        {
-          "source_id": "ollama-releases",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "8c371d069bd292e6",
-      "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
-      "category": "company",
-      "credibility_tier": "official",
-      "source_id": "nvidia-ai-blog",
-      "original_url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains",
-      "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel hits the dirt. Robotics working alongside people on factory floors are making everything from cars to supercomputers as safely and efficiently as possible. But [&#8230;]",
-      "image_url": "https://blogs.nvidia.com/wp-content/uploads/2026/12/26gtc-dc-dc61328-rrb-2-reindustrializing-america-advanced-semiconductors_DAN16502-1-842x450.jpg",
-      "published_at": "2026-12-07T23:05:46+00:00",
-      "collected_at": "2026-12-11T03:00:48.085211+00:00",
-      "related_sources": [
-        {
-          "source_id": "nvidia-ai-blog",
-          "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "b7c5b2af80ee0f29",
-      "title": "Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors",
+      "id": "d694c57577fcfe2a",
+      "title": "Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening",
       "category": "research",
       "credibility_tier": "academic",
-      "source_id": "hf-daily-papers",
-      "original_url": "https://huggingface.co/papers/2612.09618",
-      "summary": "Multi-agent video world models generate future observations for agents moving through a shared environment. A central challenge is maintaining scene consistency across agents, especially when generating regions not visible in their initial frames. Existing approaches share information across agents but leave spatial correspondences between their video tokens largely implicit. We propose a multi-agent video world model with 3D Anchor Attention, which uses shared 3D anchors to guide information exchange across agents according to scene geometry. These anchors gather features from video tokens and share them across agents for consistent scene generation. We sample anchors along target camera rays and refine uncertain anchor depths along each ray during generation, aligning anchors with scene surfaces to connect video tokens corresponding to the same scene locations across agents. We collect two-agent video datasets for static and dynamic scenes and introduce SharedScene-Bench for evaluati",
+      "source_id": "arxiv-cs-ai",
+      "original_url": "https://arxiv.org/abs/2612.15599",
+      "summary": "arXiv:2612.15599v1 Announce Type: new Abstract: Generative AI supports a remarkable diversity of tasks, variation in how those tasks are formulated, and a wide range of input types. This same flexibility also creates many researcher degrees of freedom in the design of evaluations, where even seemingly minor design differences can substantially affect findings. We demonstrate this phenomenon through an analysis of 40 papers on gender and racial bias in generative AI resume screening. Although these studies address the same broad research question and rely on similar methods, they reach strikingly different conclusions. To understand this divergence, we adapt recent work on integrative experiment design from the social sciences, and decompose the evaluation designs in these papers into 46 distinct dimensions along which the studies exhibit considerable variation. We then run 762 counterfactual evaluations by combinatorially varying the evaluation design choices from these original papers",
       "image_url": null,
-      "published_at": "2026-12-06T00:00:00+00:00",
-      "collected_at": "2026-12-11T02:47:47.626604+00:00",
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "collected_at": "2026-12-11T20:57:26.476027+00:00",
       "related_sources": [
         {
-          "source_id": "hf-daily-papers",
-          "url": "https://huggingface.co/papers/2612.09618",
+          "source_id": "arxiv-cs-ai",
+          "url": "https://arxiv.org/abs/2612.15599",
           "credibility_tier": "academic"
         }
       ],
       "analysis": null
     },
     {
-      "id": "8ea3c512a360d4e7",
-      "title": "v0.40.22-rc0",
-      "category": "opensource",
-      "credibility_tier": "official",
-      "source_id": "ollama-releases",
-      "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0",
-      "summary": "llm: give EmbeddingGemma 2 images the reference 280-token budget ( #20 …",
-      "image_url": "https://avatars.githubusercontent.com/u/84372?s=60&v=4",
-      "published_at": "2026-12-04T23:15:13+00:00",
-      "collected_at": "2026-12-11T03:00:58.605234+00:00",
-      "related_sources": [
-        {
-          "source_id": "ollama-releases",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "de38731e1b9e70ee",
-      "title": "Account Executive, Army",
-      "category": "jobs",
-      "credibility_tier": "official",
-      "source_id": "greenhouse-scaleai",
-      "original_url": "https://job-boards.greenhouse.io/scaleai/jobs/4753822005",
-      "summary": "Location: Detroit, MI; Huntsville, AL",
-      "image_url": null,
-      "published_at": "2026-12-04T12:54:48-05:00",
-      "collected_at": "2026-12-11T03:00:48.839373+00:00",
-      "related_sources": [
-        {
-          "source_id": "greenhouse-scaleai",
-          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4753822005",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "f3cbf77cada1bcf1",
-      "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "category": "opensource",
-      "credibility_tier": "official",
-      "source_id": "huggingface-models",
-      "original_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "summary": "Pipeline: image-text-to-text, likes: 2545, downloads: 6120465",
-      "image_url": null,
-      "published_at": "2026-12-04T06:23:33+00:00",
-      "collected_at": "2026-12-11T03:00:57.798843+00:00",
-      "related_sources": [
-        {
-          "source_id": "huggingface-models",
-          "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "1ceec18528e49475",
-      "title": "unsloth/Qwen4-35B-A3B-GGUF",
-      "category": "opensource",
-      "credibility_tier": "official",
-      "source_id": "huggingface-models",
-      "original_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-      "summary": "Pipeline: image-text-to-text, likes: 3235, downloads: 22053345",
-      "image_url": null,
-      "published_at": "2026-12-03T04:11:31+00:00",
-      "collected_at": "2026-12-11T03:00:57.798830+00:00",
-      "related_sources": [
-        {
-          "source_id": "huggingface-models",
-          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "479aad624a0c9377",
-      "title": "Qwen/Qwen4-35B-A3B",
-      "category": "opensource",
-      "credibility_tier": "official",
-      "source_id": "huggingface-models",
-      "original_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "summary": "Pipeline: image-text-to-text, likes: 8041, downloads: 214555",
-      "image_url": null,
-      "published_at": "2026-12-03T02:45:46+00:00",
-      "collected_at": "2026-12-11T03:00:57.798804+00:00",
-      "related_sources": [
-        {
-          "source_id": "huggingface-models",
-          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "60b09ec5acdfa24a",
-      "title": "4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution",
+      "id": "26e0fb1bc850cab1",
+      "title": "ChEBI2Logic: Natural Language to Logic Translation for Chemical Classification",
       "category": "research",
       "credibility_tier": "academic",
-      "source_id": "hf-daily-papers",
-      "original_url": "https://huggingface.co/papers/2612.01299",
-      "summary": "Feed-forward 3D Gaussian Splatting enables fast novel view synthesis, but scaling to a high resolution, like 4K or 2K, remains costly in memory and computation. We present 4K4World, a framework that reconstructs a 3D Gaussian scene for 4K novel-view rendering from fewer than 10 forward-facing 4K images in approximately 2 seconds. We first fuse multi-view observations in a sparse, non-uniform frustum voxel grid, reducing cross-view redundancy while allocating finer cells nearby and coarser cells farther away. We then progressively incorporate 2K and 4K image features into the fixed grid to update the Gaussian prediction and recover fine detail. Finally, a learned refiner uses differences between renderings and input images to update voxel features and correct the Gaussians. Trained only on DL3DV, 4K4World outperforms feed-forward and per-scene optimization baselines in novel-view synthesis quality across six real and synthetic datasets covering indoor and outdoor scenes.",
+      "source_id": "arxiv-cs-ai",
+      "original_url": "https://arxiv.org/abs/2612.15625",
+      "summary": "arXiv:2612.15625v1 Announce Type: new Abstract: Chemical ontologies such as the Chemical Entities of Biological Interest (ChEBI) provide structured taxonomies for organizing chemical knowledge, but manually extending these taxonomies to new molecules remains a scalability challenge. We propose ChEBI2Logic, a pipeline for automatically translating natural language definitions of chemical classes in ChEBI into formal logic for rule-based and explainable chemical classification. ChEBI2Logic uses multi-shot LLM prompts with multiple feedback loops to generate and automatically validate logical definitions. As logical formalisms, ChEBI2Logic uses first-order logic (FOL) with TPTP syntax or ASP with gringo syntax. The result is a classification system that is by design modular (auxiliary predicates are automatically generated and shared across definitions) and platform-independent (the definitions come in a standardized syntax which can be parsed by various tools). Besides classification, th",
       "image_url": null,
-      "published_at": "2026-12-01T00:00:00+00:00",
-      "collected_at": "2026-12-11T02:47:47.626597+00:00",
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "collected_at": "2026-12-11T20:57:26.476054+00:00",
       "related_sources": [
         {
-          "source_id": "hf-daily-papers",
-          "url": "https://huggingface.co/papers/2612.01299",
+          "source_id": "arxiv-cs-ai",
+          "url": "https://arxiv.org/abs/2612.15625",
           "credibility_tier": "academic"
         }
       ],
       "analysis": null
     },
     {
-      "id": "558f412aef67fad9",
-      "title": "Account Executive, Defense Intelligence Agency (DIA)",
-      "category": "jobs",
-      "credibility_tier": "official",
-      "source_id": "greenhouse-scaleai",
-      "original_url": "https://job-boards.greenhouse.io/scaleai/jobs/4756303005",
-      "summary": "Location: Washington, DC",
+      "id": "0198cb09b7696d6c",
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "category": "research",
+      "credibility_tier": "academic",
+      "source_id": "arxiv-cs-ai",
+      "original_url": "https://arxiv.org/abs/2612.15631",
+      "summary": "arXiv:2612.15631v1 Announce Type: new Abstract: Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music i",
       "image_url": null,
-      "published_at": "2026-11-19T13:45:42-05:00",
-      "collected_at": "2026-12-11T03:00:48.839446+00:00",
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "collected_at": "2026-12-11T20:57:26.476072+00:00",
       "related_sources": [
         {
-          "source_id": "greenhouse-scaleai",
-          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4756303005",
-          "credibility_tier": "official"
-        }
-      ],
-      "analysis": null
-    },
-    {
-      "id": "39aea2fa7464d100",
-      "title": "Account Executive, Air Force",
-      "category": "jobs",
-      "credibility_tier": "official",
-      "source_id": "greenhouse-scaleai",
-      "original_url": "https://job-boards.greenhouse.io/scaleai/jobs/4753839005",
-      "summary": "Location: Colorado Springs, CO; Dayton, OH; Tampa, FL; Washington, DC",
-      "image_url": null,
-      "published_at": "2026-11-18T19:40:55-05:00",
-      "collected_at": "2026-12-11T03:00:48.839357+00:00",
-      "related_sources": [
-        {
-          "source_id": "greenhouse-scaleai",
-          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4753839005",
-          "credibility_tier": "official"
+          "source_id": "arxiv-cs-ai",
+          "url": "https://arxiv.org/abs/2612.15631",
+          "credibility_tier": "academic"
         }
       ],
       "analysis": null
@@ -1822,97 +2473,97 @@
       "items_fetched": 0,
       "duration_ms": 0,
       "error_message": "Source disabled",
-      "checked_at": "2026-12-11T03:00:49.396058+00:00"
+      "checked_at": "2026-12-11T20:57:18.696820+00:00"
     },
     {
       "source_id": "anthropic-news",
       "category": "company",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 568,
+      "items_fetched": 10,
+      "duration_ms": 473,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:46.824750+00:00"
+      "checked_at": "2026-12-11T20:57:13.866114+00:00"
     },
     {
       "source_id": "arstechnica-ai",
       "category": "media",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 404,
+      "items_fetched": 10,
+      "duration_ms": 264,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:51.818287+00:00"
+      "checked_at": "2026-12-11T20:57:20.480735+00:00"
     },
     {
       "source_id": "arxiv-cs-ai",
       "category": "research",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 715,
+      "items_fetched": 10,
+      "duration_ms": 358,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:59.320354+00:00"
+      "checked_at": "2026-12-11T20:57:26.476560+00:00"
     },
     {
       "source_id": "arxiv-cs-lg",
       "category": "research",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 360,
+      "items_fetched": 10,
+      "duration_ms": 295,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:59.680405+00:00"
+      "checked_at": "2026-12-11T20:57:26.772436+00:00"
     },
     {
       "source_id": "bluesky-public-feed",
       "category": "community",
       "status": "ok",
       "items_fetched": 0,
-      "duration_ms": 363,
+      "duration_ms": 274,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:44.747498+00:00"
+      "checked_at": "2026-12-11T20:57:12.126551+00:00"
     },
     {
       "source_id": "deeplearning-ai-batch",
       "category": "learning",
-      "status": "ok",
-      "items_fetched": 1,
-      "duration_ms": 533,
-      "error_message": null,
-      "checked_at": "2026-12-11T03:00:50.466488+00:00"
+      "status": "error",
+      "items_fetched": 0,
+      "duration_ms": 268,
+      "error_message": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.deeplearning.ai/the-batch/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+      "checked_at": "2026-12-11T20:57:19.433833+00:00"
     },
     {
       "source_id": "deepmind-blog",
       "category": "company",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 499,
+      "items_fetched": 10,
+      "duration_ms": 315,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:46.256043+00:00"
+      "checked_at": "2026-12-11T20:57:13.393029+00:00"
     },
     {
       "source_id": "devpost-ai-hackathons",
       "category": "learning",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 559,
+      "items_fetched": 10,
+      "duration_ms": 481,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:51.025682+00:00"
+      "checked_at": "2026-12-11T20:57:19.915646+00:00"
     },
     {
       "source_id": "devto-ai",
       "category": "community",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 346,
+      "items_fetched": 10,
+      "duration_ms": 330,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:44.383666+00:00"
+      "checked_at": "2026-12-11T20:57:11.851761+00:00"
     },
     {
       "source_id": "github-ai-repos",
       "category": "opensource",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 787,
+      "items_fetched": 10,
+      "duration_ms": 736,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:56.434932+00:00"
+      "checked_at": "2026-12-11T20:57:24.984950+00:00"
     },
     {
       "source_id": "gmail-job-alerts",
@@ -1921,151 +2572,151 @@
       "items_fetched": 0,
       "duration_ms": 0,
       "error_message": "Source disabled",
-      "checked_at": "2026-12-11T03:00:49.396062+00:00"
+      "checked_at": "2026-12-11T20:57:18.696822+00:00"
     },
     {
       "source_id": "google-ai-dev-blog",
       "category": "learning",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 536,
+      "items_fetched": 10,
+      "duration_ms": 468,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:49.933014+00:00"
+      "checked_at": "2026-12-11T20:57:19.165735+00:00"
     },
     {
       "source_id": "google-news-ai",
       "category": "media",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 917,
+      "items_fetched": 10,
+      "duration_ms": 312,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:53.166070+00:00"
+      "checked_at": "2026-12-11T20:57:21.108741+00:00"
     },
     {
       "source_id": "greenhouse-anthropic",
       "category": "jobs",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 462,
+      "items_fetched": 10,
+      "duration_ms": 3123,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:48.547730+00:00"
+      "checked_at": "2026-12-11T20:57:17.797622+00:00"
     },
     {
       "source_id": "greenhouse-scaleai",
       "category": "jobs",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 291,
+      "items_fetched": 10,
+      "duration_ms": 265,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:48.839611+00:00"
+      "checked_at": "2026-12-11T20:57:18.063209+00:00"
     },
     {
       "source_id": "hackernews-top",
       "category": "community",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 1392,
+      "items_fetched": 10,
+      "duration_ms": 2864,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:44.037578+00:00"
+      "checked_at": "2026-12-11T20:57:11.521006+00:00"
     },
     {
       "source_id": "hf-daily-papers",
       "category": "research",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 420,
+      "items_fetched": 10,
+      "duration_ms": 305,
       "error_message": null,
-      "checked_at": "2026-12-11T03:01:00.100604+00:00"
+      "checked_at": "2026-12-11T20:57:27.078200+00:00"
     },
     {
       "source_id": "huggingface-blog",
       "category": "company",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 536,
+      "items_fetched": 10,
+      "duration_ms": 410,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:47.360945+00:00"
+      "checked_at": "2026-12-11T20:57:14.276441+00:00"
     },
     {
       "source_id": "huggingface-models",
       "category": "opensource",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 1363,
+      "items_fetched": 10,
+      "duration_ms": 277,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:57.798871+00:00"
+      "checked_at": "2026-12-11T20:57:25.262105+00:00"
     },
     {
       "source_id": "jiqizhixin",
       "category": "media",
       "status": "ok",
-      "items_fetched": 1,
-      "duration_ms": 828,
+      "items_fetched": 4,
+      "duration_ms": 984,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:55.647818+00:00"
+      "checked_at": "2026-12-11T20:57:24.248708+00:00"
     },
     {
       "source_id": "mit-tech-review",
       "category": "media",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 430,
+      "items_fetched": 10,
+      "duration_ms": 315,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:52.248987+00:00"
+      "checked_at": "2026-12-11T20:57:20.796308+00:00"
     },
     {
       "source_id": "nvidia-ai-blog",
       "category": "company",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 724,
+      "items_fetched": 10,
+      "duration_ms": 397,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:48.085251+00:00"
+      "checked_at": "2026-12-11T20:57:14.673677+00:00"
     },
     {
       "source_id": "ollama-releases",
       "category": "opensource",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 806,
+      "items_fetched": 10,
+      "duration_ms": 855,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:58.605255+00:00"
+      "checked_at": "2026-12-11T20:57:26.117566+00:00"
     },
     {
       "source_id": "openai-news",
       "category": "company",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 612,
+      "items_fetched": 10,
+      "duration_ms": 581,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:45.756332+00:00"
+      "checked_at": "2026-12-11T20:57:13.077501+00:00"
     },
     {
       "source_id": "qbitai",
       "category": "media",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 1653,
+      "items_fetched": 10,
+      "duration_ms": 2155,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:54.819130+00:00"
+      "checked_at": "2026-12-11T20:57:23.264177+00:00"
     },
     {
       "source_id": "simon-willison-blog",
       "category": "community",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 396,
+      "items_fetched": 10,
+      "duration_ms": 369,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:45.144281+00:00"
+      "checked_at": "2026-12-11T20:57:12.495719+00:00"
     },
     {
       "source_id": "techcrunch-ai",
       "category": "media",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 388,
+      "items_fetched": 10,
+      "duration_ms": 300,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:51.413917+00:00"
+      "checked_at": "2026-12-11T20:57:20.216345+00:00"
     },
     {
       "source_id": "uci-career-pathways",
@@ -2074,16 +2725,16 @@
       "items_fetched": 0,
       "duration_ms": 0,
       "error_message": "Source disabled",
-      "checked_at": "2026-12-11T03:00:48.839619+00:00"
+      "checked_at": "2026-12-11T20:57:18.063213+00:00"
     },
     {
       "source_id": "uci-urop",
       "category": "jobs",
       "status": "ok",
-      "items_fetched": 3,
-      "duration_ms": 556,
+      "items_fetched": 10,
+      "duration_ms": 633,
       "error_message": null,
-      "checked_at": "2026-12-11T03:00:49.396047+00:00"
+      "checked_at": "2026-12-11T20:57:18.696816+00:00"
     }
   ],
   "glossary": [
