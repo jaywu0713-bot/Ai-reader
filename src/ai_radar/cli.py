@@ -298,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
                     "dynamic_summary": d.dynamic_summary,
                     "impact_summary": d.impact_summary,
                     "action_advice": d.action_advice,
+                    "student_relevance": d.student_relevance,
                     "deep_analysis": d.deep_analysis,
                     "short_essay": d.short_essay,
                     "key_takeaways": d.key_takeaways,

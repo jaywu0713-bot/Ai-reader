@@ -46,6 +46,8 @@ SECURITY & ACCURACY RULES:
    - dynamic_summary: 【动态】发生了什么（≤35字，精炼短句）
    - impact_summary: 【影响】为什么重要（≤35字，精炼短句）
    - action_advice: 【建议】值得学什么/做什么/点哪篇（≤35字，精炼短句）
+   - student_relevance: 【学生关联】对 UCI 学生或普通大学生
+     （学习、科研、实习求职或工具使用）有何实际关系（1-2句话）
    - deep_analysis: 【深度解析】80-150字，解释前因后果、技术演进或行业博弈背景
    - cited_item_ids: 实际参考到的 item id 列表（只填输入里出现过的 id）
 """
@@ -133,6 +135,10 @@ def _generate_draft(
         dynamic_summary=f"汇总 {len(items)} 条更新，聚焦 {top_titles[0][:28]}。",
         impact_summary="反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
         action_advice="建议点击下方首条原文链接快速核对技术细节。",
+        student_relevance=(
+            f"对 UCI 及普通学生而言，{cat_label}动态可帮助同步"
+            "行业最新工具、课程项目灵感或实习方向。"
+        ),
         deep_analysis=(
             f"本模块共收录 {len(items)} 条{cat_label}动态（如"
             + "、".join(t[:32] for t in top_titles[:2])
@@ -213,6 +219,7 @@ def generate_module_digests(
                 dynamic_summary=draft.dynamic_summary,
                 impact_summary=draft.impact_summary,
                 action_advice=draft.action_advice,
+                student_relevance=draft.student_relevance,
                 deep_analysis=draft.deep_analysis,
                 short_essay=draft.deep_analysis,
                 key_takeaways=[

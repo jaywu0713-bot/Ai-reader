@@ -223,6 +223,7 @@ class ModuleDigestDraft(BaseModel):
     dynamic_summary: str = Field(..., min_length=1)
     impact_summary: str = Field(..., min_length=1)
     action_advice: str = Field(..., min_length=1)
+    student_relevance: str = Field(..., min_length=1)
     deep_analysis: str = Field(..., min_length=1)
     cited_item_ids: list[str] = Field(default_factory=list)
 
@@ -247,6 +248,7 @@ class ModuleDigest(BaseModel):
     dynamic_summary: str = ""
     impact_summary: str = ""
     action_advice: str = ""
+    student_relevance: str = ""
     deep_analysis: str = ""
     short_essay: str = ""
     key_takeaways: list[str] = Field(default_factory=list)

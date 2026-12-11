@@ -103,6 +103,7 @@ export interface ModuleDigest {
   dynamic_summary?: string;
   impact_summary?: string;
   action_advice?: string;
+  student_relevance?: string;
   deep_analysis?: string;
   short_essay: string;
   key_takeaways: string[];

@@ -89,6 +89,7 @@ CREATE TABLE IF NOT EXISTS module_digests (
     dynamic_summary TEXT NOT NULL DEFAULT '',
     impact_summary TEXT NOT NULL DEFAULT '',
     action_advice TEXT NOT NULL DEFAULT '',
+    student_relevance TEXT NOT NULL DEFAULT '',
     deep_analysis TEXT NOT NULL DEFAULT '',
     short_essay TEXT NOT NULL DEFAULT '',
     key_takeaways_json TEXT NOT NULL DEFAULT '[]',
@@ -132,7 +133,13 @@ class SQLiteStorage(StorageBackend):
         dig_cols = {
             row[1] for row in self._conn.execute("PRAGMA table_info(module_digests)").fetchall()
         }
-        for col in ("dynamic_summary", "impact_summary", "action_advice", "deep_analysis"):
+        for col in (
+            "dynamic_summary",
+            "impact_summary",
+            "action_advice",
+            "student_relevance",
+            "deep_analysis",
+        ):
             if col not in dig_cols:
                 self._conn.execute(
                     f"ALTER TABLE module_digests ADD COLUMN {col} TEXT NOT NULL DEFAULT ''"
@@ -408,14 +415,15 @@ class SQLiteStorage(StorageBackend):
             """
             INSERT INTO module_digests (
                 category, digest_date, headline,
-                dynamic_summary, impact_summary, action_advice, deep_analysis,
+                dynamic_summary, impact_summary, action_advice, student_relevance, deep_analysis,
                 short_essay, key_takeaways_json, citations_json, model_used, generated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(category, digest_date) DO UPDATE SET
                 headline = excluded.headline,
                 dynamic_summary = excluded.dynamic_summary,
                 impact_summary = excluded.impact_summary,
                 action_advice = excluded.action_advice,
+                student_relevance = excluded.student_relevance,
                 deep_analysis = excluded.deep_analysis,
                 short_essay = excluded.short_essay,
                 key_takeaways_json = excluded.key_takeaways_json,
@@ -431,6 +439,7 @@ class SQLiteStorage(StorageBackend):
                     d.dynamic_summary,
                     d.impact_summary,
                     d.action_advice,
+                    d.student_relevance,
                     d.deep_analysis,
                     d.short_essay,
                     json.dumps(d.key_takeaways, ensure_ascii=False),
@@ -464,6 +473,7 @@ class SQLiteStorage(StorageBackend):
                 dynamic_summary=row["dynamic_summary"],
                 impact_summary=row["impact_summary"],
                 action_advice=row["action_advice"],
+                student_relevance=row["student_relevance"],
                 deep_analysis=row["deep_analysis"],
                 short_essay=row["short_essay"],
                 key_takeaways=json.loads(row["key_takeaways_json"]),

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:47:12.728870+00:00",
+  "generated_at": "2026-12-11T21:54:42.863925+00:00",
   "stats": {
     "total_items": 88,
     "analyzed_items": 15,
@@ -25,6 +25,7 @@
       "dynamic_summary": "汇总 8 条更新，聚焦 Quoting Claude Model 4。",
       "impact_summary": "反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
       "action_advice": "建议点击下方首条原文链接快速核对技术细节。",
+      "student_relevance": "对 UCI 及普通学生而言，AI 社区动态可帮助同步行业最新工具、课程项目灵感或实习方向。",
       "deep_analysis": "本模块共收录 8 条AI 社区动态（如Quoting Claude Model 4、Pretraining Data Can Play a Larg）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "short_essay": "本模块共收录 8 条AI 社区动态（如Quoting Claude Model 4、Pretraining Data Can Play a Larg）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "key_takeaways": [
@@ -59,7 +60,7 @@
         }
       ],
       "model_used": "mock-offline-v1",
-      "generated_at": "2026-12-11T21:29:10.704007+00:00"
+      "generated_at": "2026-12-11T21:54:42.549731+00:00"
     },
     {
       "category": "company",
@@ -68,6 +69,7 @@
       "dynamic_summary": "汇总 8 条更新，聚焦 Introducing Claude Fable 5.2。",
       "impact_summary": "反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
       "action_advice": "建议点击下方首条原文链接快速核对技术细节。",
+      "student_relevance": "对 UCI 及普通学生而言，公司动态动态可帮助同步行业最新工具、课程项目灵感或实习方向。",
       "deep_analysis": "本模块共收录 8 条公司动态动态（如Introducing Claude Fable 5.2 and、Joint statement from Anthropic a）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "short_essay": "本模块共收录 8 条公司动态动态（如Introducing Claude Fable 5.2 and、Joint statement from Anthropic a）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "key_takeaways": [
@@ -102,7 +104,7 @@
         }
       ],
       "model_used": "mock-offline-v1",
-      "generated_at": "2026-12-11T21:29:10.703044+00:00"
+      "generated_at": "2026-12-11T21:54:42.547980+00:00"
     },
     {
       "category": "jobs",
@@ -111,6 +113,7 @@
       "dynamic_summary": "汇总 8 条更新，聚焦 Presentation Request。",
       "impact_summary": "反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
       "action_advice": "建议点击下方首条原文链接快速核对技术细节。",
+      "student_relevance": "对 UCI 及普通学生而言，工作实习动态可帮助同步行业最新工具、课程项目灵感或实习方向。",
       "deep_analysis": "本模块共收录 8 条工作实习动态（如Presentation Request、Student & Mentor Spotlights）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "short_essay": "本模块共收录 8 条工作实习动态（如Presentation Request、Student & Mentor Spotlights）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "key_takeaways": [
@@ -145,7 +148,7 @@
         }
       ],
       "model_used": "mock-offline-v1",
-      "generated_at": "2026-12-11T21:29:10.705826+00:00"
+      "generated_at": "2026-12-11T21:54:42.551116+00:00"
     },
     {
       "category": "learning",
@@ -154,6 +157,7 @@
       "dynamic_summary": "汇总 7 条更新，聚焦 Adapting Web Applications fo。",
       "impact_summary": "反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
       "action_advice": "建议点击下方首条原文链接快速核对技术细节。",
+      "student_relevance": "对 UCI 及普通学生而言，学习活动动态可帮助同步行业最新工具、课程项目灵感或实习方向。",
       "deep_analysis": "本模块共收录 7 条学习活动动态（如Adapting Web Applications for AI、Announcing ADK for Kotlin 2.0: G）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "short_essay": "本模块共收录 7 条学习活动动态（如Adapting Web Applications for AI、Announcing ADK for Kotlin 2.0: G）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "key_takeaways": [
@@ -188,7 +192,7 @@
         }
       ],
       "model_used": "mock-offline-v1",
-      "generated_at": "2026-12-11T21:29:10.706222+00:00"
+      "generated_at": "2026-12-11T21:54:42.551411+00:00"
     },
     {
       "category": "media",
@@ -197,6 +201,7 @@
       "dynamic_summary": "汇总 8 条更新，聚焦 New Graduate Class on Artifi。",
       "impact_summary": "反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
       "action_advice": "建议点击下方首条原文链接快速核对技术细节。",
+      "student_relevance": "对 UCI 及普通学生而言，新闻媒体动态可帮助同步行业最新工具、课程项目灵感或实习方向。",
       "deep_analysis": "本模块共收录 8 条新闻媒体动态（如New Graduate Class on Artificial、The EV transition is coming. Wha）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "short_essay": "本模块共收录 8 条新闻媒体动态（如New Graduate Class on Artificial、The EV transition is coming. Wha）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "key_takeaways": [
@@ -231,7 +236,7 @@
         }
       ],
       "model_used": "mock-offline-v1",
-      "generated_at": "2026-12-11T21:29:10.703603+00:00"
+      "generated_at": "2026-12-11T21:54:42.549305+00:00"
     },
     {
       "category": "opensource",
@@ -240,6 +245,7 @@
       "dynamic_summary": "汇总 8 条更新，聚焦 v0.40.22。",
       "impact_summary": "反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
       "action_advice": "建议点击下方首条原文链接快速核对技术细节。",
+      "student_relevance": "对 UCI 及普通学生而言，开源项目动态可帮助同步行业最新工具、课程项目灵感或实习方向。",
       "deep_analysis": "本模块共收录 8 条开源项目动态（如v0.40.22、openai/openai-agents-python (311）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "short_essay": "本模块共收录 8 条开源项目动态（如v0.40.22、openai/openai-agents-python (311）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "key_takeaways": [
@@ -274,7 +280,7 @@
         }
       ],
       "model_used": "mock-offline-v1",
-      "generated_at": "2026-12-11T21:29:10.704468+00:00"
+      "generated_at": "2026-12-11T21:54:42.550081+00:00"
     },
     {
       "category": "research",
@@ -283,6 +289,7 @@
       "dynamic_summary": "汇总 8 条更新，聚焦 Into the Continuum: Efficien。",
       "impact_summary": "反映当前 AI 领域迭代节奏与开发者/产业关注重心。",
       "action_advice": "建议点击下方首条原文链接快速核对技术细节。",
+      "student_relevance": "对 UCI 及普通学生而言，学术研究动态可帮助同步行业最新工具、课程项目灵感或实习方向。",
       "deep_analysis": "本模块共收录 8 条学术研究动态（如Into the Continuum: Efficient Se、A Controlled Benchmark of Neural）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "short_essay": "本模块共收录 8 条学术研究动态（如Into the Continuum: Efficient Se、A Controlled Benchmark of Neural）。目前为离线演练模式生成的背景占位解析；接通 Gemini 后将自动补充前因后果与行业背景。",
       "key_takeaways": [
@@ -317,7 +324,7 @@
         }
       ],
       "model_used": "mock-offline-v1",
-      "generated_at": "2026-12-11T21:29:10.705162+00:00"
+      "generated_at": "2026-12-11T21:54:42.550601+00:00"
     }
   ],
   "items": [

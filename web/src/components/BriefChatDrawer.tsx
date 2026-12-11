@@ -52,6 +52,7 @@ function buildContextPrompt(digests: ModuleDigest[], focused: ModuleDigest | nul
       `动态: ${d.dynamic_summary ?? ""}\n` +
       `影响: ${d.impact_summary ?? ""}\n` +
       `建议: ${d.action_advice ?? ""}\n` +
+      `学生关联: ${d.student_relevance ?? ""}\n` +
       `深度解析: ${d.deep_analysis || d.short_essay}\n` +
       `链接:\n${links}`
     );

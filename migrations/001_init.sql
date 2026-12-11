@@ -84,6 +84,7 @@ CREATE TABLE IF NOT EXISTS public.module_digests (
     dynamic_summary TEXT NOT NULL DEFAULT '',
     impact_summary TEXT NOT NULL DEFAULT '',
     action_advice TEXT NOT NULL DEFAULT '',
+    student_relevance TEXT NOT NULL DEFAULT '',
     deep_analysis TEXT NOT NULL DEFAULT '',
     short_essay TEXT NOT NULL DEFAULT '',
     key_takeaways JSONB NOT NULL DEFAULT '[]'::jsonb,

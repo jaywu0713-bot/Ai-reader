@@ -76,6 +76,7 @@ def _format_module_block(digest: ModuleDigest) -> str:
     dyn = escape(digest.dynamic_summary or digest.short_essay)
     imp = escape(digest.impact_summary)
     adv = escape(digest.action_advice)
+    stu = escape(digest.student_relevance)
     deep = escape(digest.deep_analysis)
 
     parts = [f"<b>【{cat_name}】{headline}</b>"]
@@ -85,8 +86,10 @@ def _format_module_block(digest: ModuleDigest) -> str:
         parts.append(f"• <b>影响</b>：{imp}")
     if adv:
         parts.append(f"• <b>建议</b>：{adv}")
+    if stu:
+        parts.append(f"• <b>学生关联</b>：{stu[:120]}")
     if deep:
-        parts.append(f"• <b>深度解析</b>：{deep[:240]}{'...' if len(deep) > 240 else ''}")
+        parts.append(f"• <b>深度解析</b>：{deep[:200]}{'...' if len(deep) > 200 else ''}")
 
     if digest.citations:
         links = "\n".join(

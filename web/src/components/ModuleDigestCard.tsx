@@ -1,4 +1,4 @@
-import { Bot, ExternalLink, Lightbulb, Sparkles } from "lucide-react";
+import { Bot, ExternalLink, GraduationCap, Lightbulb, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { CATEGORY_META } from "../config/categories";
 import type { GlossaryEntry, ModuleDigest } from "../types";
@@ -137,6 +137,17 @@ export function ModuleDigestCard({
                 </span>
                 <span className="leading-snug">
                   <GlossaryText text={digest.action_advice} glossary={glossary} />
+                </span>
+              </li>
+            )}
+            {digest.student_relevance && (
+              <li className="flex items-start gap-2">
+                <span className="shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-semibold rounded bg-indigo-50 text-indigo-800 border border-indigo-200">
+                  <GraduationCap className="w-3 h-3" aria-hidden="true" />
+                  学生
+                </span>
+                <span className="leading-snug">
+                  <GlossaryText text={digest.student_relevance} glossary={glossary} />
                 </span>
               </li>
             )}

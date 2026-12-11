@@ -41,12 +41,14 @@ def test_generate_scannable_digests_and_telegram_cards(tmp_path: Path) -> None:
     assert len(digests) == 2
     by_cat = {d.category: d for d in loaded}
     assert by_cat[SourceCategory.COMPANY].dynamic_summary
+    assert by_cat[SourceCategory.COMPANY].student_relevance
     assert by_cat[SourceCategory.COMPANY].deep_analysis
     assert by_cat[SourceCategory.COMPANY].citations[0].image_url == "https://openai.com/og.png"
     assert "image.thum.io" in (by_cat[SourceCategory.RESEARCH].citations[0].image_url or "")
 
     cards = format_module_cards(loaded)
     assert len(cards) == 2
+    assert "学生关联" in cards[0][1]
     assert "深度解析" in cards[0][1]
 
     called_endpoints: list[str] = []
