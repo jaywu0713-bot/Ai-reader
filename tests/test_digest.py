@@ -1,5 +1,6 @@
 """Unit tests for scannable per-module digests, image/screenshot URLs, and sendPhoto cards."""
 
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -76,3 +77,36 @@ def test_generate_scannable_digests_and_telegram_cards(tmp_path: Path) -> None:
     assert len(bulletin_msgs) == 1
     assert "AI Radar 每日新闻速递" in bulletin_msgs[0]
     assert "https://openai.com/news/agent-runtime" in bulletin_msgs[0]
+
+
+def test_digest_excludes_outdated_items(tmp_path: Path) -> None:
+    db_path = tmp_path / "fresh.db"
+    now = datetime.now(UTC)
+    raw = [
+        RawItem(
+            source_id="openai-news",
+            category=SourceCategory.COMPANY,
+            credibility_tier=CredibilityTier.OFFICIAL,
+            title="Ancient News From 45 Days Ago",
+            url="https://openai.com/news/old",
+            published_at=now - timedelta(days=45),
+            summary="Old announcement.",
+        ),
+        RawItem(
+            source_id="openai-news",
+            category=SourceCategory.COMPANY,
+            credibility_tier=CredibilityTier.OFFICIAL,
+            title="Fresh News From Today",
+            url="https://openai.com/news/new",
+            published_at=now - timedelta(hours=3),
+            summary="New announcement.",
+        ),
+    ]
+    with SQLiteStorage(db_path) as store:
+        store.upsert_items(clean_items(raw))
+        digests = generate_module_digests(store, max_items_per_module=5, mock=True)
+
+    assert len(digests) == 1
+    cited_urls = [c.url for c in digests[0].citations]
+    assert "https://openai.com/news/new" in cited_urls
+    assert "https://openai.com/news/old" not in cited_urls

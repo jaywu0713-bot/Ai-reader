@@ -2,7 +2,7 @@
 
 import calendar
 import re
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import feedparser
@@ -55,11 +55,16 @@ class RSSCollector(BaseCollector):
         response = self.fetch(client, str(source.url))
         parsed = feedparser.parse(response.text)
 
+        cutoff = datetime.now(UTC) - timedelta(days=30)
         items: list[RawItem] = []
         for entry in parsed.entries[:limit]:
             title = (entry.get("title") or "").strip()
             link = (entry.get("link") or "").strip()
             if not title or not link:
+                continue
+
+            published_at = _parse_entry_time(entry)
+            if published_at is not None and published_at < cutoff:
                 continue
 
             summary = _clean_summary(entry.get("summary") or entry.get("description") or "")
@@ -70,7 +75,7 @@ class RSSCollector(BaseCollector):
                     credibility_tier=source.credibility_tier,
                     title=title,
                     url=link,
-                    published_at=_parse_entry_time(entry),
+                    published_at=published_at,
                     summary=summary,
                     author=entry.get("author"),
                     image_url=_extract_feed_image(entry),

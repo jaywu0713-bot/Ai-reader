@@ -1,6 +1,6 @@
 """Per-module daily AI scannable digest generator with image/screenshot resolution."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from html import escape
 from pathlib import Path
 from urllib.parse import urljoin
@@ -149,6 +149,37 @@ def _generate_draft(
     )
 
 
+def _filter_fresh_items(
+    items: list[ProcessedItem],
+    category: SourceCategory,
+    now: datetime | None = None,
+) -> list[ProcessedItem]:
+    """Exclude outdated items based on published_at (fallback to 14d if 72h is empty)."""
+    ref_now = now or datetime.now(UTC)
+    primary_hours = 336 if category in {SourceCategory.JOBS, SourceCategory.LEARNING} else 72
+    primary_cutoff = ref_now - timedelta(hours=primary_hours)
+    fallback_cutoff = ref_now - timedelta(days=14)
+
+    def _is_within(item: ProcessedItem, cutoff: datetime) -> bool:
+        ts = item.published_at or item.collected_at
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=UTC)
+        return ts >= cutoff
+
+    fresh = [item for item in items if _is_within(item, primary_cutoff)]
+    if not fresh:
+        fresh = [item for item in items if _is_within(item, fallback_cutoff)]
+
+    fresh.sort(
+        key=lambda it: (
+            it.published_at is not None,
+            (it.published_at or it.collected_at).timestamp(),
+        ),
+        reverse=True,
+    )
+    return fresh
+
+
 def generate_module_digests(
     storage: StorageBackend,
     provider: LLMProvider | None = None,
@@ -173,18 +204,19 @@ def generate_module_digests(
 
     try:
         for category in SourceCategory:
-            raw_pool = storage.list_recent_items(category=category, limit=30)
-            if not raw_pool:
+            raw_pool = storage.list_recent_items(category=category, limit=40)
+            fresh_pool = _filter_fresh_items(raw_pool, category)
+            if not fresh_pool:
                 continue
 
             if category == SourceCategory.JOBS:
                 ranked = sorted(
-                    raw_pool,
+                    fresh_pool,
                     key=lambda item: score_job_item(item, job_profile).match_score,
                     reverse=True,
                 )
             else:
-                ranked = prefilter_items(raw_pool, rules) or raw_pool
+                ranked = prefilter_items(fresh_pool, rules) or fresh_pool
 
             selected = ranked[:max_items_per_module]
             by_id = {item.id: item for item in selected}
