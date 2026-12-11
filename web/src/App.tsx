@@ -28,7 +28,7 @@ export default function App() {
   const [tab, setTab] = useState<TabMode>("feed");
   const [category, setCategory] = useState<SourceCategory | "all">("all");
   const [tier, setTier] = useState<CredibilityTier | "all">("all");
-  const [analyzedOnly, setAnalyzedOnly] = useState(false);
+  const [analyzedOnly, setAnalyzedOnly] = useState(true);
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [eligibleJobsOnly, setEligibleJobsOnly] = useState(true);
   const [sortBy, setSortBy] = useState<SortMode>("importance");
@@ -128,6 +128,22 @@ export default function App() {
     [data]
   );
 
+  const displayCounts = useMemo(() => {
+    if (!data) return { total: 0, byCategory: {} as Record<string, number> };
+    if (!analyzedOnly) {
+      return { total: data.stats.total_items, byCategory: data.stats.by_category };
+    }
+    const byCategory: Record<string, number> = {};
+    let total = 0;
+    for (const item of data.items) {
+      if (item.analysis) {
+        total += 1;
+        byCategory[item.category] = (byCategory[item.category] ?? 0) + 1;
+      }
+    }
+    return { total, byCategory };
+  }, [data, analyzedOnly]);
+
   if (error) {
     return (
       <main className="max-w-4xl mx-auto p-6">
@@ -226,8 +242,8 @@ export default function App() {
             <ModuleHub
               activeCategory={category}
               onSelect={setCategory}
-              totalItems={data.stats.total_items}
-              byCategory={data.stats.by_category}
+              totalItems={displayCounts.total}
+              byCategory={displayCounts.byCategory}
             />
 
             {/* Secondary Search & Filter Bar */}

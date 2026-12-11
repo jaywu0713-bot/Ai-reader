@@ -35,7 +35,7 @@ jobs:
         env:
           LLM_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: ai-radar analyze --limit 20 --batch-size 5
+        run: ai-radar analyze --limit 30 --batch-size 10
 
       - name: Send Telegram daily brief
         env:
