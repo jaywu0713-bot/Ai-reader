@@ -65,7 +65,7 @@ class GeminiProvider(LLMProvider):
         resolved_key = api_key or os.getenv("GEMINI_API_KEY")
         if not resolved_key:
             raise ValueError("GEMINI_API_KEY is required when using GeminiProvider.")
-        self.model_name = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+        self.model_name = model_name or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
         self._client = genai.Client(api_key=resolved_key)
 
     def analyze_batch(self, items: list[ProcessedItem]) -> list[LLMAnalysisDraft]:
