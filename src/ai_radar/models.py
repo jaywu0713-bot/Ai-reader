@@ -220,8 +220,10 @@ class ModuleDigestDraft(BaseModel):
     """Structured per-module short essay returned by LLM (never contains URLs)."""
 
     headline: str = Field(..., min_length=1)
-    short_essay: str = Field(..., min_length=1)
-    key_takeaways: list[str] = Field(default_factory=list)
+    dynamic_summary: str = Field(..., min_length=1)
+    impact_summary: str = Field(..., min_length=1)
+    action_advice: str = Field(..., min_length=1)
+    deep_analysis: str = Field(..., min_length=1)
     cited_item_ids: list[str] = Field(default_factory=list)
 
 
@@ -233,15 +235,20 @@ class DigestCitation(BaseModel):
     url: str
     source_id: str
     credibility_tier: CredibilityTier
+    image_url: str | None = None
 
 
 class ModuleDigest(BaseModel):
-    """Daily AI short-essay digest for one of the 7 categories."""
+    """Daily AI scannable digest + deep analysis for one of the 7 categories."""
 
     category: SourceCategory
     digest_date: str  # YYYY-MM-DD (UTC)
     headline: str
-    short_essay: str
+    dynamic_summary: str = ""
+    impact_summary: str = ""
+    action_advice: str = ""
+    deep_analysis: str = ""
+    short_essay: str = ""
     key_takeaways: list[str] = Field(default_factory=list)
     citations: list[DigestCitation] = Field(default_factory=list)
     model_used: str

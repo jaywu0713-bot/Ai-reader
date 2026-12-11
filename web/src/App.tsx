@@ -1,12 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ChevronDown, ChevronUp, Filter, Radar, Search } from "lucide-react";
+import { Activity, Bot, ChevronDown, ChevronUp, Filter, Radar, Search } from "lucide-react";
+import { BriefChatDrawer } from "./components/BriefChatDrawer";
 import { DetailPanel } from "./components/DetailPanel";
 import { FeedCard } from "./components/FeedCard";
 import { HealthView } from "./components/HealthView";
 import { ModuleDigestCard } from "./components/ModuleDigestCard";
 import { ModuleHub } from "./components/ModuleHub";
 import { loadRadarData } from "./data/loader";
-import type { CredibilityTier, RadarItem, RadarPayload, SourceCategory } from "./types";
+import type {
+  CredibilityTier,
+  ModuleDigest,
+  RadarItem,
+  RadarPayload,
+  SourceCategory,
+} from "./types";
 
 type TabMode = "feed" | "health";
 type SortMode = "importance" | "relevance" | "recent";
@@ -34,6 +41,8 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatFocusDigest, setChatFocusDigest] = useState<ModuleDigest | null>(null);
   const [readIds, setReadIds] = useState<Set<string>>(() => loadReadIds());
 
   useEffect(() => {
@@ -201,6 +210,18 @@ export default function App() {
                 信源健康
               </button>
             </nav>
+
+            <button
+              type="button"
+              onClick={() => {
+                setChatFocusDigest(null);
+                setChatOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-800 text-white hover:bg-blue-900 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700"
+            >
+              <Bot className="w-3.5 h-3.5" aria-hidden="true" />
+              AI 问简报
+            </button>
           </div>
         </div>
       </header>
@@ -238,6 +259,10 @@ export default function App() {
                       digest={digest}
                       glossary={glossary}
                       onSelectCategory={() => setCategory(digest.category)}
+                      onAskAI={(d) => {
+                        setChatFocusDigest(d);
+                        setChatOpen(true);
+                      }}
                     />
                   ))}
                 </div>
@@ -359,6 +384,13 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <BriefChatDrawer
+        open={chatOpen}
+        onClose={() => setChatOpen(false)}
+        digests={data.module_digests ?? []}
+        focusedDigest={chatFocusDigest}
+      />
     </div>
   );
 }

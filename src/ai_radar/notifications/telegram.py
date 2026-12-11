@@ -73,13 +73,97 @@ def format_daily_brief(
 def _format_module_block(digest: ModuleDigest) -> str:
     cat_name = CATEGORY_ZH_NAMES.get(digest.category, digest.category.value)
     headline = escape(digest.headline)
-    essay = escape(digest.short_essay)
-    links = "\n".join(
-        f'• <a href="{escape(c.url, quote=True)}">{escape(c.title[:65])}</a> '
-        f"<i>[{escape(c.source_id)}]</i>"
-        for c in digest.citations[:4]
-    )
-    return f"<b>【{cat_name}】{headline}</b>\n{essay}\n{links}"
+    dyn = escape(digest.dynamic_summary or digest.short_essay)
+    imp = escape(digest.impact_summary)
+    adv = escape(digest.action_advice)
+    deep = escape(digest.deep_analysis)
+
+    parts = [f"<b>【{cat_name}】{headline}</b>"]
+    if dyn:
+        parts.append(f"• <b>动态</b>：{dyn}")
+    if imp:
+        parts.append(f"• <b>影响</b>：{imp}")
+    if adv:
+        parts.append(f"• <b>建议</b>：{adv}")
+    if deep:
+        parts.append(f"• <b>深度解析</b>：{deep[:240]}{'...' if len(deep) > 240 else ''}")
+
+    if digest.citations:
+        links = "\n".join(
+            f'  {idx}. <a href="{escape(c.url, quote=True)}">{escape(c.title[:50])}</a>'
+            for idx, c in enumerate(digest.citations[:3], 1)
+        )
+        parts.append(f"<b>🔗 对应原文</b>：\n{links}")
+
+    return "\n".join(parts)
+
+
+def format_module_cards(
+    digests: list[ModuleDigest],
+) -> list[tuple[str | None, str]]:
+    """Return (photo_url, caption_html) pairs for per-module Telegram photo cards."""
+    cards: list[tuple[str | None, str]] = []
+    for digest in digests:
+        photo_url = next((c.image_url for c in digest.citations if c.image_url), None)
+        caption = _format_module_block(digest)
+        if len(caption) > 1000:
+            # Trim deep_analysis cleanly if caption approaches Telegram's 1024-char photo limit
+            caption = caption[:997] + "..."
+        cards.append((photo_url, caption))
+    return cards
+
+
+def send_telegram_cards(
+    cards: list[tuple[str | None, str]],
+    bot_token: str | None = None,
+    chat_id: str | None = None,
+    client: httpx.Client | None = None,
+) -> int:
+    """Send per-module photo cards via sendPhoto, falling back to sendMessage if needed."""
+    token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
+    target_chat = chat_id or os.getenv("TELEGRAM_CHAT_ID")
+    if not token or not target_chat:
+        raise ValueError(
+            "TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set (or pass --dry-run)."
+        )
+
+    photo_endpoint = f"https://api.telegram.org/bot{token}/sendPhoto"
+    msg_endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
+
+    def _send_all(active_client: httpx.Client) -> int:
+        sent = 0
+        for photo_url, caption in cards:
+            if photo_url:
+                resp = active_client.post(
+                    photo_endpoint,
+                    json={
+                        "chat_id": target_chat,
+                        "photo": photo_url,
+                        "caption": caption,
+                        "parse_mode": "HTML",
+                    },
+                )
+                if resp.status_code < 400:
+                    sent += 1
+                    continue
+            fallback = active_client.post(
+                msg_endpoint,
+                json={
+                    "chat_id": target_chat,
+                    "text": caption,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": False,
+                },
+            )
+            fallback.raise_for_status()
+            sent += 1
+        return sent
+
+    if client is not None:
+        return _send_all(client)
+
+    with httpx.Client(timeout=20.0) as managed_client:
+        return _send_all(managed_client)
 
 
 def format_module_brief(

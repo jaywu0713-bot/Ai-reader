@@ -1,15 +1,17 @@
-"""Unit tests for per-module daily AI digests and module-based Telegram briefs."""
+"""Unit tests for scannable per-module digests, image/screenshot URLs, and sendPhoto cards."""
 
 from pathlib import Path
 
+import httpx
+
 from ai_radar.analysis import generate_module_digests
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
-from ai_radar.notifications import format_module_brief
+from ai_radar.notifications import format_module_cards, send_telegram_cards
 from ai_radar.processing import clean_items
 from ai_radar.storage import SQLiteStorage
 
 
-def test_generate_module_digests_and_format_brief(tmp_path: Path) -> None:
+def test_generate_scannable_digests_and_telegram_cards(tmp_path: Path) -> None:
     db_path = tmp_path / "digest.db"
     raw = [
         RawItem(
@@ -19,6 +21,7 @@ def test_generate_module_digests_and_format_brief(tmp_path: Path) -> None:
             title="OpenAI Launches New Agent Runtime",
             url="https://openai.com/news/agent-runtime",
             summary="New agent runtime reduces latency.",
+            image_url="https://openai.com/og.png",
         ),
         RawItem(
             source_id="arxiv-cs-ai",
@@ -36,12 +39,27 @@ def test_generate_module_digests_and_format_brief(tmp_path: Path) -> None:
         loaded = store.list_latest_module_digests()
 
     assert len(digests) == 2
-    assert len(loaded) == 2
     by_cat = {d.category: d for d in loaded}
-    assert by_cat[SourceCategory.COMPANY].citations[0].url == "https://openai.com/news/agent-runtime"
+    assert by_cat[SourceCategory.COMPANY].dynamic_summary
+    assert by_cat[SourceCategory.COMPANY].deep_analysis
+    assert by_cat[SourceCategory.COMPANY].citations[0].image_url == "https://openai.com/og.png"
+    assert "image.thum.io" in (by_cat[SourceCategory.RESEARCH].citations[0].image_url or "")
 
-    messages = format_module_brief(loaded, health_summary={"ok": 27, "skipped": 3, "error": 0})
-    assert len(messages) == 1
-    assert "【公司动态】" in messages[0]
-    assert "【学术研究】" in messages[0]
-    assert "https://openai.com/news/agent-runtime" in messages[0]
+    cards = format_module_cards(loaded)
+    assert len(cards) == 2
+    assert "深度解析" in cards[0][1]
+
+    called_endpoints: list[str] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        called_endpoints.append(str(req.url))
+        if "sendPhoto" in str(req.url):
+            return httpx.Response(400, json={"ok": False})  # trigger graceful fallback
+        return httpx.Response(200, json={"ok": True})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        sent = send_telegram_cards(cards, bot_token="123:abc", chat_id="999", client=client)
+
+    assert sent == 2
+    assert any("sendPhoto" in u for u in called_endpoints)
+    assert any("sendMessage" in u for u in called_endpoints)

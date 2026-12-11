@@ -93,12 +93,17 @@ export interface DigestCitation {
   url: string;
   source_id: string;
   credibility_tier: CredibilityTier;
+  image_url?: string | null;
 }
 
 export interface ModuleDigest {
   category: SourceCategory;
   digest_date: string;
   headline: string;
+  dynamic_summary?: string;
+  impact_summary?: string;
+  action_advice?: string;
+  deep_analysis?: string;
   short_essay: string;
   key_takeaways: string[];
   citations: DigestCitation[];
