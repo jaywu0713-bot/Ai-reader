@@ -6,7 +6,8 @@ from html import escape
 
 import httpx
 
-from ai_radar.models import AnalyzedItem
+from ai_radar.analysis.digest import CATEGORY_ZH_NAMES
+from ai_radar.models import AnalyzedItem, ModuleDigest
 
 TELEGRAM_MAX_LEN = 4096
 
@@ -66,6 +67,51 @@ def format_daily_brief(
     if current:
         messages.append(current)
 
+    return messages
+
+
+def _format_module_block(digest: ModuleDigest) -> str:
+    cat_name = CATEGORY_ZH_NAMES.get(digest.category, digest.category.value)
+    headline = escape(digest.headline)
+    essay = escape(digest.short_essay)
+    links = "\n".join(
+        f'• <a href="{escape(c.url, quote=True)}">{escape(c.title[:65])}</a> '
+        f"<i>[{escape(c.source_id)}]</i>"
+        for c in digest.citations[:4]
+    )
+    return f"<b>【{cat_name}】{headline}</b>\n{essay}\n{links}"
+
+
+def format_module_brief(
+    digests: list[ModuleDigest],
+    health_summary: dict[str, int] | None = None,
+) -> list[str]:
+    """Format per-module AI short-essay digests into Telegram HTML messages."""
+    date_str = datetime.now(UTC).strftime("%Y-%m-%d")
+    header = f"<b>AI Radar 每日板块短篇简报 ({date_str} UTC)</b>"
+
+    if not digests:
+        return [f"{header}\n\n今日暂无模块短篇解析。"]
+
+    blocks = [_format_module_block(d) for d in digests]
+    if health_summary:
+        ok = health_summary.get("ok", 0)
+        err = health_summary.get("error", 0)
+        skip = health_summary.get("skipped", 0)
+        blocks.append(f"<i>信源状态：ok={ok}, skipped={skip}, error={err}</i>")
+
+    messages: list[str] = []
+    current = header
+    for block in blocks:
+        candidate = f"{current}\n\n{block}"
+        if len(candidate) <= TELEGRAM_MAX_LEN:
+            current = candidate
+        else:
+            if current:
+                messages.append(current)
+            current = block[:TELEGRAM_MAX_LEN]
+    if current:
+        messages.append(current)
     return messages
 
 

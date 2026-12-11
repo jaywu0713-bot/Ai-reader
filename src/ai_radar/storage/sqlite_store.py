@@ -9,7 +9,9 @@ from typing import Any
 from ai_radar.models import (
     AnalyzedItem,
     CredibilityTier,
+    DigestCitation,
     KeyTermNote,
+    ModuleDigest,
     ProcessedItem,
     SourceCategory,
     SourceHealth,
@@ -78,6 +80,18 @@ CREATE VIRTUAL TABLE IF NOT EXISTS items_fts USING fts5(
     title,
     summary,
     tokenize='porter unicode61'
+);
+
+CREATE TABLE IF NOT EXISTS module_digests (
+    category TEXT NOT NULL,
+    digest_date TEXT NOT NULL,
+    headline TEXT NOT NULL,
+    short_essay TEXT NOT NULL,
+    key_takeaways_json TEXT NOT NULL DEFAULT '[]',
+    citations_json TEXT NOT NULL DEFAULT '[]',
+    model_used TEXT NOT NULL,
+    generated_at TEXT NOT NULL,
+    PRIMARY KEY (category, digest_date)
 );
 """
 
@@ -374,6 +388,69 @@ class SQLiteStorage(StorageBackend):
                 )
             )
         return results
+
+    def upsert_module_digests(self, digests: list[ModuleDigest]) -> int:
+        if not digests:
+            return 0
+        self._conn.executemany(
+            """
+            INSERT INTO module_digests (
+                category, digest_date, headline, short_essay,
+                key_takeaways_json, citations_json, model_used, generated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(category, digest_date) DO UPDATE SET
+                headline = excluded.headline,
+                short_essay = excluded.short_essay,
+                key_takeaways_json = excluded.key_takeaways_json,
+                citations_json = excluded.citations_json,
+                model_used = excluded.model_used,
+                generated_at = excluded.generated_at
+            """,
+            [
+                (
+                    d.category.value,
+                    d.digest_date,
+                    d.headline,
+                    d.short_essay,
+                    json.dumps(d.key_takeaways, ensure_ascii=False),
+                    json.dumps([c.model_dump() for c in d.citations], ensure_ascii=False),
+                    d.model_used,
+                    d.generated_at.isoformat(),
+                )
+                for d in digests
+            ],
+        )
+        self._conn.commit()
+        return len(digests)
+
+    def list_latest_module_digests(self) -> list[ModuleDigest]:
+        rows = self._conn.execute(
+            """
+            SELECT m.* FROM module_digests m
+            INNER JOIN (
+                SELECT category, MAX(digest_date) AS max_date
+                FROM module_digests
+                GROUP BY category
+            ) latest ON m.category = latest.category AND m.digest_date = latest.max_date
+            ORDER BY m.category ASC
+            """
+        ).fetchall()
+        return [
+            ModuleDigest(
+                category=SourceCategory(row["category"]),
+                digest_date=row["digest_date"],
+                headline=row["headline"],
+                short_essay=row["short_essay"],
+                key_takeaways=json.loads(row["key_takeaways_json"]),
+                citations=[
+                    DigestCitation.model_validate(c)
+                    for c in json.loads(row["citations_json"])
+                ],
+                model_used=row["model_used"],
+                generated_at=datetime.fromisoformat(row["generated_at"]),
+            )
+            for row in rows
+        ]
 
     def get_stats(self) -> dict[str, Any]:
         total = self._conn.execute("SELECT COUNT(*) FROM items").fetchone()[0]

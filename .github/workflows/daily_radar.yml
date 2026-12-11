@@ -31,17 +31,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ai-radar ingest --limit 10
 
-      - name: Analyze new items with Gemini
+      - name: Generate per-module AI short-essay digests
         env:
           LLM_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: ai-radar analyze --limit 30 --batch-size 10
+        run: ai-radar digest --limit-per-module 8
 
-      - name: Send Telegram daily brief
+      - name: Send Telegram daily module brief
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: ai-radar brief --limit 8
+        run: ai-radar brief
 
       - name: Export static JSON for Web Dashboard
         run: ai-radar export --output web/public/data/radar.json

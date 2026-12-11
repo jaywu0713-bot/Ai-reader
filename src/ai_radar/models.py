@@ -214,3 +214,35 @@ class AnalyzedItem(BaseModel):
     tags: list[str] = Field(default_factory=list)
     model_used: str
     analyzed_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class ModuleDigestDraft(BaseModel):
+    """Structured per-module short essay returned by LLM (never contains URLs)."""
+
+    headline: str = Field(..., min_length=1)
+    short_essay: str = Field(..., min_length=1)
+    key_takeaways: list[str] = Field(default_factory=list)
+    cited_item_ids: list[str] = Field(default_factory=list)
+
+
+class DigestCitation(BaseModel):
+    """Verified source link cited in a ModuleDigest."""
+
+    item_id: str
+    title: str
+    url: str
+    source_id: str
+    credibility_tier: CredibilityTier
+
+
+class ModuleDigest(BaseModel):
+    """Daily AI short-essay digest for one of the 7 categories."""
+
+    category: SourceCategory
+    digest_date: str  # YYYY-MM-DD (UTC)
+    headline: str
+    short_essay: str
+    key_takeaways: list[str] = Field(default_factory=list)
+    citations: list[DigestCitation] = Field(default_factory=list)
+    model_used: str
+    generated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

@@ -87,9 +87,29 @@ export interface RadarStats {
   health_runs: Record<string, number>;
 }
 
+export interface DigestCitation {
+  item_id: string;
+  title: string;
+  url: string;
+  source_id: string;
+  credibility_tier: CredibilityTier;
+}
+
+export interface ModuleDigest {
+  category: SourceCategory;
+  digest_date: string;
+  headline: string;
+  short_essay: string;
+  key_takeaways: string[];
+  citations: DigestCitation[];
+  model_used: string;
+  generated_at: string;
+}
+
 export interface RadarPayload {
   generated_at: string;
   stats: RadarStats;
+  module_digests?: ModuleDigest[];
   items: RadarItem[];
   source_health: SourceHealthEntry[];
   glossary?: GlossaryEntry[];

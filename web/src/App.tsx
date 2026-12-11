@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, CheckCheck, Filter, Radar, Search } from "lucide-react";
-import { CATEGORY_META } from "./config/categories";
+import { Activity, ChevronDown, ChevronUp, Filter, Radar, Search } from "lucide-react";
 import { DetailPanel } from "./components/DetailPanel";
 import { FeedCard } from "./components/FeedCard";
 import { HealthView } from "./components/HealthView";
+import { ModuleDigestCard } from "./components/ModuleDigestCard";
 import { ModuleHub } from "./components/ModuleHub";
 import { loadRadarData } from "./data/loader";
 import type { CredibilityTier, RadarItem, RadarPayload, SourceCategory } from "./types";
@@ -27,11 +27,10 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<TabMode>("feed");
   const [category, setCategory] = useState<SourceCategory | "all">("all");
+  const [showRawItems, setShowRawItems] = useState(false);
   const [tier, setTier] = useState<CredibilityTier | "all">("all");
-  const [analyzedOnly, setAnalyzedOnly] = useState(true);
-  const [unreadOnly, setUnreadOnly] = useState(false);
   const [eligibleJobsOnly, setEligibleJobsOnly] = useState(true);
-  const [sortBy, setSortBy] = useState<SortMode>("importance");
+  const [sortBy, setSortBy] = useState<SortMode>("recent");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
@@ -41,8 +40,7 @@ export default function App() {
     loadRadarData()
       .then((payload) => {
         setData(payload);
-        const firstAnalyzed = payload.items.find((i) => i.analysis !== null);
-        setSelectedId((firstAnalyzed ?? payload.items[0])?.id ?? null);
+        setSelectedId(payload.items[0]?.id ?? null);
       })
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : "无法加载数据");
@@ -63,14 +61,11 @@ export default function App() {
     });
   };
 
-  const clearReadMarks = () => {
-    setReadIds(new Set());
-    try {
-      localStorage.removeItem(READ_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-  };
+  const visibleDigests = useMemo(() => {
+    const all = data?.module_digests ?? [];
+    if (category === "all") return all;
+    return all.filter((d) => d.category === category);
+  }, [data, category]);
 
   const filteredItems = useMemo(() => {
     if (!data) return [];
@@ -78,8 +73,6 @@ export default function App() {
     const list = data.items.filter((item) => {
       if (category !== "all" && item.category !== category) return false;
       if (tier !== "all" && item.credibility_tier !== tier) return false;
-      if (analyzedOnly && !item.analysis) return false;
-      if (unreadOnly && readIds.has(item.id)) return false;
       if (
         category === "jobs" &&
         eligibleJobsOnly &&
@@ -89,9 +82,7 @@ export default function App() {
         return false;
       }
       if (q) {
-        const text = `${item.title} ${item.summary} ${item.source_id} ${
-          item.analysis?.what_happened ?? ""
-        }`.toLowerCase();
+        const text = `${item.title} ${item.summary} ${item.source_id}`.toLowerCase();
         if (!text.includes(q)) return false;
       }
       return true;
@@ -111,7 +102,7 @@ export default function App() {
       const tb = new Date(b.published_at ?? b.collected_at).getTime();
       return tb - ta;
     });
-  }, [data, category, tier, analyzedOnly, unreadOnly, eligibleJobsOnly, readIds, query, sortBy]);
+  }, [data, category, tier, eligibleJobsOnly, query, sortBy]);
 
   const selectedItem: RadarItem | null = useMemo(() => {
     if (!data) return null;
@@ -128,28 +119,11 @@ export default function App() {
     [data]
   );
 
-  const displayCounts = useMemo(() => {
-    if (!data) return { total: 0, byCategory: {} as Record<string, number> };
-    if (!analyzedOnly) {
-      return { total: data.stats.total_items, byCategory: data.stats.by_category };
-    }
-    const byCategory: Record<string, number> = {};
-    let total = 0;
-    for (const item of data.items) {
-      if (item.analysis) {
-        total += 1;
-        byCategory[item.category] = (byCategory[item.category] ?? 0) + 1;
-      }
-    }
-    return { total, byCategory };
-  }, [data, analyzedOnly]);
-
   if (error) {
     return (
       <main className="max-w-4xl mx-auto p-6">
         <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-4 text-sm">
-          数据加载失败：{error}。请先运行 <code className="font-mono">ai-radar export</code> 生成{" "}
-          <code className="font-mono">web/public/data/radar.json</code>。
+          数据加载失败：{error}。
         </div>
       </main>
     );
@@ -158,13 +132,12 @@ export default function App() {
   if (!data) {
     return (
       <main className="max-w-7xl mx-auto p-6 text-sm text-slate-500">
-        正在加载 AI Radar 情报数据...
+        正在加载 AI Radar 板块综述...
       </main>
     );
   }
 
-  const activeModuleTitle =
-    category === "all" ? "全部情报流" : `${CATEGORY_META[category].label} · ${CATEGORY_META[category].subtitle}`;
+  const glossary = data.glossary ?? [];
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
@@ -176,11 +149,9 @@ export default function App() {
               <Radar className="w-4.5 h-4.5" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-slate-900 leading-tight">
-                AI Radar
-              </h1>
+              <h1 className="text-base font-bold text-slate-900 leading-tight">AI Radar</h1>
               <p className="text-xs text-slate-500">
-                个人 AI 情报与职业发展台 · 每日 5–10 分钟高效阅读
+                7 大板块每日 AI 短篇综述 · 点击虚线词条可看大白话解释
               </p>
             </div>
           </div>
@@ -188,10 +159,11 @@ export default function App() {
           <div className="flex items-center gap-5 text-xs">
             <div className="hidden md:flex items-center gap-4 font-mono text-slate-600">
               <span>
-                总条目 <strong className="text-slate-900">{data.stats.total_items}</strong>
+                板块综述{" "}
+                <strong className="text-blue-800">{data.module_digests?.length ?? 0}/7</strong>
               </span>
               <span>
-                已 AI 解析 <strong className="text-blue-800">{data.stats.analyzed_items}</strong>
+                原始收录 <strong className="text-slate-900">{data.stats.total_items}</strong>
               </span>
               <span>
                 信源正常{" "}
@@ -214,7 +186,7 @@ export default function App() {
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                情报流
+                板块综述
               </button>
               <button
                 type="button"
@@ -242,147 +214,146 @@ export default function App() {
             <ModuleHub
               activeCategory={category}
               onSelect={setCategory}
-              totalItems={displayCounts.total}
-              byCategory={displayCounts.byCategory}
+              totalItems={data.stats.total_items}
+              byCategory={data.stats.by_category}
             />
 
-            {/* Secondary Search & Filter Bar */}
-            <section
-              aria-label="搜索与过滤"
-              className="bg-white border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3"
-            >
-              <div className="relative flex-1 min-w-[220px]">
-                <Search
-                  className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="在当前模块中搜索标题、关键词、来源..."
-                  aria-label="搜索情报"
-                  className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <Filter className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-                <select
-                  aria-label="按可信度筛选"
-                  value={tier}
-                  onChange={(e) => setTier(e.target.value as CredibilityTier | "all")}
-                  className="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-700"
+            {/* Primary View: Per-Module AI Short-Essay Digests */}
+            <section aria-label="每日板块短篇解析" className="space-y-3">
+              {visibleDigests.length === 0 ? (
+                <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-500">
+                  暂无板块短篇解析，请运行 <code className="font-mono">ai-radar digest</code> 生成。
+                </div>
+              ) : (
+                <div
+                  className={`grid gap-4 ${
+                    visibleDigests.length === 1
+                      ? "grid-cols-1"
+                      : "grid-cols-1 lg:grid-cols-2"
+                  }`}
                 >
-                  <option value="all">全部可信度</option>
-                  <option value="official">官方公告</option>
-                  <option value="academic">学术研究</option>
-                  <option value="mainstream_media">媒体报道</option>
-                  <option value="community">社区观点</option>
-                  <option value="aggregator">聚合来源</option>
-                </select>
-
-                <select
-                  aria-label="排序方式"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as SortMode)}
-                  className="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-700"
-                >
-                  <option value="importance">按重要性排序</option>
-                  <option value="relevance">按个人相关性排序</option>
-                  <option value="recent">按最新发布排序</option>
-                </select>
-
-                <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={analyzedOnly}
-                    onChange={(e) => setAnalyzedOnly(e.target.checked)}
-                    className="rounded border-slate-300 text-blue-800 focus:ring-blue-700"
-                  />
-                  <span>仅看已解析</span>
-                </label>
-
-                <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={unreadOnly}
-                    onChange={(e) => setUnreadOnly(e.target.checked)}
-                    className="rounded border-slate-300 text-blue-800 focus:ring-blue-700"
-                  />
-                  <span>仅看未读</span>
-                </label>
-
-                {category === "jobs" && (
-                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-emerald-200 rounded-lg bg-emerald-50/70 text-emerald-900 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={eligibleJobsOnly}
-                      onChange={(e) => setEligibleJobsOnly(e.target.checked)}
-                      className="rounded border-emerald-300 text-emerald-700 focus:ring-emerald-700"
+                  {visibleDigests.map((digest) => (
+                    <ModuleDigestCard
+                      key={`${digest.category}-${digest.digest_date}`}
+                      digest={digest}
+                      glossary={glossary}
+                      onSelectCategory={() => setCategory(digest.category)}
                     />
-                    <span>仅看实习/新手 &amp; 本地/远程</span>
-                  </label>
-                )}
-
-                {readIds.size > 0 && (
-                  <button
-                    type="button"
-                    onClick={clearReadMarks}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 cursor-pointer transition-colors"
-                  >
-                    <CheckCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    重置已读 ({readIds.size})
-                  </button>
-                )}
-              </div>
+                  ))}
+                </div>
+              )}
             </section>
 
-            {/* Active Module Banner + Split Feed */}
-            <div className="flex items-center justify-between text-xs text-slate-600 px-0.5">
-              <span className="font-medium text-slate-800">{activeModuleTitle}</span>
-              <span className="font-mono">显示 {filteredItems.length} 条结果</span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <section aria-label="情报列表" className="lg:col-span-7 space-y-2.5">
-                {filteredItems.length === 0 ? (
-                  <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-500">
-                    当前筛选条件下暂无匹配条目，请尝试放宽关键词或切换板块。
-                  </div>
+            {/* Collapsible Raw Collected Archive */}
+            <section aria-label="原始收录条目" className="pt-2 border-t border-slate-200 space-y-3">
+              <button
+                type="button"
+                onClick={() => setShowRawItems((v) => !v)}
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-700"
+              >
+                {showRawItems ? (
+                  <ChevronUp className="w-4 h-4" aria-hidden="true" />
                 ) : (
-                  filteredItems.map((item) => (
-                    <FeedCard
-                      key={item.id}
-                      item={item}
-                      isSelected={selectedItem?.id === item.id}
-                      isRead={readIds.has(item.id)}
-                      onSelect={() => {
-                        setSelectedId(item.id);
-                        markAsRead(item.id);
-                        setMobileDetailOpen(true);
-                      }}
-                    />
-                  ))
+                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
                 )}
-              </section>
+                <span>
+                  {showRawItems ? "收起原始收录条目" : "展开查看原始收录条目"}（
+                  {filteredItems.length} 条）
+                </span>
+              </button>
 
-              {/* Desktop Sticky Detail Panel */}
-              <aside className="hidden lg:block lg:col-span-5 sticky top-20">
-                <DetailPanel item={selectedItem} glossary={data.glossary ?? []} />
-              </aside>
-            </div>
+              {showRawItems && (
+                <div className="space-y-4">
+                  <div className="bg-white border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+                    <div className="relative flex-1 min-w-[220px]">
+                      <Search
+                        className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                        aria-hidden="true"
+                      />
+                      <input
+                        type="search"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="在原始条目中搜索标题、关键词、来源..."
+                        aria-label="搜索原始条目"
+                        className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <Filter className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+                      <select
+                        aria-label="按可信度筛选"
+                        value={tier}
+                        onChange={(e) => setTier(e.target.value as CredibilityTier | "all")}
+                        className="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer"
+                      >
+                        <option value="all">全部可信度</option>
+                        <option value="official">官方公告</option>
+                        <option value="academic">学术研究</option>
+                        <option value="mainstream_media">媒体报道</option>
+                        <option value="community">社区观点</option>
+                        <option value="aggregator">聚合来源</option>
+                      </select>
+
+                      <select
+                        aria-label="排序方式"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value as SortMode)}
+                        className="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white text-slate-700 cursor-pointer"
+                      >
+                        <option value="recent">按最新发布排序</option>
+                        <option value="importance">按重要性排序</option>
+                        <option value="relevance">按相关性排序</option>
+                      </select>
+
+                      {category === "jobs" && (
+                        <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-emerald-200 rounded-lg bg-emerald-50/70 text-emerald-900 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={eligibleJobsOnly}
+                            onChange={(e) => setEligibleJobsOnly(e.target.checked)}
+                            className="rounded border-emerald-300 text-emerald-700"
+                          />
+                          <span>仅看实习/新手 &amp; 本地/远程</span>
+                        </label>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <div className="lg:col-span-7 space-y-2.5">
+                      {filteredItems.map((item) => (
+                        <FeedCard
+                          key={item.id}
+                          item={item}
+                          isSelected={selectedItem?.id === item.id}
+                          isRead={readIds.has(item.id)}
+                          onSelect={() => {
+                            setSelectedId(item.id);
+                            markAsRead(item.id);
+                            setMobileDetailOpen(true);
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <aside className="hidden lg:block lg:col-span-5 sticky top-20">
+                      <DetailPanel item={selectedItem} glossary={glossary} />
+                    </aside>
+                  </div>
+                </div>
+              )}
+            </section>
           </>
         )}
       </main>
 
-      {/* Mobile Detail Drawer */}
       {mobileDetailOpen && selectedItem && (
         <div className="lg:hidden fixed inset-0 z-30 bg-slate-900/40 flex items-end sm:items-center justify-center p-3">
           <div className="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-xl shadow-xl">
             <DetailPanel
               item={selectedItem}
-              glossary={data.glossary ?? []}
+              glossary={glossary}
               onClose={() => setMobileDetailOpen(false)}
             />
           </div>

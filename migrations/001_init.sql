@@ -76,3 +76,22 @@ CREATE POLICY "Allow public read on analyses"
     ON public.analyses FOR SELECT
     TO anon, authenticated
     USING (true);
+
+CREATE TABLE IF NOT EXISTS public.module_digests (
+    category TEXT NOT NULL,
+    digest_date DATE NOT NULL,
+    headline TEXT NOT NULL,
+    short_essay TEXT NOT NULL,
+    key_takeaways JSONB NOT NULL DEFAULT '[]'::jsonb,
+    citations JSONB NOT NULL DEFAULT '[]'::jsonb,
+    model_used TEXT NOT NULL,
+    generated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (category, digest_date)
+);
+
+ALTER TABLE public.module_digests ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow public read on module_digests"
+    ON public.module_digests FOR SELECT
+    TO anon, authenticated
+    USING (true);

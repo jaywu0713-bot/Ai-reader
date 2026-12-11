@@ -8,14 +8,18 @@ from pathlib import Path
 
 import yaml
 
-from ai_radar.analysis import get_llm_provider, run_analysis_pipeline
+from ai_radar.analysis import generate_module_digests, get_llm_provider, run_analysis_pipeline
 from ai_radar.career import generate_weekly_report
 from ai_radar.collectors.runner import collect_sources
 from ai_radar.jobs import fetch_gmail_job_alerts, load_job_profile, match_jobs
 from ai_radar.jobs.matcher import score_job_item
 from ai_radar.knowledge import answer_question
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
-from ai_radar.notifications import format_daily_brief, send_telegram_messages
+from ai_radar.notifications import (
+    format_daily_brief,
+    format_module_brief,
+    send_telegram_messages,
+)
 from ai_radar.probe import format_probe_markdown, probe_sources
 from ai_radar.processing import clean_items, deduplicate_items
 from ai_radar.registry import DEFAULT_SOURCES_DIR, load_registry
@@ -69,6 +73,11 @@ def build_parser() -> argparse.ArgumentParser:
     anz.add_argument("--limit", type=int, default=15, help="Max items to analyze")
     anz.add_argument("--batch-size", type=int, default=5, help="Items per LLM request")
     anz.add_argument("--mock", action="store_true", help="Use offline MockLLMProvider")
+
+    dig = sub.add_parser("digest", help="Generate one AI short-essay digest per module")
+    dig.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
+    dig.add_argument("--limit-per-module", type=int, default=8, help="Max source items per module")
+    dig.add_argument("--mock", action="store_true", help="Use offline MockLLMProvider")
 
     exp = sub.add_parser("export", help="Export SQLite data as static JSON for Web Dashboard")
     exp.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
@@ -191,11 +200,24 @@ def main(argv: list[str] | None = None) -> int:
             )
         return 0
 
+    if args.command == "digest":
+        with SQLiteStorage(args.db) as store:
+            digests = generate_module_digests(
+                store,
+                max_items_per_module=args.limit_per_module,
+                mock=args.mock,
+            )
+        print(f"Generated {len(digests)} module digest(s):")
+        for d in digests:
+            print(f"  - [{d.category.value}] {d.headline} ({len(d.citations)} citations)")
+        return 0
+
     if args.command == "export":
         with SQLiteStorage(args.db) as store:
             stats = store.get_stats()
             analyses = store.list_top_analyses(limit=args.limit)
             items = store.list_recent_items(limit=args.limit)
+            digests = store.list_latest_module_digests()
             health_rows = store._conn.execute(
                 """
                 SELECT source_id, category, status, items_fetched, duration_ms,
@@ -267,6 +289,19 @@ def main(argv: list[str] | None = None) -> int:
         payload = {
             "generated_at": datetime.now(UTC).isoformat(),
             "stats": stats,
+            "module_digests": [
+                {
+                    "category": d.category.value,
+                    "digest_date": d.digest_date,
+                    "headline": d.headline,
+                    "short_essay": d.short_essay,
+                    "key_takeaways": d.key_takeaways,
+                    "citations": [c.model_dump() for c in d.citations],
+                    "model_used": d.model_used,
+                    "generated_at": d.generated_at.isoformat(),
+                }
+                for d in digests
+            ],
             "items": exported_items,
             "source_health": [dict(r) for r in health_rows],
             "glossary": glossary_entries,
@@ -281,20 +316,26 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "brief":
         with SQLiteStorage(args.db) as store:
+            digests = store.list_latest_module_digests()
             analyses = store.list_top_analyses(limit=args.limit)
             stats = store.get_stats()
-        messages = format_daily_brief(
-            analyses,
-            health_summary=stats.get("health_runs"),
-            max_items=args.limit,
-        )
+        if digests:
+            messages = format_module_brief(digests, health_summary=stats.get("health_runs"))
+            count_label = f"{len(digests)} module digest(s)"
+        else:
+            messages = format_daily_brief(
+                analyses,
+                health_summary=stats.get("health_runs"),
+                max_items=args.limit,
+            )
+            count_label = f"{len(analyses)} items"
         if args.dry_run:
             for i, msg in enumerate(messages, 1):
                 print(f"--- Message {i}/{len(messages)} ({len(msg)} chars) ---")
                 print(msg)
             return 0
         sent = send_telegram_messages(messages)
-        print(f"Sent {sent} Telegram message(s) covering {len(analyses)} items.")
+        print(f"Sent {sent} Telegram message(s) covering {count_label}.")
         return 0
 
     if args.command == "jobs-match":

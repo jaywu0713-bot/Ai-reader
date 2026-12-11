@@ -3,7 +3,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
-from ai_radar.models import AnalyzedItem, ProcessedItem, SourceCategory, SourceHealth
+from ai_radar.models import AnalyzedItem, ModuleDigest, ProcessedItem, SourceCategory, SourceHealth
 
 
 class StorageBackend(ABC):
@@ -40,3 +40,11 @@ class StorageBackend(ABC):
     @abstractmethod
     def list_top_analyses(self, limit: int = 20) -> list[AnalyzedItem]:
         """Return analyzed items ordered by importance and personal relevance."""
+
+    @abstractmethod
+    def upsert_module_digests(self, digests: list[ModuleDigest]) -> int:
+        """Persist daily per-module AI digests. Returns count written."""
+
+    @abstractmethod
+    def list_latest_module_digests(self) -> list[ModuleDigest]:
+        """Return the most recent ModuleDigest for each category."""
