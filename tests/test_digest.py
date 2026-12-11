@@ -6,7 +6,12 @@ import httpx
 
 from ai_radar.analysis import generate_module_digests
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
-from ai_radar.notifications import format_module_cards, send_telegram_cards
+from ai_radar.notifications import (
+    format_module_cards,
+    format_news_bulletin_messages,
+    generate_news_bulletin,
+    send_telegram_cards,
+)
 from ai_radar.processing import clean_items
 from ai_radar.storage import SQLiteStorage
 
@@ -65,3 +70,9 @@ def test_generate_scannable_digests_and_telegram_cards(tmp_path: Path) -> None:
     assert sent == 2
     assert any("sendPhoto" in u for u in called_endpoints)
     assert any("sendMessage" in u for u in called_endpoints)
+
+    bulletin = generate_news_bulletin(loaded, mock=True)
+    bulletin_msgs = format_news_bulletin_messages(bulletin, loaded)
+    assert len(bulletin_msgs) == 1
+    assert "AI Radar 每日新闻速递" in bulletin_msgs[0]
+    assert "https://openai.com/news/agent-runtime" in bulletin_msgs[0]

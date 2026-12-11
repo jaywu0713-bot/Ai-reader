@@ -17,8 +17,8 @@ from ai_radar.knowledge import answer_question
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
 from ai_radar.notifications import (
     format_daily_brief,
-    format_module_cards,
-    send_telegram_cards,
+    format_news_bulletin_messages,
+    generate_news_bulletin,
     send_telegram_messages,
 )
 from ai_radar.probe import format_probe_markdown, probe_sources
@@ -94,6 +94,7 @@ def build_parser() -> argparse.ArgumentParser:
     brf.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
     brf.add_argument("--limit", type=int, default=8, help="Max items in daily brief")
     brf.add_argument("--dry-run", action="store_true", help="Print brief without sending")
+    brf.add_argument("--mock", action="store_true", help="Use offline bulletin synthesizer")
 
     jmt = sub.add_parser("jobs-match", help="Score stored job items locally against job_profile")
     jmt.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
@@ -326,27 +327,23 @@ def main(argv: list[str] | None = None) -> int:
             analyses = store.list_top_analyses(limit=args.limit)
             stats = store.get_stats()
         if digests:
-            cards = format_module_cards(digests)
-            if args.dry_run:
-                for i, (photo, caption) in enumerate(cards, 1):
-                    print(f"--- Card {i}/{len(cards)} (photo={photo}) ---")
-                    print(caption)
-                return 0
-            sent = send_telegram_cards(cards)
-            print(f"Sent {sent} Telegram photo card(s) covering {len(digests)} modules.")
-            return 0
-        messages = format_daily_brief(
-            analyses,
-            health_summary=stats.get("health_runs"),
-            max_items=args.limit,
-        )
+            bulletin = generate_news_bulletin(digests, mock=args.mock)
+            messages = format_news_bulletin_messages(bulletin, digests)
+            count_label = f"news bulletin ({len(digests)} modules)"
+        else:
+            messages = format_daily_brief(
+                analyses,
+                health_summary=stats.get("health_runs"),
+                max_items=args.limit,
+            )
+            count_label = f"{len(analyses)} items"
         if args.dry_run:
             for i, msg in enumerate(messages, 1):
                 print(f"--- Message {i}/{len(messages)} ({len(msg)} chars) ---")
                 print(msg)
             return 0
         sent = send_telegram_messages(messages)
-        print(f"Sent {sent} Telegram message(s) covering {len(analyses)} items.")
+        print(f"Sent {sent} Telegram message(s) covering {count_label}.")
         return 0
 
     if args.command == "jobs-match":
