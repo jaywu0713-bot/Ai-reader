@@ -1,13 +1,51 @@
 # Local Job & Internship Matching Profile (100% local deterministic rules, no PII sent to LLMs)
 
 target_locations:
+  # Irvine & Orange County
   - irvine
-  - el monte
   - orange county
+  - costa mesa
+  - newport beach
+  - tustin
+  - santa ana
+  - anaheim
+  - fullerton
+  - lake forest
+  - mission viejo
+  # Baldwin Park & San Gabriel Valley / LA County
+  - baldwin park
+  - el monte
+  - pasadena
+  - alhambra
+  - arcadia
+  - covina
+  - west covina
+  - monterey park
+  - city of industry
   - los angeles
   - southern california
+  - socal
+  # Remote
   - remote
-  - hybrid
+
+far_location_keywords:
+  - new york
+  - nyc
+  - san francisco
+  - bay area
+  - seattle
+  - austin
+  - boston
+  - chicago
+  - washington, dc
+  - london
+  - paris
+  - dublin
+  - toronto
+  - tokyo
+  - singapore
+  - bangalore
+  - berlin
 
 target_roles:
   - ai engineer
@@ -34,12 +72,15 @@ entry_level_keywords:
   - entry level
   - entry-level
   - undergraduate
-  - student
+  - university grad
   - early career
-  - associate
+  - apprentice
+  - student
+  - urop
 
 senior_penalty_keywords:
   - senior
+  - sr.
   - staff
   - principal
   - director
@@ -47,10 +88,19 @@ senior_penalty_keywords:
   - head of
   - lead
   - manager
+  - architect
+  - account executive
+  - enterprise
+  - 3+ years
+  - 4+ years
   - 5+ years
   - 7+ years
   - 8+ years
   - 10+ years
+  - phd
+  - postdoc
+  - clearance
+  - top secret
 
 skill_keywords:
   - python

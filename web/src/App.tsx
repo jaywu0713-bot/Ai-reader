@@ -30,6 +30,7 @@ export default function App() {
   const [tier, setTier] = useState<CredibilityTier | "all">("all");
   const [analyzedOnly, setAnalyzedOnly] = useState(false);
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [eligibleJobsOnly, setEligibleJobsOnly] = useState(true);
   const [sortBy, setSortBy] = useState<SortMode>("importance");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -79,6 +80,14 @@ export default function App() {
       if (tier !== "all" && item.credibility_tier !== tier) return false;
       if (analyzedOnly && !item.analysis) return false;
       if (unreadOnly && readIds.has(item.id)) return false;
+      if (
+        category === "jobs" &&
+        eligibleJobsOnly &&
+        item.job_match &&
+        !item.job_match.eligible
+      ) {
+        return false;
+      }
       if (q) {
         const text = `${item.title} ${item.summary} ${item.source_id} ${
           item.analysis?.what_happened ?? ""
@@ -102,7 +111,7 @@ export default function App() {
       const tb = new Date(b.published_at ?? b.collected_at).getTime();
       return tb - ta;
     });
-  }, [data, category, tier, analyzedOnly, unreadOnly, readIds, query, sortBy]);
+  }, [data, category, tier, analyzedOnly, unreadOnly, eligibleJobsOnly, readIds, query, sortBy]);
 
   const selectedItem: RadarItem | null = useMemo(() => {
     if (!data) return null;
@@ -287,6 +296,18 @@ export default function App() {
                   />
                   <span>仅看未读</span>
                 </label>
+
+                {category === "jobs" && (
+                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-emerald-200 rounded-lg bg-emerald-50/70 text-emerald-900 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={eligibleJobsOnly}
+                      onChange={(e) => setEligibleJobsOnly(e.target.checked)}
+                      className="rounded border-emerald-300 text-emerald-700 focus:ring-emerald-700"
+                    />
+                    <span>仅看实习/新手 &amp; 本地/远程</span>
+                  </label>
+                )}
 
                 {readIds.size > 0 && (
                   <button

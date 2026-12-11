@@ -37,6 +37,7 @@
           "credibility_tier": "mainstream_media"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -197,6 +198,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": {
         "what_happened": "发布了关于组织线上和线下黑客松（Hackathon）的最佳实践与规划指南。",
         "why_important": "为技术社区、学校社团组织高质量的创新比赛提供了标准化流程和经验参考。",
@@ -317,6 +319,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -594,6 +597,7 @@
           "credibility_tier": "official"
         }
       ],
+      "job_match": null,
       "analysis": {
         "what_happened": "介绍了如何使用双层 Cloud IAM 架构和无密钥身份验证模式（如 Workload Identity Federation）来确保 Gemini Enterprise 代理的机器间访问安全。",
         "why_important": "为企业级 AI 系统的安全架构和 API 权限管理提供了标准最佳实践，防范凭证泄露风险。",
@@ -684,6 +688,7 @@
           "credibility_tier": "official"
         }
       ],
+      "job_match": null,
       "analysis": {
         "what_happened": "发布了适用于 Kotlin 2.0 的 Agent Development Kit (ADK)，为 JVM 开发者带来基于图结构的工作流编排和生产级 AI Agent 构建工具。",
         "why_important": "为 JVM/Kotlin 开发者提供了一套原生、类型安全的 AI Agent 开发框架，简化了复杂工作流的编排与多模型适配。",
@@ -729,6 +734,7 @@
           "credibility_tier": "official"
         }
       ],
+      "job_match": null,
       "analysis": {
         "what_happened": "TensorFlow 2.22 已正式发布，带来了包括支持 Python 3.14 和集成 NVIDIA tensorflow-cuda13 在内的多项更新。",
         "why_important": "保持对主流深度学习底层框架版本迭代的跟踪，有助于了解最新的硬件加速支持和语言兼容性。",
@@ -773,6 +779,7 @@
           "credibility_tier": "official"
         }
       ],
+      "job_match": null,
       "analysis": {
         "what_happened": "文章介绍了一种名为 AX 的工具，允许开发者通过统一的配置（Workspace、Gateway 和 Task 清单）将 AI 代理工作负载从本地笔记本无缝部署到 Kubernetes 集群中。",
         "why_important": "它解决了 AI Agent 开发中的典型痛点：本地运行环境与云端容器编排环境不一致的问题，提高了可移植性。",
@@ -1317,6 +1324,7 @@
           "credibility_tier": "official"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1417,6 +1425,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1437,6 +1446,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1457,6 +1467,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1477,6 +1488,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1497,6 +1509,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1517,6 +1530,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1537,6 +1551,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1557,6 +1572,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1577,6 +1593,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1597,6 +1614,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1617,6 +1635,7 @@
           "credibility_tier": "aggregator"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -1642,6 +1661,7 @@
           "credibility_tier": "community"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2002,6 +2022,7 @@
           "credibility_tier": "official"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2022,6 +2043,7 @@
           "credibility_tier": "community"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2342,6 +2364,7 @@
           "credibility_tier": "community"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2362,6 +2385,7 @@
           "credibility_tier": "mainstream_media"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2382,6 +2406,7 @@
           "credibility_tier": "mainstream_media"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2402,6 +2427,7 @@
           "credibility_tier": "community"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2422,6 +2448,7 @@
           "credibility_tier": "academic"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2442,6 +2469,7 @@
           "credibility_tier": "academic"
         }
       ],
+      "job_match": null,
       "analysis": null
     },
     {
@@ -2462,6 +2490,100 @@
           "credibility_tier": "academic"
         }
       ],
+      "job_match": {
+        "match_score": 0,
+        "level_fit": "senior_mismatch",
+        "location_fit": "too_far",
+        "eligible": false
+      },
+      "analysis": null
+    },
+    {
+      "id": "04347452e949fcf8",
+      "title": "Machine Learning Research Intern (Summer 2027)",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "greenhouse-scaleai",
+      "original_url": "https://job-boards.greenhouse.io/scaleai/jobs/4735665005",
+      "summary": "Location: New York, NY; San Francisco, CA",
+      "image_url": null,
+      "published_at": "2026-11-18T19:40:55-05:00",
+      "collected_at": "2026-12-11T20:59:47.451935+00:00",
+      "related_sources": [
+        {
+          "source_id": "greenhouse-scaleai",
+          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4735665005",
+          "credibility_tier": "official"
+        }
+      ],
+      "job_match": {
+        "match_score": 20,
+        "level_fit": "entry_or_intern",
+        "location_fit": "too_far",
+        "eligible": false
+      },
+      "analysis": null
+    },
+    {
+      "id": "e4ed3dbca2738821",
+      "title": "Software Engineer - New Grad",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "greenhouse-scaleai",
+      "original_url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
+      "summary": "Location: San Francisco, CA",
+      "image_url": null,
+      "published_at": "2026-11-18T19:40:55-05:00",
+      "collected_at": "2026-12-11T20:59:47.451968+00:00",
+      "related_sources": [
+        {
+          "source_id": "greenhouse-scaleai",
+          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
+          "credibility_tier": "official"
+        },
+        {
+          "source_id": "greenhouse-scaleai",
+          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
+          "credibility_tier": "official"
+        },
+        {
+          "source_id": "greenhouse-scaleai",
+          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
+          "credibility_tier": "official"
+        }
+      ],
+      "job_match": {
+        "match_score": 20,
+        "level_fit": "entry_or_intern",
+        "location_fit": "too_far",
+        "eligible": false
+      },
+      "analysis": null
+    },
+    {
+      "id": "ed177010356ae53d",
+      "title": "Software Engineer, Public Sector - New Grad",
+      "category": "jobs",
+      "credibility_tier": "official",
+      "source_id": "greenhouse-scaleai",
+      "original_url": "https://job-boards.greenhouse.io/scaleai/jobs/4736426005",
+      "summary": "Location: San Francisco, CA",
+      "image_url": null,
+      "published_at": "2026-11-18T19:40:55-05:00",
+      "collected_at": "2026-12-11T20:59:47.451982+00:00",
+      "related_sources": [
+        {
+          "source_id": "greenhouse-scaleai",
+          "url": "https://job-boards.greenhouse.io/scaleai/jobs/4736426005",
+          "credibility_tier": "official"
+        }
+      ],
+      "job_match": {
+        "match_score": 20,
+        "level_fit": "entry_or_intern",
+        "location_fit": "too_far",
+        "eligible": false
+      },
       "analysis": null
     }
   ],

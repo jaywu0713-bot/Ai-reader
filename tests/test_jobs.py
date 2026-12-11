@@ -59,7 +59,8 @@ def test_fetch_gmail_job_alerts_with_mock_transport() -> None:
 
 def test_local_job_matcher_ranks_irvine_intern_above_senior() -> None:
     profile = JobProfile(
-        target_locations=["irvine", "remote"],
+        target_locations=["irvine", "baldwin park", "remote"],
+        far_location_keywords=["new york", "nyc"],
         target_roles=["software engineer", "ai engineer"],
         entry_level_keywords=["intern", "junior"],
         senior_penalty_keywords=["staff", "8+ years"],
@@ -80,12 +81,16 @@ def test_local_job_matcher_ranks_irvine_intern_above_senior() -> None:
             credibility_tier=CredibilityTier.AGGREGATOR,
             title="Software Engineer Intern (Python / React)",
             url="https://www.linkedin.com/jobs/view/2",
-            summary="Location: Irvine, CA.",
+            summary="Location: Baldwin Park, CA.",
         ),
     ]
     matches = match_jobs(clean_items(raw), profile=profile)
     assert len(matches) == 2
     assert matches[0].title == "Software Engineer Intern (Python / React)"
     assert matches[0].level_fit == "entry_or_intern"
+    assert matches[0].location_fit == "local_or_remote"
+    assert matches[0].eligible is True
     assert matches[0].match_score > matches[1].match_score
     assert matches[1].level_fit == "senior_mismatch"
+    assert matches[1].location_fit == "too_far"
+    assert matches[1].eligible is False

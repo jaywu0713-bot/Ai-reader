@@ -11,7 +11,8 @@ import yaml
 from ai_radar.analysis import get_llm_provider, run_analysis_pipeline
 from ai_radar.career import generate_weekly_report
 from ai_radar.collectors.runner import collect_sources
-from ai_radar.jobs import fetch_gmail_job_alerts, match_jobs
+from ai_radar.jobs import fetch_gmail_job_alerts, load_job_profile, match_jobs
+from ai_radar.jobs.matcher import score_job_item
 from ai_radar.knowledge import answer_question
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
 from ai_radar.notifications import format_daily_brief, send_telegram_messages
@@ -87,6 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     jmt = sub.add_parser("jobs-match", help="Score stored job items locally against job_profile")
     jmt.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
     jmt.add_argument("--limit", type=int, default=15, help="Max jobs to display")
+    jmt.add_argument("--all", action="store_true", help="Include senior/far-location jobs")
 
     jgm = sub.add_parser("jobs-gmail", help="Fetch and ingest job alerts via Gmail API")
     jgm.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
@@ -205,9 +207,15 @@ def main(argv: list[str] | None = None) -> int:
             ).fetchall()
 
         analyses_by_id = {a.item_id: a for a in analyses}
+        job_profile = load_job_profile()
         exported_items = []
         for item in items:
             a = analyses_by_id.get(item.id)
+            jm = (
+                score_job_item(item, job_profile)
+                if item.category == SourceCategory.JOBS
+                else None
+            )
             exported_items.append(
                 {
                     "id": item.id,
@@ -221,6 +229,16 @@ def main(argv: list[str] | None = None) -> int:
                     "published_at": item.published_at.isoformat() if item.published_at else None,
                     "collected_at": item.collected_at.isoformat(),
                     "related_sources": [r.model_dump() for r in item.related_sources],
+                    "job_match": (
+                        {
+                            "match_score": jm.match_score,
+                            "level_fit": jm.level_fit,
+                            "location_fit": jm.location_fit,
+                            "eligible": jm.eligible,
+                        }
+                        if jm is not None
+                        else None
+                    ),
                     "analysis": (
                         {
                             "what_happened": a.what_happened,
@@ -282,12 +300,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "jobs-match":
         with SQLiteStorage(args.db) as store:
             job_items = store.list_recent_items(category=SourceCategory.JOBS, limit=200)
-        matches = match_jobs(job_items)[: args.limit]
-        print(f"Top {len(matches)} local job matches (out of {len(job_items)} stored):")
+        all_matches = match_jobs(job_items)
+        matches = (all_matches if args.all else [m for m in all_matches if m.eligible])[
+            : args.limit
+        ]
+        print(
+            f"Showing {len(matches)} matching entry/local jobs "
+            f"(out of {len(job_items)} stored):"
+        )
         for m in matches:
             locs = f" | loc={','.join(m.matched_locations)}" if m.matched_locations else ""
             skills = f" | skills={','.join(m.matched_skills)}" if m.matched_skills else ""
-            print(f"  - [{m.match_score}/100 | {m.level_fit}] {m.title}{locs}{skills}")
+            print(
+                f"  - [{m.match_score}/100 | {m.level_fit} | {m.location_fit}] "
+                f"{m.title}{locs}{skills}"
+            )
             print(f"    {m.url}")
         return 0
 

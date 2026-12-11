@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from datetime import UTC, datetime
+from typing import Any
 
 import httpx
 
@@ -19,6 +20,51 @@ def _parse_iso_datetime(value: str | None) -> datetime | None:
         return None
 
 
+_ENTRY_JOB_HINTS = (
+    "intern",
+    "new grad",
+    "junior",
+    "entry",
+    "university",
+    "student",
+    "early career",
+    "apprentice",
+)
+_LOCAL_JOB_HINTS = (
+    "irvine",
+    "baldwin park",
+    "el monte",
+    "orange county",
+    "los angeles",
+    "pasadena",
+    "remote",
+)
+_SENIOR_JOB_HINTS = (
+    "senior",
+    "staff",
+    "principal",
+    "director",
+    "vp",
+    "head of",
+    "account executive",
+    "manager",
+)
+
+
+def _greenhouse_priority(job: dict[str, Any]) -> tuple[int, str]:
+    title = (job.get("title") or "").lower()
+    loc = ((job.get("location") or {}).get("name") or "").lower()
+    text = f"{title} {loc}"
+    score = 0
+    if any(h in title for h in _ENTRY_JOB_HINTS):
+        score += 50
+    if any(h in text for h in _LOCAL_JOB_HINTS):
+        score += 30
+    if any(h in title for h in _SENIOR_JOB_HINTS):
+        score -= 40
+    return (-score, title)
+
+
 def _adapt_greenhouse(
     source: SourceDefinition,
     collector: BaseCollector,
@@ -26,8 +72,9 @@ def _adapt_greenhouse(
     limit: int,
 ) -> list[RawItem]:
     data = collector.fetch(client, str(source.url)).json()
+    jobs = sorted(data.get("jobs", []), key=_greenhouse_priority)
     items: list[RawItem] = []
-    for job in data.get("jobs", [])[:limit]:
+    for job in jobs[:limit]:
         title = (job.get("title") or "").strip()
         url = (job.get("absolute_url") or "").strip()
         if not title or not url:

@@ -47,6 +47,13 @@ export interface ItemAnalysis {
   model_used: string;
 }
 
+export interface JobMatchMeta {
+  match_score: number;
+  level_fit: "entry_or_intern" | "neutral" | "senior_mismatch";
+  location_fit: "local_or_remote" | "unknown" | "too_far";
+  eligible: boolean;
+}
+
 export interface RadarItem {
   id: string;
   title: string;
@@ -59,6 +66,7 @@ export interface RadarItem {
   published_at: string | null;
   collected_at: string;
   related_sources: SourceRef[];
+  job_match?: JobMatchMeta | null;
   analysis: ItemAnalysis | null;
 }
 

@@ -80,6 +80,21 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
                   {locationHint}
                 </span>
               )}
+              {item.job_match && (
+                <span
+                  className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border ${
+                    item.job_match.eligible
+                      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                      : "bg-slate-100 text-slate-600 border-slate-200"
+                  }`}
+                >
+                  {item.job_match.eligible
+                    ? `实习/新手适配 ${item.job_match.match_score}%`
+                    : item.job_match.location_fit === "too_far"
+                      ? "地点偏远"
+                      : "非实习/高门槛"}
+                </span>
+              )}
             </div>
 
             <a
