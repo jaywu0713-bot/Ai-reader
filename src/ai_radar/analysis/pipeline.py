@@ -30,12 +30,18 @@ def run_analysis_pipeline(
 
     for idx in range(0, len(filtered), batch_size):
         batch = filtered[idx : idx + batch_size]
-        drafts = provider.analyze_batch(batch)
+        try:
+            drafts = provider.analyze_batch(batch)
+        except Exception:
+            if not analyzed:
+                raise
+            break
+        batch_analyzed: list[AnalyzedItem] = []
         for draft in drafts:
             source_item = by_id.get(draft.item_id)
             if source_item is None:
                 continue  # ignore hallucinated IDs
-            analyzed.append(
+            batch_analyzed.append(
                 AnalyzedItem(
                     item_id=source_item.id,
                     title=source_item.title,
@@ -55,6 +61,7 @@ def run_analysis_pipeline(
                     model_used=provider.model_name,
                 )
             )
+        storage.upsert_analyses(batch_analyzed)
+        analyzed.extend(batch_analyzed)
 
-    storage.upsert_analyses(analyzed)
     return analyzed

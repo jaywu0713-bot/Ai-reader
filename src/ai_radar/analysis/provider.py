@@ -5,7 +5,9 @@ from abc import ABC, abstractmethod
 from html import escape
 
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential_jitter
 
 from ai_radar.models import KeyTermNote, LLMAnalysisDraft, LLMBatchResponse, ProcessedItem
 
@@ -66,14 +68,19 @@ class GeminiProvider(LLMProvider):
         if not resolved_key:
             raise ValueError("GEMINI_API_KEY is required when using GeminiProvider.")
         self.model_name = model_name or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        fallback_env = os.getenv("GEMINI_FALLBACK_MODELS", "gemini-3.5-flash")
+        self.fallback_models = [m.strip() for m in fallback_env.split(",") if m.strip()]
         self._client = genai.Client(api_key=resolved_key)
 
-    def analyze_batch(self, items: list[ProcessedItem]) -> list[LLMAnalysisDraft]:
-        if not items:
-            return []
-        prompt = build_batch_prompt(items)
+    @retry(
+        reraise=True,
+        stop=stop_after_attempt(3),
+        wait=wait_exponential_jitter(max=6.0),
+        retry=retry_if_exception_type(genai_errors.ServerError),
+    )
+    def _call_model(self, model: str, prompt: str) -> str:
         response = self._client.models.generate_content(
-            model=self.model_name,
+            model=model,
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_PROMPT,
@@ -82,8 +89,28 @@ class GeminiProvider(LLMProvider):
                 temperature=0.2,
             ),
         )
-        parsed = LLMBatchResponse.model_validate_json(response.text)
-        return parsed.analyses
+        return response.text
+
+    def analyze_batch(self, items: list[ProcessedItem]) -> list[LLMAnalysisDraft]:
+        if not items:
+            return []
+        prompt = build_batch_prompt(items)
+        models_to_try = [
+            self.model_name,
+            *[m for m in self.fallback_models if m != self.model_name],
+        ]
+        last_exc: Exception | None = None
+        for candidate_model in models_to_try:
+            try:
+                raw_json = self._call_model(candidate_model, prompt)
+                parsed = LLMBatchResponse.model_validate_json(raw_json)
+                return parsed.analyses
+            except genai_errors.ServerError as exc:
+                last_exc = exc
+                continue
+        if last_exc is not None:
+            raise last_exc
+        return []
 
 
 class MockLLMProvider(LLMProvider):
