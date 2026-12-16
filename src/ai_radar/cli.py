@@ -8,6 +8,7 @@ from pathlib import Path
 from ai_radar.analysis import generate_module_digests, get_llm_provider, run_analysis_pipeline
 from ai_radar.career import generate_weekly_report
 from ai_radar.collectors.runner import collect_sources
+from ai_radar.history import INDEX, history_items
 from ai_radar.jobs import fetch_gmail_job_alerts, match_jobs
 from ai_radar.knowledge import answer_question
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
@@ -111,6 +112,9 @@ def build_parser() -> argparse.ArgumentParser:
     jgm.add_argument("--limit", type=int, default=10, help="Max alert emails to parse")
 
     wkr = sub.add_parser("weekly-report", help="Generate weekly career & learning Markdown report")
+    wkr.add_argument(
+        "--history", type=Path, nargs="?", const=INDEX, help="Use public history index"
+    )
     wkr.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
     wkr.add_argument("--output", type=Path, default=None, help="Optional Markdown output path")
 
@@ -121,6 +125,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     ask = sub.add_parser("ask", help="Citation-grounded RAG Q&A over local knowledge base")
     ask.add_argument("question", help="Question to ask")
+    ask.add_argument(
+        "--history", type=Path, nargs="?", const=INDEX, help="Use public history index"
+    )
     ask.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
     ask.add_argument("--limit", type=int, default=5, help="Max context items")
     ask.add_argument("--mock", action="store_true", help="Use offline retrieval summary")
@@ -305,9 +312,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "weekly-report":
-        with SQLiteStorage(args.db) as store:
-            items = store.list_recent_items(limit=300)
-            analyses = store.list_top_analyses(limit=10)
+        if args.history:
+            items = history_items(args.history, window=7)
+            analyses = []
+        else:
+            with SQLiteStorage(args.db) as store:
+                items = store.list_recent_items(limit=300)
+                analyses = store.list_top_analyses(limit=10)
         report = generate_weekly_report(items, analyses)
         print(report)
         if args.output is not None:
@@ -326,13 +337,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "ask":
-        with SQLiteStorage(args.db) as store:
+        with SQLiteStorage(Path(":memory:") if args.history else args.db) as store:
+            if args.history:
+                store.upsert_items(history_items(args.history))
             result = answer_question(store, args.question, limit=args.limit, mock=args.mock)
         print(result.answer)
         if result.citations:
             print("\n参考来源：")
             for idx, c in enumerate(result.citations, 1):
-                print(f"  [{idx}] ({c.source_id}) {c.url}")
+                print(f"  [{idx}] {result.dates[idx - 1]} ({c.source_id}) {c.url}")
         return 0
 
     if args.command == "import-json":

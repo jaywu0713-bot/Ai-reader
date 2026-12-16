@@ -58,7 +58,10 @@ const aliases: Record<string, string[]> = {
   Kubernetes: ["k8s"],
   Go: ["Golang"],
 };
-export function matchSkills(job: Job, owned: string[]) {
+export function matchSkills(
+  job: Pick<Job, "title" | "description">,
+  owned: string[],
+) {
   const text = job.title + " " + job.description;
   const required = skills.filter((skill) =>
     [skill, ...(aliases[skill] || [])].some((word) => {
@@ -217,4 +220,16 @@ export function fits(job: Job) {
       (job.level !== "资深" &&
         (inRegion(job, "大洛杉矶") || inRegion(job, "远程"))))
   );
+}
+
+export type Personal = { jobs: Job[]; owned: string[] };
+export const careerKey = "ai-radar.career.v1";
+export function loadCareer(): Personal {
+  try {
+    const p = JSON.parse(localStorage.getItem(careerKey) || "null");
+    if (Array.isArray(p?.jobs) && Array.isArray(p?.owned)) return p;
+  } catch {
+    /* storage blocked */
+  }
+  return { jobs: [], owned: [] };
 }

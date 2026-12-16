@@ -1,0 +1,180 @@
+.insightTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.insightTop .filters {
+  margin: 0;
+}
+.insightTop .borderBtn {
+  padding: 0 12px;
+}
+.trends .muted,
+.study .muted {
+  margin: 10px 0;
+}
+.plot {
+  display: flex;
+  gap: 4px;
+  height: 220px;
+  margin: 20px 0 24px;
+  overflow-x: auto;
+}
+.plot button {
+  flex: 1;
+  min-width: 31px;
+  display: grid;
+  grid-template-rows: 20px minmax(0, 1fr) 21px;
+  justify-items: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.plot button > div {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column-reverse;
+  width: min(42px, 74%);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.plot i {
+  background: var(--key);
+}
+.plot i + i {
+  background: #9184db;
+}
+.plot button[aria-pressed="true"] div {
+  outline: 1px solid var(--key);
+  outline-offset: 3px;
+}
+.plot button:disabled div {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--line) 0 2px,
+    transparent 2px 8px
+  );
+}
+.plot small {
+  white-space: nowrap;
+  font-size: 11px;
+}
+.trends .switcher button {
+  font-size: 13px;
+  padding: 7px;
+  border-radius: 6px;
+}
+.trends .switcher button:before {
+  content: "";
+  background: var(--key);
+  height: 8px;
+  width: 8px;
+  border-radius: 2px;
+}
+.trends .switcher button + button:before {
+  background: #9184db;
+}
+.trends summary,
+.study summary {
+  cursor: pointer;
+  color: var(--key);
+  font-size: 14px;
+}
+.studyGrid,
+.weights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.studyGrid article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 17px;
+  background: var(--bg);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.studyGrid article > button {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 550;
+}
+.studyGrid small,
+.studyGrid p,
+.studyGrid .insightTop,
+.weights,
+.undo {
+  font-size: 13px;
+}
+.studyGrid .insightTop {
+  margin-top: auto;
+  color: var(--key);
+}
+.weights {
+  grid-template-columns: 2fr repeat(3, 1fr);
+}
+.weights input {
+  display: block;
+  width: 100%;
+  accent-color: var(--key);
+  margin: 7px 0;
+}
+.weights label:first-child input {
+  border: 1px solid var(--line);
+  padding: 7px;
+}
+.undo {
+  padding: 14px 0 0;
+  color: var(--key);
+}
+.evidence {
+  display: block;
+  color: var(--key);
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 8px;
+}
+@media (max-width: 760px) {
+  .studyGrid {
+    grid-template-columns: 1fr;
+  }
+  .weights {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plot {
+    gap: 1px;
+    height: 174px;
+  }
+  .plot small {
+    font-size: 10px;
+  }
+  .insightTop .filters {
+    gap: 6px;
+  }
+  .insightTop select {
+    max-width: 130px;
+  }
+  .trends .insightTop .filters {
+    flex-wrap: nowrap;
+  }
+  .trends .borderBtn {
+    padding: 0 8px;
+  }
+}
+
+.topicFilter {
+  display: flex;
+  gap: 15px;
+  font-size: 13px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.topicFilter button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}

@@ -5,6 +5,7 @@ export type Entry = {
   saved: boolean;
   later: boolean;
   note: string;
+  goal?: string;
   tags: string;
   read: number;
   updated: number;
@@ -72,7 +73,7 @@ export function annotate(
   };
   // Bound passive history while always keeping explicit annotations.
   const passive = Object.entries(next)
-    .filter(([, v]) => !v.saved && !v.later && !v.note && !v.tags)
+    .filter(([, v]) => !v.saved && !v.later && !v.note && !v.tags && !v.goal)
     .sort((a, b) => b[1].read - a[1].read);
   for (const [id, v] of passive) if (!v.read) delete next[id];
   for (const [id] of passive.slice(150)) delete next[id];
@@ -81,13 +82,14 @@ export function annotate(
 export function markdown(entries: Entry[]) {
   return [
     "# AI Radar · 知识库",
-    ...entries.map(({ story: s, note, tags, saved, later }) =>
+    ...entries.map(({ story: s, note, tags, saved, later, goal }) =>
       [
         "## " + (s.analysis?.headline_zh || s.title),
         [saved && "收藏", later && "学习清单", tags]
           .filter(Boolean)
           .join(" · "),
         s.analysis?.summary_zh || s.summary,
+        goal && "学习目标 · " + goal,
         note,
         ...(s.digest
           ? s.digest.citations.map((c) => "[" + c.title + "](" + c.url + ")")

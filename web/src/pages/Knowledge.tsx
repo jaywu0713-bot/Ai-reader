@@ -1,37 +1,30 @@
+import { download } from "../data/download";
+import { Study } from "./Study";
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { markdown, identity } from "../data/library";
 import { getItemHeadline } from "../config/categories";
 import { Tile, useRadar } from "./shared";
 export function Knowledge() {
-  const { lib } = useRadar(),
+  const { lib, change } = useRadar(),
     [tab, set] = useState(0),
     [q, search] = useState("");
   const entries = Object.values(lib).sort((a, b) =>
     tab === 4 ? b.read - a.read : b.updated - a.updated,
   );
   const groups = [
-    entries.filter((e) => e.saved || e.later || e.tags || e.note),
+    entries.filter((e) => e.saved || e.later || e.tags || e.note || e.goal),
     entries.filter((e) => e.saved),
     entries.filter((e) => e.later),
     entries.filter((e) => e.note || e.tags),
     entries.filter((e) => e.read),
   ];
   const results = groups[tab].filter((e) =>
-    [getItemHeadline(e.story), e.story.title, e.tags, e.note]
+    [getItemHeadline(e.story), e.story.title, e.tags, e.note, e.goal]
       .join(" ")
       .toLowerCase()
       .includes(q.trim().toLowerCase()),
   );
-  function download() {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([markdown(results)], { type: "text/markdown;charset=utf-8" }),
-    );
-    a.download = "AI-Radar.md";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-  }
   return (
     <>
       <div className="strip">
@@ -39,12 +32,18 @@ export function Knowledge() {
         <button
           className="borderBtn"
           disabled={!results.length}
-          onClick={download}
+          onClick={() => download(markdown(results), "AI-Radar.md")}
         >
           <Download size={16} />
           导出 Markdown
         </button>
       </div>
+      <Study
+        list={() => {
+          set(2);
+          search("");
+        }}
+      />
       <div className="columns">
         <aside>
           {["我的资料", "我的收藏", "学习清单", "笔记与标签", "阅读历史"].map(
@@ -69,8 +68,32 @@ export function Knowledge() {
           {results.map((e) => (
             <div key={identity(e.story)}>
               <Tile s={e.story} />
-              {(e.note || e.tags) && (
+              {tab === 2 && (
+                <div className="filters">
+                  <input
+                    aria-label="学习目标"
+                    placeholder="写下学习目标"
+                    value={e.goal || ""}
+                    onChange={(ev) =>
+                      change(e.story, { goal: ev.target.value })
+                    }
+                  />
+                  <button
+                    className="quiet"
+                    onClick={() => change(e.story, { later: false })}
+                  >
+                    移出学习清单
+                  </button>
+                </div>
+              )}
+              {(e.note || e.tags || (tab !== 2 && e.goal)) && (
                 <p className="memo">
+                  {tab !== 2 && e.goal && (
+                    <span>
+                      学习目标 · {e.goal}
+                      <br />
+                    </span>
+                  )}
                   {e.tags && <b>{e.tags}　</b>}
                   {e.note}
                 </p>

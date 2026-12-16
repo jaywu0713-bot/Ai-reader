@@ -1,3 +1,4 @@
+import { Trend } from "./Trend";
 import { CATEGORY_META } from "../config/categories";
 import { HealthView } from "../components/HealthView";
 import { tint } from "../components/Artwork";
@@ -13,6 +14,7 @@ export function Analytics() {
         <h2>趋势分析</h2>
         <span className="muted">{data.generated_at.slice(0, 10)}</span>
       </div>
+      <Trend />
       <div className="metrics">
         {[
           ["本期收录", data.stats.total_items],
@@ -44,7 +46,6 @@ export function Analytics() {
             {m.n}
           </div>
         ))}
-        <p className="muted">当前只加载了一期快照，暂无跨日趋势。</p>
       </div>
       <HealthView entries={data.source_health} />
     </>

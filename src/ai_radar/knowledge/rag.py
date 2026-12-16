@@ -22,6 +22,7 @@ RULES:
 class RAGAnswer(BaseModel):
     question: str
     answer: str
+    dates: list[str] = Field(default_factory=list)
     citations: list[SourceRef] = Field(default_factory=list)
 
 
@@ -29,15 +30,13 @@ def _build_rag_prompt(question: str, matches: list[ProcessedItem]) -> str:
     blocks = []
     for idx, item in enumerate(matches, 1):
         blocks.append(
-            f'<context_item index="{idx}" source="{escape(item.source_id)}">\n'
+            f'<context_item index="{idx}" date="{item.collected_at.date()}" '
+            f'source="{escape(item.source_id)}">\n'
             f"  <title>{escape(item.title)}</title>\n"
             f"  <summary>{escape(item.summary[:600])}</summary>\n"
             f"</context_item>"
         )
-    return (
-        f"Question: {escape(question)}\n\n"
-        f"Context:\n" + "\n\n".join(blocks)
-    )
+    return f"Question: {escape(question)}\n\nContext:\n" + "\n\n".join(blocks)
 
 
 def answer_question(
@@ -77,7 +76,14 @@ def answer_question(
         lines = [f"根据本地知识库检索到的 {len(matches)} 条真实记录："]
         for idx, m in enumerate(matches, 1):
             snippet = m.summary[:140] if m.summary else "详见原始链接"
-            lines.append(f"[{idx}] **{m.title}**（`{m.source_id}`）：{snippet}")
+            lines.append(
+                f"[{idx}] **{m.title}**（{m.collected_at.date()} · `{m.source_id}`）：{snippet}"
+            )
         answer_text = "\n".join(lines)
 
-    return RAGAnswer(question=question, answer=answer_text, citations=citations)
+    return RAGAnswer(
+        question=question,
+        answer=answer_text,
+        dates=[str(m.collected_at.date()) for m in matches],
+        citations=citations,
+    )

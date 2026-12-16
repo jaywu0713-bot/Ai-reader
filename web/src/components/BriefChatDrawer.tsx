@@ -1,3 +1,4 @@
+import { groundedPrompt, retrieve, type Evidence } from "../data/history";
 import { Bot, RotateCcw, Send, Settings, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -37,12 +38,14 @@ function loadConfig(): BYOKConfig {
 }
 
 interface ChatMessage {
+  refs?: Evidence[];
   role: "user" | "assistant";
   content: string;
 }
 
 const conversations = new Map<string, ChatMessage[]>();
 interface BriefChatDrawerProps {
+  documents?: Evidence[];
   scope: string;
   fallbackItems: RadarItem[];
   open: boolean;
@@ -205,6 +208,7 @@ async function callUserLLM(
 
 export function BriefChatDrawer({
   scope,
+  documents,
   fallbackItems,
   open,
   onClose,
@@ -252,7 +256,34 @@ export function BriefChatDrawer({
     ];
     setMessages(nextHistory);
     setLoading(true);
+    const refs = documents ? retrieve(q, documents) : undefined;
     try {
+      if (refs) {
+        let content = "暂无相关证据。请换用更具体的产品名、技能或来源。";
+        if (refs.length) {
+          const excerpts = refs
+            .map((r, i) => "[" + (i + 1) + "] " + r.excerpt.slice(0, 160))
+            .join("\n\n");
+          if (config.provider !== "ollama" && !config.apiKey.trim()) {
+            content = "本地检索摘录 · 配置模型后可生成回答\n\n" + excerpts;
+          } else {
+            const answer = await callUserLLM(config, groundedPrompt(refs), [
+              { role: "user", content: q },
+            ]);
+            const numbers = Array.from(answer.matchAll(/\[(\d+)\]/g), (m) =>
+              Number(m[1]),
+            );
+            content =
+              numbers.length &&
+              numbers.every((n) => n > 0 && n <= refs.length) &&
+              !/https?:\/\//i.test(answer)
+                ? answer
+                : "回答缺少可核对的引用，以下为原文摘录。\n\n" + excerpts;
+          }
+        }
+        remember([...nextHistory, { role: "assistant", content, refs }]);
+        return;
+      }
       const ctx =
         buildContextPrompt(digests, focusedDigest, focusedItem) +
         (!focusedItem && !digests.length
@@ -273,7 +304,7 @@ export function BriefChatDrawer({
       const msg = err instanceof Error ? err.message : "请求失败";
       setMessages([
         ...nextHistory,
-        { role: "assistant", content: `出错了：${msg}` },
+        { role: "assistant", content: `出错了：${msg}`, refs },
       ]);
       setInput(q);
     } finally {
@@ -281,13 +312,15 @@ export function BriefChatDrawer({
     }
   };
 
-  const scopeLabel = focusedItem
-    ? `当前事件：${getItemHeadline(focusedItem).slice(0, 26)}...`
-    : focusedDigest
-      ? `当前板块：${CATEGORY_META[focusedDigest.category].label}`
-      : digests.length
-        ? `全部 ${digests.length} 个板块今日简报`
-        : `本期前 ${Math.min(fallbackItems.length, 15)} 条收录`;
+  const scopeLabel = documents
+    ? "逐题检索 · " + documents.length + " 条资料"
+    : focusedItem
+      ? `当前事件：${getItemHeadline(focusedItem).slice(0, 26)}...`
+      : focusedDigest
+        ? `当前板块：${CATEGORY_META[focusedDigest.category].label}`
+        : digests.length
+          ? `全部 ${digests.length} 个板块今日简报`
+          : `本期前 ${Math.min(fallbackItems.length, 15)} 条收录`;
 
   return (
     <div className="h-full">
@@ -302,7 +335,9 @@ export function BriefChatDrawer({
               aria-hidden="true"
             />
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[var(--ink)]">AI 助手</h2>
+              <h2 className="text-sm font-bold text-[var(--ink)]">
+                {documents ? "知识库助手" : "AI 助手"}
+              </h2>
               <p className="text-[11px] text-[var(--sub)] truncate">
                 {scopeLabel}
               </p>
@@ -439,13 +474,22 @@ export function BriefChatDrawer({
           {messages.length === 0 && (
             <div className="space-y-2">
               <p className="text-xs text-[var(--sub)]">
-                支持连续多轮追问！你可以点击下面问题或自由提问：
+                {documents
+                  ? "每题独立检索，最多发送 5 条匹配的文章摘录和问题。不会附带笔记、标签或个人岗位。"
+                  : "支持连续多轮追问！你可以点击下面问题或自由提问："}
               </p>
-              {[
-                "用大白话给我讲讲这件事的前因后果",
-                "这和学生学习、项目或实习有什么关系？",
-                "这个消息的依据有多可靠，还需要注意什么？",
-              ].map((q) => (
+              {(documents
+                ? [
+                    "Claude 有哪些进展？",
+                    "总结 Gemini 相关资料",
+                    "Python 学习资料",
+                  ]
+                : [
+                    "用大白话给我讲讲这件事的前因后果",
+                    "这和学生学习、项目或实习有什么关系？",
+                    "这个消息的依据有多可靠，还需要注意什么？",
+                  ]
+              ).map((q) => (
                 <button
                   key={q}
                   type="button"
@@ -467,25 +511,40 @@ export function BriefChatDrawer({
                   : "bg-[var(--bg)] text-[var(--ink)] border border-[var(--line)] mr-6"
               }`}
             >
-              {m.role === "assistant"
+              {m.refs
                 ? m.content
-                    .split(/(https?:\/\/[^\s)）<>，。]+)/g)
-                    .map((part, i) =>
-                      i % 2 ? (
-                        <a
-                          className="underline break-all"
-                          key={i}
-                          href={part}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {part}
-                        </a>
-                      ) : (
-                        part
-                      ),
-                    )
-                : m.content}
+                : m.role === "assistant"
+                  ? m.content
+                      .split(/(https?:\/\/[^\s)）<>，。]+)/g)
+                      .map((part, i) =>
+                        i % 2 ? (
+                          <a
+                            className="underline break-all"
+                            key={i}
+                            href={part}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {part}
+                          </a>
+                        ) : (
+                          part
+                        ),
+                      )
+                  : m.content}
+              {m.refs?.map((r, i) => (
+                <a
+                  className="evidence"
+                  key={i}
+                  href={r.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  [{i + 1}] {r.date} · {r.source}
+                  <br />
+                  {r.title}
+                </a>
+              ))}
             </div>
           ))}
 
@@ -506,7 +565,11 @@ export function BriefChatDrawer({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={loading}
-            placeholder="针对当前内容提问或连续追问..."
+            placeholder={
+              documents
+                ? "输入关键词或完整问题…"
+                : "针对当前内容提问或连续追问..."
+            }
             className="flex-1 px-3 py-2 text-sm border border-[var(--line)] rounded-lg bg-[var(--bg)] text-[var(--ink)] placeholder-[var(--sub)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--key)]"
           />
           <button

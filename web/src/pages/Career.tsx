@@ -22,23 +22,13 @@ import {
 } from "../data/jobs";
 import { Rows, useRadar, Save } from "./shared";
 import "./career.css";
-type Personal = { jobs: Job[]; owned: string[] };
-const store = "ai-radar.career.v1";
-function load(): Personal {
-  try {
-    const p = JSON.parse(localStorage.getItem(store) || "null");
-    if (Array.isArray(p?.jobs) && Array.isArray(p?.owned)) return p;
-  } catch {
-    /* storage blocked */
-  }
-  return { jobs: [], owned: [] };
-}
+import { type Personal, careerKey, loadCareer } from "../data/jobs";
 const label = (j: Job) =>
   j.title.trim() || j.source + " #" + j.id.split(":")[1];
 export function Career() {
   const [expanded, expand] = useState(false);
   const { items, open } = useRadar();
-  const [personal, set] = useState(load),
+  const [personal, set] = useState(loadCareer),
     [warning, warn] = useState(false);
   const [tab, view] = useState("岗位库"),
     [query, search] = useState(""),
@@ -51,7 +41,7 @@ export function Career() {
   const { owned, jobs } = personal;
   function persist(next: Personal) {
     try {
-      localStorage.setItem(store, JSON.stringify(next));
+      localStorage.setItem(careerKey, JSON.stringify(next));
       warn(false);
       set(next);
       return true;
