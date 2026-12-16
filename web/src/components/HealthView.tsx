@@ -9,9 +9,16 @@ export function HealthView({ entries }: { entries: SourceHealthEntry[] }) {
         <h2 className="text-sm font-semibold text-[var(--ink)]">
           信源健康监控（{entries.length} 个已登记信源）
         </h2>
-        <span className="text-xs text-[var(--sub)] font-mono">最近一次采集状态</span>
+        <span className="text-xs text-[var(--sub)] font-mono">
+          最近一次采集状态
+        </span>
       </div>
-      <div className="overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="信源采集状态"
+        className="overflow-x-auto"
+      >
         <table className="w-full text-left text-sm">
           <thead className="bg-white/5 text-[var(--sub)] text-xs border-b border-[var(--line)]">
             <tr>
@@ -35,7 +42,10 @@ export function HealthView({ entries }: { entries: SourceHealthEntry[] }) {
                 <td className="px-4 py-2.5">
                   {entry.status === "ok" && (
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--key)]">
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <CheckCircle2
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
                       ok
                     </span>
                   )}

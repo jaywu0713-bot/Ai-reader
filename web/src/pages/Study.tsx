@@ -14,7 +14,16 @@ import "./insights.css";
 const key = "ai-radar.learn.v1";
 function preferences(): typeof defaults {
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(key) || "{}") };
+    const p = JSON.parse(localStorage.getItem(key) || "{}");
+    return {
+      ...defaults,
+      interest: typeof p?.interest === "string" ? p.interest : "",
+      ...Object.fromEntries(
+        ["jobs", "reading", "topics"]
+          .filter((k) => Number.isFinite(p?.[k]))
+          .map((k) => [k, p[k]]),
+      ),
+    };
   } catch {
     return defaults;
   }
@@ -36,24 +45,29 @@ export function Study({ list }: { list: () => void }) {
   const personal = Object.values(lib)
     .filter((e) => e.saved || e.later || e.note || e.tags || e.goal)
     .map((e) => e.story);
-  const docs = (mine ? personal : pool)
-    .filter((s) => /^https?:\/\//.test(s.original_url))
-    .map((s) => evidence(s, s.collected_at.slice(0, 10)));
-  const jobs = new Map(
-    items
-      .filter((s) => s.category === "jobs" && !isJobResource(s))
-      .map((s) => {
-        const j = snapshotJob(s);
-        return [j.id, j];
-      }),
+  const sources = (mine ? personal : pool).filter((s) =>
+    /^https?:\/\//.test(s.original_url),
   );
-  for (const j of profile.jobs) jobs.set(j.id, j);
-  const cards = suggest(
-    pool,
-    lib,
-    { owned: profile.owned, jobs: [...jobs.values()] },
-    prefs,
-  );
+  const docs = chat
+    ? sources.map((s) => evidence(s, s.collected_at.slice(0, 10)))
+    : [];
+  const cards = useMemo(() => {
+    const jobs = new Map(
+      items
+        .filter((s) => s.category === "jobs" && !isJobResource(s))
+        .map((s) => {
+          const j = snapshotJob(s);
+          return [j.id, j];
+        }),
+    );
+    for (const j of profile.jobs) jobs.set(j.id, j);
+    return suggest(
+      pool,
+      lib,
+      { owned: profile.owned, jobs: [...jobs.values()] },
+      prefs,
+    );
+  }, [pool, lib, profile, prefs, items]);
   function update(p: Partial<typeof prefs>) {
     const next = { ...prefs, ...p };
     set(next);
@@ -85,7 +99,7 @@ export function Study({ list }: { list: () => void }) {
       </div>
       <p className="muted">
         {(!mine && status) ||
-          "可检索 " + docs.length + " 条 · 仅使用文章内容，不读取私人笔记"}
+          "可检索 " + sources.length + " 条 · 仅使用文章内容，不读取私人笔记"}
       </p>
       <details>
         <summary>调整学习偏好</summary>

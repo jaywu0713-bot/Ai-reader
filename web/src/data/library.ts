@@ -31,7 +31,15 @@ export function edition(d: ModuleDigest): Story {
   };
 }
 
+const ids = new WeakMap<Story, string>();
 export function identity(s: Story) {
+  const existing = ids.get(s);
+  if (existing) return existing;
+  const id = canonicalId(s);
+  ids.set(s, id);
+  return id;
+}
+function canonicalId(s: Story) {
   if (s.digest || !s.original_url) return s.id;
   try {
     const url = new URL(s.original_url);

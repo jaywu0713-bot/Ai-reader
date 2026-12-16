@@ -35,10 +35,12 @@ export function suggest(
         s.analysis?.summary_zh,
         ...(s.analysis?.tags || []),
       ].join(" ");
-      const matches = matchSkills(
-        { title: text, description: "" },
-        [],
-      ).missing.filter((skill) => gaps.has(skill));
+      const matches =
+        gaps.size && weights.jobs
+          ? matchSkills({ title: text, description: "" }, []).missing.filter(
+              (skill) => gaps.has(skill),
+            )
+          : [];
       const interests = topics.filter((t) =>
         text.toLowerCase().includes(t.toLowerCase()),
       );

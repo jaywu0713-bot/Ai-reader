@@ -42,6 +42,7 @@ export function Overlay({
 export function SearchBox({ close }: { close: () => void }) {
   const { items, briefs, open } = useRadar(),
     [q, set] = useState("");
+  const [limit, more] = useState(24);
   const results = archiveResults(
     [...items, ...briefs],
     q,
@@ -56,7 +57,10 @@ export function SearchBox({ close }: { close: () => void }) {
           type="search"
           placeholder="搜索情报、综述和岗位"
           value={q}
-          onChange={(e) => set(e.target.value)}
+          onChange={(e) => {
+            set(e.target.value);
+            more(24);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.nativeEvent.isComposing && results[0])
               open(results[0]);
@@ -68,7 +72,12 @@ export function SearchBox({ close }: { close: () => void }) {
       </div>
       <div className="results">
         <p className="muted">{results.length} 条结果 · 回车打开第一条</p>
-        <Rows stories={results} />
+        <Rows stories={results.slice(0, limit)} />
+        {limit < results.length && (
+          <button className="borderBtn" onClick={() => more(limit + 24)}>
+            加载更多（{limit} / {results.length}）
+          </button>
+        )}
       </div>
     </Overlay>
   );

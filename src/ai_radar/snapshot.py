@@ -47,6 +47,16 @@ def export_snapshot(
     analyses = store.list_top_analyses(limit=stats["analyzed_items"])
     by_id = {a.item_id: a for a in analyses}
     digests = store.list_latest_module_digests()
+    # A mixed database can also expose personal items through merged references
+    # or digest citations. Reject it before refreshing either public artifact.
+    public = Path("web/public").resolve()
+    if history_dir is not None or output.resolve().is_relative_to(public):
+        private = {"gmail-job-alerts", "browser-bookmark"}
+        sources = {item.source_id for item in items}
+        sources.update(ref.source_id for item in items for ref in item.related_sources)
+        sources.update(c.source_id for digest in digests for c in digest.citations)
+        if private & sources:
+            raise ValueError("Personal sources detected. Export from a public-only database.")
     profile = load_job_profile()
     rows = []
     for item in items:

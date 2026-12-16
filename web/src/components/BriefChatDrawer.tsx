@@ -139,6 +139,7 @@ async function callUserLLM(
       cfg.model.trim() || "gemini-3.5-flash-lite",
     )}:generateContent`;
     const resp = await fetch(url, {
+      signal: AbortSignal.timeout(60000),
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -165,6 +166,7 @@ async function callUserLLM(
       "",
     );
     const resp = await fetch(`${base}/api/chat`, {
+      signal: AbortSignal.timeout(60000),
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -189,6 +191,7 @@ async function callUserLLM(
     "",
   );
   const resp = await fetch(`${base}/chat/completions`, {
+    signal: AbortSignal.timeout(60000),
     method: "POST",
     headers: {
       "Content-Type": "application/json",

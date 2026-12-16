@@ -784,6 +784,7 @@ dialog {
     [class*="text-emerald-300"],
     [class*="text-violet-300"],
     [class*="text-indigo-300"],
+    [class*="text-cyan-300"],
     [class*="text-rose-300"]
   ) {
   color: var(--key);
@@ -1030,4 +1031,12 @@ dialog {
     animation: none !important;
     transition: none !important;
   }
+}
+.empty a,
+.study .muted a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.light .text-rose-400 {
+  color: #ad2345;
 }

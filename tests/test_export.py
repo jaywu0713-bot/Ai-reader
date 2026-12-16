@@ -177,3 +177,34 @@ def test_sample_cannot_replace_history(tmp_path: Path) -> None:
         == 1
     )
     assert not history.exists() and not output.exists()
+
+
+def test_public_exports_reject_personal_sources_before_writing(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    output = Path("web/public/data/radar.json")
+    output.parent.mkdir(parents=True)
+    output.write_text("last good edition")
+    for source in ("gmail-job-alerts", "browser-bookmark"):
+        with SQLiteStorage(tmp_path / f"{source}.db") as store:
+            db = store.db_path
+            store.upsert_items(
+                clean_items(
+                    [
+                        RawItem(
+                            source_id=source,
+                            category=SourceCategory.JOBS,
+                            credibility_tier=CredibilityTier.COMMUNITY,
+                            title="Private entry",
+                            url="https://example.org/entry",
+                        )
+                    ]
+                )
+            )
+        assert main(["export", "--db", str(db), "--output", str(output)]) == 1
+        assert (
+            main(["export", "--db", str(db), "--output", "test.json", "--history-dir", "history"])
+            == 1
+        )
+        assert not Path("history").exists()
+        assert not Path("test.json").exists()
+        assert output.read_text() == "last good edition"

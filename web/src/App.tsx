@@ -1,4 +1,5 @@
-import { useEffect, useState, useMemo } from "react";
+import { Recovery } from "./components/Recovery";
+import { Suspense, lazy, useEffect, useState, useMemo } from "react";
 import {
   Radar,
   House,
@@ -11,7 +12,7 @@ import {
   Moon,
   Sparkles,
 } from "lucide-react";
-import { loadRadarData } from "./data/loader";
+import { loadRadarData, validItem } from "./data/loader";
 import { indexFeed, isStale } from "./data/feed";
 import {
   annotate,
@@ -23,13 +24,26 @@ import {
 } from "./data/library";
 import type { RadarPayload } from "./types";
 import { Home } from "./pages/Home";
-import { Explore } from "./pages/Explore";
-import { Career } from "./pages/Career";
-import { Knowledge } from "./pages/Knowledge";
-import { Analytics } from "./pages/Analytics";
 import { Context, type Workspace } from "./pages/shared";
 import { Overlay, Reader, SearchBox } from "./components/Overlay";
-import { BriefChatDrawer } from "./components/BriefChatDrawer";
+
+const Explore = lazy(() =>
+  import("./pages/Explore").then((m) => ({ default: m.Explore })),
+);
+const Career = lazy(() =>
+  import("./pages/Career").then((m) => ({ default: m.Career })),
+);
+const Knowledge = lazy(() =>
+  import("./pages/Knowledge").then((m) => ({ default: m.Knowledge })),
+);
+const Analytics = lazy(() =>
+  import("./pages/Analytics").then((m) => ({ default: m.Analytics })),
+);
+const BriefChatDrawer = lazy(() =>
+  import("./components/BriefChatDrawer").then((m) => ({
+    default: m.BriefChatDrawer,
+  })),
+);
 
 const pages = [
   ["home", "今日简报", House, Home],
@@ -83,12 +97,33 @@ function Dashboard({ data }: { data: RadarPayload }) {
   const [search, show] = useState(false),
     [story, focus] = useState<Story>();
   const [chat, ask] = useState<Story | null | undefined>();
-  const [lib, setLib] = useState(() => local<Records>(libraryKey, {})),
+  const [initial] = useState(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(libraryKey) ?? "{}");
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+        throw Error();
+      const entries = Object.entries(parsed as Records);
+      const good = entries.filter(
+        ([, e]) =>
+          e?.story &&
+          (e.story.digest
+            ? Array.isArray(e.story.digest.citations)
+            : validItem(e.story)),
+      );
+      return {
+        records: Object.fromEntries(good),
+        invalid: good.length !== entries.length,
+      };
+    } catch {
+      return { records: {}, invalid: true };
+    }
+  });
+  const [lib, setLib] = useState<Records>(initial.records),
     [warning, warn] = useState(false);
-  const legacy = useMemo(
-    () => new Set(local<string[]>("ai_radar_read_ids_v1", [])),
-    [],
-  );
+  const legacy = useMemo(() => {
+    const ids = local<string[]>("ai_radar_read_ids_v1", []);
+    return new Set(Array.isArray(ids) ? ids : []);
+  }, []);
   const { items, analyzed } = useMemo(() => indexFeed(data.items), [data]);
   const briefs = useMemo(
     () => (data.module_digests || []).map(edition),
@@ -104,12 +139,18 @@ function Dashboard({ data }: { data: RadarPayload }) {
   }, [light]);
   useEffect(() => {
     try {
-      localStorage.setItem(libraryKey, JSON.stringify(lib));
+      if (initial.invalid) {
+        const backup = localStorage.getItem(libraryKey);
+        if (backup && !localStorage.getItem(libraryKey + ".backup"))
+          localStorage.setItem(libraryKey + ".backup", backup);
+      }
+      if (lib !== initial.records)
+        localStorage.setItem(libraryKey, JSON.stringify(lib));
       warn(false);
     } catch {
       warn(true);
     }
-  }, [lib]);
+  }, [lib, initial]);
   useEffect(() => {
     function navigate() {
       go(route());
@@ -176,7 +217,8 @@ function Dashboard({ data }: { data: RadarPayload }) {
           {nav}
           <div className="controls">
             <button
-              aria-label="全局搜索"
+              aria-label="搜索情报 ⌘ K"
+              aria-keyshortcuts="Meta+K Control+K"
               className="searchBtn"
               onClick={() => show(true)}
             >
@@ -200,6 +242,11 @@ function Dashboard({ data }: { data: RadarPayload }) {
       </header>
       <div className="bottom">{nav}</div>
       <main className="wrap">
+        {initial.invalid && (
+          <p role="alert">
+            部分阅读记录无法识别，已跳过。原始记录会在保存前备份。
+          </p>
+        )}
         {warning && <p role="alert">浏览器存储不可用，请及时导出资料。</p>}
         {isStale(data.generated_at) && (
           <p className="notice">
@@ -212,7 +259,17 @@ function Dashboard({ data }: { data: RadarPayload }) {
             原文。
           </p>
         )}
-        <Page />
+        <Recovery key={page}>
+          <Suspense
+            fallback={
+              <p className="empty" role="status">
+                正在加载…
+              </p>
+            }
+          >
+            <Page />
+          </Suspense>
+        </Recovery>
         <footer>
           AI Radar 2.0 · 收录 {data.stats.total_items} 条 · 可读 {items.length}{" "}
           条 · AI 分析 {analyzed} 条 <a href="#analytics">信源健康</a>
@@ -222,16 +279,20 @@ function Dashboard({ data }: { data: RadarPayload }) {
       {story && <Reader story={story} close={() => focus(undefined)} />}
       {chat !== undefined && (
         <Overlay kind="chat" title="AI 助手" close={() => ask(undefined)}>
-          <BriefChatDrawer
-            key={chat ? identity(chat) : "all"}
-            scope={chat ? identity(chat) : data.generated_at}
-            open
-            digests={data.module_digests || []}
-            fallbackItems={items}
-            focusedDigest={chat?.digest || null}
-            focusedItem={chat?.digest ? null : chat}
-            onClose={() => ask(undefined)}
-          />
+          <Recovery>
+            <Suspense fallback={<p role="status">正在加载助手…</p>}>
+              <BriefChatDrawer
+                key={chat ? identity(chat) : "all"}
+                scope={chat ? identity(chat) : data.generated_at}
+                open
+                digests={data.module_digests || []}
+                fallbackItems={items}
+                focusedDigest={chat?.digest || null}
+                focusedItem={chat?.digest ? null : chat}
+                onClose={() => ask(undefined)}
+              />
+            </Suspense>
+          </Recovery>
         </Overlay>
       )}
     </Context.Provider>

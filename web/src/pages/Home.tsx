@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import {
   ArrowRight,
   Radio,
@@ -18,7 +18,7 @@ import { Rows, Save, Tile, useRadar } from "./shared";
 import { recommendations } from "../data/feed";
 export function Home() {
   const { data, briefs, items, light, open, ask } = useRadar();
-  const ranked = recommendations(items);
+  const ranked = useMemo(() => recommendations(items), [items]);
   const slides = [...briefs];
   for (const item of ranked)
     if (!slides.some((s) => s.category === item.category)) slides.push(item);

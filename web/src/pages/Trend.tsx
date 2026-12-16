@@ -113,13 +113,13 @@ export function Trend() {
               : " 无快照");
           return (
             <button
-              aria-label={title}
               title={title}
               key={p.date}
               disabled={!p.day}
               aria-pressed={p === current}
               onClick={() => pick(p.date)}
             >
+              <span className="sr-only">{title}</span>
               <span>{p.day ? p.fresh.length + p.repeats.length : "–"}</span>
               <div>
                 {p.day && (

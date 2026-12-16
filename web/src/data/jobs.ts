@@ -58,19 +58,22 @@ const aliases: Record<string, string[]> = {
   Kubernetes: ["k8s"],
   Go: ["Golang"],
 };
+const patterns = skills.map((skill) =>
+  [skill, ...(aliases[skill] || [])].map((word) => {
+    const safe = word.replace(/[.+]/g, "\\$&");
+    return new RegExp(
+      "(^|[^a-z0-9_])" + safe + "(?![a-z0-9_])",
+      word === "Go" ? "" : "i",
+    );
+  }),
+);
 export function matchSkills(
   job: Pick<Job, "title" | "description">,
   owned: string[],
 ) {
   const text = job.title + " " + job.description;
-  const required = skills.filter((skill) =>
-    [skill, ...(aliases[skill] || [])].some((word) => {
-      const safe = word.replace(/[.+]/g, "\\$&");
-      return new RegExp(
-        "(^|[^a-z0-9_])" + safe + "(?![a-z0-9_])",
-        word === "Go" ? "" : "i",
-      ).test(text);
-    }),
+  const required = skills.filter((_, i) =>
+    patterns[i].some((re) => re.test(text)),
   );
   const hit = required.filter((x) => owned.includes(x));
   return {
@@ -227,7 +230,17 @@ export const careerKey = "ai-radar.career.v1";
 export function loadCareer(): Personal {
   try {
     const p = JSON.parse(localStorage.getItem(careerKey) || "null");
-    if (Array.isArray(p?.jobs) && Array.isArray(p?.owned)) return p;
+    if (Array.isArray(p?.jobs) && Array.isArray(p?.owned)) {
+      const jobs = p.jobs.filter(
+        (j: Job) =>
+          j &&
+          typeof j.id === "string" &&
+          typeof j.title === "string" &&
+          typeof j.description === "string" &&
+          /^https?:\/\//i.test(j.url),
+      );
+      return { jobs, owned: p.owned.filter((s: string) => skills.includes(s)) };
+    }
   } catch {
     /* storage blocked */
   }
