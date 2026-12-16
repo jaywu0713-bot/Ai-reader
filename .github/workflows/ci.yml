@@ -44,4 +44,5 @@ jobs:
       - name: Install and build web dashboard
         run: |
           npm --prefix web ci
+          npm --prefix web test
           npm --prefix web run build

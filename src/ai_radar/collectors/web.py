@@ -1,6 +1,6 @@
 """HTML web extraction collector using BeautifulSoup and Trafilatura."""
 
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 import trafilatura
@@ -8,6 +8,50 @@ from bs4 import BeautifulSoup
 
 from ai_radar.collectors.base import BaseCollector
 from ai_radar.models import RawItem, SourceDefinition
+
+# UROP's application directory links to program pages alongside general university
+# navigation. Some links are unlabeled images, others have very short names.
+_UROP_RESOURCES = {
+    "/urop-awards": "UROP Awards",
+    "/research-discovery-program": "Research Discovery Program",
+    "/symposium": "Undergraduate Research Symposium",
+    "/project-pitch": "Project Pitch Challenge",
+    "/research-roadmap": "Research Roadmap",
+}
+
+
+def _urop_resources(source: SourceDefinition, soup: BeautifulSoup, limit: int) -> list[RawItem]:
+    content = soup.find("article") or soup.find("main") or soup
+    for node in content.select("nav, footer, header, aside, [role=navigation]"):
+        node.decompose()
+
+    items: list[RawItem] = []
+    seen: set[str] = set()
+    summary = ""
+    for node in content.select("h1, h2, h3, p, a[href]"):
+        if len(items) >= limit:
+            break
+        if node.name != "a":
+            summary = node.get_text(" ", strip=True) if node.name == "p" else ""
+            continue
+        parsed = urlsplit(urljoin(str(source.url), node["href"].strip()))
+        path = parsed.path.rstrip("/")
+        if parsed.scheme != "https" or parsed.netloc != "urop.uci.edu":
+            continue
+        if path not in _UROP_RESOURCES or path in seen:
+            continue
+        seen.add(path)
+        items.append(
+            RawItem(
+                source_id=source.id,
+                category=source.category,
+                credibility_tier=source.credibility_tier,
+                title=node.get_text(" ", strip=True) or _UROP_RESOURCES[path],
+                url=parsed._replace(query="", fragment="").geturl(),
+                summary=summary[:400],
+            )
+        )
+    return items
 
 
 class WebExtractCollector(BaseCollector):
@@ -27,6 +71,9 @@ class WebExtractCollector(BaseCollector):
         html = response.text
 
         soup = BeautifulSoup(html, "html.parser")
+        if source.id == "uci-urop":
+            return _urop_resources(source, soup, limit)
+
         extracted_text = (trafilatura.extract(html) or "").strip()
         og_tag = soup.find("meta", attrs={"property": "og:image"}) or soup.find(
             "meta", attrs={"name": "twitter:image"}

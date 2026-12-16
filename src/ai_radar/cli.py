@@ -1,18 +1,14 @@
-"""CLI entrypoint for AI Radar Phase 1 validation and probing."""
+"""Command-line entry point for AI Radar."""
 
 import argparse
 import json
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
-
-import yaml
 
 from ai_radar.analysis import generate_module_digests, get_llm_provider, run_analysis_pipeline
 from ai_radar.career import generate_weekly_report
 from ai_radar.collectors.runner import collect_sources
-from ai_radar.jobs import fetch_gmail_job_alerts, load_job_profile, match_jobs
-from ai_radar.jobs.matcher import score_job_item
+from ai_radar.jobs import fetch_gmail_job_alerts, match_jobs
 from ai_radar.knowledge import answer_question
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
 from ai_radar.notifications import (
@@ -24,6 +20,7 @@ from ai_radar.notifications import (
 from ai_radar.probe import format_probe_markdown, probe_sources
 from ai_radar.processing import clean_items, deduplicate_items
 from ai_radar.registry import DEFAULT_SOURCES_DIR, load_registry
+from ai_radar.snapshot import export_snapshot, read_brief_snapshot
 from ai_radar.storage.sqlite_store import DEFAULT_DB_PATH, SQLiteStorage
 
 
@@ -88,10 +85,15 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("web/public/data/radar.json"),
         help="Output JSON path",
     )
-    exp.add_argument("--limit", type=int, default=100, help="Max items to export")
+    exp.add_argument("--limit", type=int, help="Export only the N most recent items (default: all)")
+    exp.add_argument(
+        "--history-dir", type=Path, help="Archive the full edition as YYYY-MM-DD.json.gz"
+    )
 
     brf = sub.add_parser("brief", help="Generate and optionally send daily Telegram brief")
-    brf.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
+    brief_source = brf.add_mutually_exclusive_group()
+    brief_source.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
+    brief_source.add_argument("--snapshot", type=Path, help="Use a published radar.json")
     brf.add_argument("--limit", type=int, default=8, help="Max items in daily brief")
     brf.add_argument("--dry-run", action="store_true", help="Print brief without sending")
     brf.add_argument("--mock", action="store_true", help="Use offline bulletin synthesizer")
@@ -215,135 +217,40 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "export":
-        with SQLiteStorage(args.db) as store:
-            stats = store.get_stats()
-            analyses = store.list_top_analyses(limit=args.limit)
-            items = store.list_recent_items(limit=args.limit)
-            digests = store.list_latest_module_digests()
-            health_rows = store._conn.execute(
-                """
-                SELECT source_id, category, status, items_fetched, duration_ms,
-                       error_message, checked_at
-                FROM source_health
-                WHERE id IN (SELECT MAX(id) FROM source_health GROUP BY source_id)
-                ORDER BY source_id ASC
-                """
-            ).fetchall()
-
-        analyses_by_id = {a.item_id: a for a in analyses}
-        job_profile = load_job_profile()
-        exported_items = []
-        for item in items:
-            a = analyses_by_id.get(item.id)
-            jm = (
-                score_job_item(item, job_profile)
-                if item.category == SourceCategory.JOBS
-                else None
-            )
-            exported_items.append(
-                {
-                    "id": item.id,
-                    "title": item.title,
-                    "category": item.category.value,
-                    "credibility_tier": item.credibility_tier.value,
-                    "source_id": item.source_id,
-                    "original_url": item.canonical_url,
-                    "summary": item.summary,
-                    "image_url": item.image_url,
-                    "published_at": item.published_at.isoformat() if item.published_at else None,
-                    "collected_at": item.collected_at.isoformat(),
-                    "related_sources": [r.model_dump() for r in item.related_sources],
-                    "job_match": (
-                        {
-                            "match_score": jm.match_score,
-                            "level_fit": jm.level_fit,
-                            "location_fit": jm.location_fit,
-                            "eligible": jm.eligible,
-                        }
-                        if jm is not None
-                        else None
-                    ),
-                    "analysis": (
-                        {
-                            "what_happened": a.what_happened,
-                            "why_important": a.why_important,
-                            "relevance_to_me": a.relevance_to_me,
-                            "action_advice": a.action_advice,
-                            "subtext_and_context": a.subtext_and_context,
-                            "key_terms": [kt.model_dump() for kt in a.key_terms],
-                            "headline_zh": a.headline_zh,
-                            "event_type": a.event_type,
-                            "topic": a.topic,
-                            "entities": a.entities,
-                            "summary_zh": a.summary_zh,
-                            "credibility_stars": a.credibility_stars,
-                            "credibility_reason": a.credibility_reason,
-                            "student_relevance_level": a.student_relevance_level,
-                            "student_relevance_reason": a.student_relevance_reason,
-                            "importance_score": a.importance_score,
-                            "personal_relevance_score": a.personal_relevance_score,
-                            "tags": a.tags,
-                            "model_used": a.model_used,
-                        }
-                        if a is not None
-                        else None
-                    ),
-                }
-            )
-
-        glossary_path = Path("config/glossary.yaml")
-        glossary_entries: list[dict[str, object]] = []
-        if glossary_path.exists():
-            raw_glossary = yaml.safe_load(glossary_path.read_text(encoding="utf-8")) or {}
-            glossary_entries = raw_glossary.get("entries", [])
-
-        payload = {
-            "generated_at": datetime.now(UTC).isoformat(),
-            "stats": stats,
-            "module_digests": [
-                {
-                    "category": d.category.value,
-                    "digest_date": d.digest_date,
-                    "headline": d.headline,
-                    "dynamic_summary": d.dynamic_summary,
-                    "impact_summary": d.impact_summary,
-                    "action_advice": d.action_advice,
-                    "student_relevance": d.student_relevance,
-                    "deep_analysis": d.deep_analysis,
-                    "short_essay": d.short_essay,
-                    "key_takeaways": d.key_takeaways,
-                    "citations": [c.model_dump() for c in d.citations],
-                    "model_used": d.model_used,
-                    "generated_at": d.generated_at.isoformat(),
-                }
-                for d in digests
-            ],
-            "items": exported_items,
-            "source_health": [dict(r) for r in health_rows],
-            "glossary": glossary_entries,
-        }
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
+        try:
+            with SQLiteStorage(args.db) as store:
+                payload = export_snapshot(
+                    store, args.output, limit=args.limit, history_dir=args.history_dir
+                )
+        except ValueError as exc:
+            print(f"Export failed: {exc}", file=sys.stderr)
+            return 1
+        stats = payload["stats"]
+        print(
+            f"Exported {stats['exported_items']}/{stats['total_items']} items to {args.output} "
+            f"({stats['analyzed_items']} analyzed, {len(payload['module_digests'])} digests)"
         )
-        print(f"Exported {len(exported_items)} items to {args.output}")
         return 0
 
     if args.command == "brief":
-        with SQLiteStorage(args.db) as store:
-            digests = store.list_latest_module_digests()
-            analyses = store.list_top_analyses(limit=args.limit)
-            stats = store.get_stats()
+        edition = None
+        if args.snapshot:
+            digests, analyses, stats, edition = read_brief_snapshot(args.snapshot, args.limit)
+        else:
+            with SQLiteStorage(args.db) as store:
+                digests = store.list_latest_module_digests()
+                analyses = store.list_top_analyses(limit=args.limit)
+                stats = store.get_stats()
         if digests:
-            bulletin = generate_news_bulletin(digests, mock=args.mock)
-            messages = format_news_bulletin_messages(bulletin, digests)
+            bulletin = generate_news_bulletin(digests, mock=args.mock, edition=edition)
+            messages = format_news_bulletin_messages(bulletin, digests, edition=edition)
             count_label = f"news bulletin ({len(digests)} modules)"
         else:
             messages = format_daily_brief(
                 analyses,
                 health_summary=stats.get("health_runs"),
                 max_items=args.limit,
+                edition=edition,
             )
             count_label = f"{len(analyses)} items"
         if args.dry_run:
@@ -362,10 +269,8 @@ def main(argv: list[str] | None = None) -> int:
         matches = (all_matches if args.all else [m for m in all_matches if m.eligible])[
             : args.limit
         ]
-        print(
-            f"Showing {len(matches)} matching entry/local jobs "
-            f"(out of {len(job_items)} stored):"
-        )
+        scope = "jobs and resources" if args.all else "matching entry/local jobs"
+        print(f"Showing {len(matches)} {scope} (out of {len(job_items)} stored):")
         for m in matches:
             locs = f" | loc={','.join(m.matched_locations)}" if m.matched_locations else ""
             skills = f" | skills={','.join(m.matched_skills)}" if m.matched_skills else ""

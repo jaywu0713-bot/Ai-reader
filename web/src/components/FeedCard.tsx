@@ -1,6 +1,7 @@
 import { ExternalLink, MapPin, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { CATEGORY_META, getItemHeadline, getItemSummary, renderStarsText } from "../config/categories";
+import { isJobResource } from "../data/feed";
 import type { RadarItem } from "../types";
 import { CategoryBadge, CredibilityBadge } from "./Badge";
 
@@ -76,7 +77,9 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
                   {locationHint}
                 </span>
               )}
-              {item.job_match && (
+              {isJobResource(item) ? (
+                <span className="text-xs text-[#79DFC0]">科研资源</span>
+              ) : item.job_match && (
                 <span
                   className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded border ${
                     item.job_match.eligible
@@ -88,7 +91,7 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
                     ? `实习适配 ${item.job_match.match_score}%`
                     : item.job_match.location_fit === "too_far"
                       ? "地点偏远"
-                      : "非实习/高门槛"}
+                      : "未匹配当前求职条件"}
                 </span>
               )}
             </div>
@@ -122,7 +125,7 @@ export function FeedCard({ item, isSelected, isRead, onSelect }: FeedCardProps) 
             <span>
               {item.published_at
                 ? new Date(item.published_at).toLocaleDateString("zh-CN")
-                : "最近采集"}
+                : "发布日期未知"}
             </span>
           </div>
         </div>

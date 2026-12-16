@@ -46,7 +46,7 @@ export function DetailPanel({ item, glossary, onClose, onAskAI }: DetailPanelPro
   const studentLevel = item.analysis?.student_relevance_level?.trim();
   const studentReason = item.analysis?.student_relevance_reason?.trim();
   const sourceRole = getSourceRoleLabel(item.credibility_tier, item.category);
-  const ctaLabel = getActionLinkLabel(item.analysis?.event_type, item.category);
+  const ctaLabel = getActionLinkLabel(item);
 
   return (
     <article

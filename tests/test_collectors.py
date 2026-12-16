@@ -136,6 +136,82 @@ def test_web_extract_collector_links() -> None:
     assert items[0].url == "https://example.com/news/paper-2026"
 
 
+def test_urop_application_page_keeps_programs_and_uses_section_summaries() -> None:
+    html = """
+    <nav><a href="/advisors/">Faculty Advisory Board</a></nav>
+    <main><article>
+      <h1>Apply for UROP Opportunities</h1><p>General overview of all programs.</p>
+      <h2>UROP Awards</h2><p>Funding for undergraduate research.</p>
+      <a href="/urop-awards/">UROP Awards</a>
+      <a href="/urop-awards/#overview">See more information</a>
+      <h2>Research Discovery Program</h2><p>Prepare to conduct research with a mentor.</p>
+      <a href="/research-discovery-program/">The Research Discovery Program (RDP)</a>
+      <h2>Not Sure Where to Start?</h2><p>Use the roadmap to find opportunities.</p>
+      <a href="/research-roadmap/"><img alt=""></a>
+      <footer><a href="/research-office/">Undergraduate Research Program Office</a></footer>
+    </article></main>
+    """
+    transport = httpx.MockTransport(lambda req: httpx.Response(200, text=html))
+    collector = WebExtractCollector(request_delay=0)
+    source = _src(
+        "uci-urop", SourceType.WEB_EXTRACT, "https://urop.uci.edu/apply/", SourceCategory.JOBS
+    )
+    with httpx.Client(transport=transport) as client:
+        items = collector.collect(source, client)
+        assert len(collector.collect(source, client, limit=1)) == 1
+    assert [item.title for item in items] == [
+        "UROP Awards",
+        "The Research Discovery Program (RDP)",
+        "Research Roadmap",
+    ]
+    assert items[0].summary == "Funding for undergraduate research."
+    assert items[1].summary == "Prepare to conduct research with a mentor."
+    assert items[2].url == "https://urop.uci.edu/research-roadmap/"
+
+
+def test_urop_does_not_treat_navigation_or_fallback_page_as_opportunities() -> None:
+    html = """
+    <article><p>Undergraduate research office administration and general guidance.</p>
+      <a href="/faculty-advisory-board/">Faculty Advisory Board</a>
+      <a href="/contact/">Request a presentation</a>
+      <a href="https://elsewhere.example/urop-awards/">Unrelated research site</a>
+      <a href="javascript:void(0)">Undergraduate research opportunities</a>
+    </article>
+    """
+    transport = httpx.MockTransport(lambda req: httpx.Response(200, text=html))
+    source = _src(
+        "uci-urop", SourceType.WEB_EXTRACT, "https://urop.uci.edu/apply/", SourceCategory.JOBS
+    )
+    with httpx.Client(transport=transport) as client:
+        assert WebExtractCollector(request_delay=0).collect(source, client) == []
+
+
+def test_greenhouse_filters_before_limiting_and_prioritizes_local_interns() -> None:
+    jobs = [
+        {"title": "AI Intern", "location": {"name": "Irvine, CA"}},
+        {
+            "title": "AI Internal Tools",
+            "location": {"name": "Irvine, CA"},
+            "absolute_url": "https://example.org/jobs/1",
+        },
+        {
+            "title": "Software Engineer Intern",
+            "location": {"name": "Torrance, CA"},
+            "absolute_url": "https://example.org/jobs/2",
+        },
+    ]
+    transport = httpx.MockTransport(lambda req: httpx.Response(200, json={"jobs": jobs}))
+    source = _src(
+        "greenhouse-acme",
+        SourceType.OFFICIAL_API,
+        "https://boards-api.greenhouse.io/v1/boards/acme/jobs",
+        SourceCategory.JOBS,
+    )
+    with httpx.Client(transport=transport) as client:
+        items = APICollector(request_delay=0).collect(source, client, limit=1)
+    assert [item.title for item in items] == ["Software Engineer Intern"]
+
+
 def test_tenacity_retries_transient_503() -> None:
     attempts = 0
 

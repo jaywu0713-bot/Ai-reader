@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { ALL_CATEGORIES, CATEGORY_META } from "../config/categories";
 import type { SourceCategory } from "../types";
 
@@ -14,12 +15,27 @@ export function ModuleHub({
   totalItems,
   byCategory,
 }: ModuleHubProps) {
+  const selected = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    // A digest link can select a category outside the mobile tab strip.
+    const button = selected.current;
+    const strip = button?.parentElement;
+    if (!strip || !button) return;
+    const bounds = button.getBoundingClientRect();
+    const viewport = strip.getBoundingClientRect();
+    if (bounds.left < viewport.left || bounds.right > viewport.right) {
+      strip.scrollLeft += bounds.left - viewport.left - (viewport.width - bounds.width) / 2;
+    }
+  }, [activeCategory]);
+
   return (
     <nav
       aria-label="信息板块栏目栏"
       className="flex items-center gap-2 overflow-x-auto pb-1.5 border-b border-white/10 no-scrollbar"
     >
       <button
+        ref={activeCategory === "all" ? selected : null}
+        aria-pressed={activeCategory === "all"}
         type="button"
         onClick={() => onSelect("all")}
         className={`shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#79DFC0] ${
@@ -41,6 +57,8 @@ export function ModuleHub({
         return (
           <button
             key={catId}
+            ref={isActive ? selected : null}
+            aria-pressed={isActive}
             type="button"
             onClick={() => onSelect(catId)}
             className={`shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#79DFC0] ${

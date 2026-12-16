@@ -1,6 +1,6 @@
 """News-report style daily executive bulletin synthesizer for Telegram."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from html import escape
 
 from google.genai import errors as genai_errors
@@ -43,6 +43,7 @@ def generate_news_bulletin(
     digests: list[ModuleDigest],
     provider: LLMProvider | None = None,
     mock: bool = False,
+    edition: date | None = None,
 ) -> str:
     """Synthesize per-module digests into one 450-700 char news-report style bulletin."""
     if not digests:
@@ -72,7 +73,7 @@ def generate_news_bulletin(
             raise last_exc
 
     # Deterministic offline news-report fallback
-    date_cn = datetime.now(UTC).strftime("%Y年%m月%d日")
+    date_cn = (edition or datetime.now(UTC)).strftime("%Y年%m月%d日")
     by_cat = {d.category.value: d for d in digests}
     lead_items = [d.headline for d in digests[:2]]
     sections = [
@@ -82,8 +83,7 @@ def generate_news_bulletin(
     for d in digests:
         label = CATEGORY_ZH_NAMES.get(d.category, d.category.value)
         sections.append(
-            f"【{label}】{d.dynamic_summary or d.headline} "
-            f"{d.impact_summary} {d.student_relevance}"
+            f"【{label}】{d.dynamic_summary or d.headline} {d.impact_summary} {d.student_relevance}"
         )
     if "jobs" in by_cat:
         sections.append(f"\n【行动提示】{by_cat['jobs'].action_advice}")
@@ -94,9 +94,10 @@ def format_news_bulletin_messages(
     bulletin_text: str,
     digests: list[ModuleDigest],
     web_url: str = "https://ai-reader.jaywu0713.workers.dev/",
+    edition: date | None = None,
 ) -> list[str]:
     """Wrap the news-report bulletin with verified links into Telegram HTML message(s)."""
-    date_cn = datetime.now(UTC).strftime("%Y-%m-%d")
+    date_cn = (edition or datetime.now(UTC)).strftime("%Y-%m-%d")
     header = f"<b>📰 AI Radar 每日新闻速递 ({date_cn} UTC)</b>"
     body = escape(bulletin_text.strip())
 

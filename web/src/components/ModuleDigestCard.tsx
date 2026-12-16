@@ -52,19 +52,19 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
             {digest.dynamic_summary && (
               <li>
                 <span className="text-[#79DFC0] font-semibold mr-1.5">动态</span>
-                <GlossaryText text={digest.dynamic_summary} glossary={glossary} />
+                <GlossaryText text={digest.dynamic_summary.replace(/^【动态】\s*/, "")} glossary={glossary} />
               </li>
             )}
             {digest.impact_summary && (
               <li>
                 <span className="text-amber-300 font-semibold mr-1.5">影响</span>
-                <GlossaryText text={digest.impact_summary} glossary={glossary} />
+                <GlossaryText text={digest.impact_summary.replace(/^【影响】\s*/, "")} glossary={glossary} />
               </li>
             )}
             {digest.action_advice && (
               <li>
                 <span className="text-sky-300 font-semibold mr-1.5">建议</span>
-                <GlossaryText text={digest.action_advice} glossary={glossary} />
+                <GlossaryText text={digest.action_advice.replace(/^【建议】\s*/, "")} glossary={glossary} />
               </li>
             )}
             {digest.student_relevance && (
@@ -72,7 +72,10 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
                 <GraduationCap className="w-3.5 h-3.5 text-indigo-300 shrink-0 mt-1" aria-hidden="true" />
                 <span>
                   <span className="text-indigo-300 font-semibold mr-1.5">学生关联</span>
-                  <GlossaryText text={digest.student_relevance} glossary={glossary} />
+                  <GlossaryText
+                    text={digest.student_relevance.replace(/^【学生关联】\s*/, "")}
+                    glossary={glossary}
+                  />
                 </span>
               </li>
             )}
@@ -82,9 +85,12 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
             <div className="p-3 rounded-lg bg-[#141716] border border-white/10 text-xs text-[#B7BDB8] leading-relaxed">
               <span className="inline-flex items-center gap-1 font-semibold text-[#F3F1EA] mr-1.5">
                 <Lightbulb className="w-3.5 h-3.5 text-[#79DFC0]" aria-hidden="true" />
-                深度解析：
+                深度解析
               </span>
-              <GlossaryText text={digest.deep_analysis || digest.short_essay} glossary={glossary} />
+              <GlossaryText
+                text={(digest.deep_analysis || digest.short_essay).replace(/^【深度解析】\s*/, "")}
+                glossary={glossary}
+              />
             </div>
           )}
 

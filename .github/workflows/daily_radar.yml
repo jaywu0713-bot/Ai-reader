@@ -10,16 +10,26 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: daily-radar-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  collect-analyze-brief:
+  publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      edition: ${{ steps.publish.outputs.edition }}
+      has_brief: ${{ steps.check.outputs.has_brief }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
@@ -31,32 +41,79 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ai-radar ingest --limit 10
 
-      - name: Analyze top individual events with Gemini
+      - name: Analyze individual events
+        id: events
+        continue-on-error: true
+        timeout-minutes: 10
         env:
           LLM_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: ai-radar analyze --limit 21 --batch-size 7
 
-      - name: Generate per-module AI short-essay digests
+      - name: Generate module digests
+        id: digests
+        continue-on-error: true
+        timeout-minutes: 15
         env:
           LLM_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: ai-radar digest --limit-per-module 8
 
-      - name: Send Telegram daily news bulletin
+      - name: Export full dashboard and UTC daily archive
+        run: ai-radar export --output web/public/data/radar.json --history-dir history
+
+      - name: Report coverage
+        id: check
+        env:
+          EVENTS: ${{ steps.events.outcome }}
+          DIGESTS: ${{ steps.digests.outcome }}
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path('web/public/data/radar.json').read_text())
+          total = len(data['items'])
+          events = sum(row['analysis'] is not None for row in data['items'])
+          digests = len(data['module_digests'])
+          report = f"Collected {total} items, analyzed {events}, generated {digests}/7 digests."
+          if (events < min(total, 21) or digests < 7 or
+                  os.environ['EVENTS'] != 'success' or os.environ['DIGESTS'] != 'success'):
+              print(f"::warning::Partial coverage. {report} Check the two AI steps.")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              print(report, file=out)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('has_brief=' + ('yes' if digests or events else 'no'), file=out)
+          PYTHON
+
+      - name: Publish dashboard independently of Telegram
+        id: publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/radar.json history/*.json.gz
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update daily radar.json"
+            git push origin "HEAD:$GITHUB_REF"
+          fi
+          echo "edition=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  telegram:
+    needs: publish
+    if: needs.publish.outputs.has_brief == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.edition }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Send the published edition
         env:
           LLM_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: ai-radar brief
-
-      - name: Export static JSON for Web Dashboard
-        run: ai-radar export --output web/public/data/radar.json
-
-      - name: Commit updated radar.json for Web Dashboard
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/public/data/radar.json
-          git diff --cached --quiet || (git commit -m "chore(data): update daily radar.json" && git push)
+        run: ai-radar brief --snapshot web/public/data/radar.json

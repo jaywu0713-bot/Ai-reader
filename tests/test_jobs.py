@@ -94,3 +94,64 @@ def test_local_job_matcher_ranks_irvine_intern_above_senior() -> None:
     assert matches[1].level_fit == "senior_mismatch"
     assert matches[1].location_fit == "too_far"
     assert matches[1].eligible is False
+
+
+def _job(title: str, location: str, source: str = "greenhouse-acme") -> RawItem:
+    return RawItem(
+        source_id=source,
+        category=SourceCategory.JOBS,
+        credibility_tier=CredibilityTier.OFFICIAL,
+        title=title,
+        url="https://example.com/job",
+        summary=f"Location: {location}",
+        raw_metadata={"location": location},
+    )
+
+
+def test_job_matcher_checks_keyword_boundaries() -> None:
+    job = _job("Internal University Operations, JavaScript and digital storage", "Irvine, CA")
+    result = match_jobs(clean_items([job]))[0]
+    assert result.level_fit == "neutral"
+    assert result.matched_roles == []
+    assert result.matched_skills == ["javascript"]
+    assert result.eligible is False
+
+
+def test_job_matcher_prioritizes_explicit_location_over_incidental_mentions() -> None:
+    job = _job("Software Engineer Intern, supporting Los Angeles office", "New York, NY")
+    result = match_jobs(clean_items([job]))[0]
+    assert result.kind == "posting"
+    assert result.location_fit == "too_far"
+    assert result.eligible is False
+
+
+def test_job_matcher_preserves_greater_la_scope_and_seniority_rules() -> None:
+    jobs = [
+        _job("Software Engineer Internship", "Torrance, CA"),
+        _job("Software Engineer Intern", "Remote"),
+        _job("Sr. Software Engineer, 3+ years", "Los Angeles, CA"),
+    ]
+    results = {result.title: result for result in match_jobs(clean_items(jobs))}
+    assert results[jobs[0].title].eligible
+    assert results[jobs[1].title].location_fit == "too_far"
+    assert not results[jobs[1].title].eligible
+    assert results[jobs[2].title].level_fit == "senior_mismatch"
+
+
+def test_urop_resource_is_never_a_job_even_when_it_mentions_irvine_students() -> None:
+    job = _job("UROP student opportunities", "Irvine, CA", source="uci-urop")
+    result = match_jobs(clean_items([job]))[0]
+    assert result.kind == "resource"
+    assert result.eligible is False
+
+
+def test_new_graduate_and_internship_variants() -> None:
+    matches = match_jobs(
+        clean_items(
+            [
+                _job("Software Engineering Internships", "Irvine, CA"),
+                _job("Software Engineer - New Graduate", "Los Angeles, CA"),
+            ]
+        )
+    )
+    assert all(m.eligible and m.matched_roles for m in matches)

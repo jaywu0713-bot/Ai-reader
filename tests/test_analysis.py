@@ -1,8 +1,14 @@
 """Unit tests for Phase 4 pre-filtering, prompt isolation, and analysis pipeline."""
 
+import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import pytest
+from google.genai.errors import ClientError, ServerError
+
 from ai_radar.analysis import (
+    GeminiProvider,
     KeywordRules,
     LLMProvider,
     MockLLMProvider,
@@ -109,3 +115,139 @@ def test_pipeline_persists_analyses_and_ignores_hallucinated_ids(tmp_path: Path)
 def test_get_llm_provider_mock_mode() -> None:
     provider = get_llm_provider(mock=True)
     assert provider.model_name == "mock-offline-v1"
+
+
+def _events(count: int) -> list[ProcessedItem]:
+    now = datetime.now(UTC)
+    return clean_items(
+        [
+            RawItem(
+                source_id="github-ai-repos",
+                category=SourceCategory.OPENSOURCE,
+                credibility_tier=CredibilityTier.COMMUNITY,
+                title=f"Project {i} with AI Agent Python SDK",
+                url=f"https://example.org/project/{i}",
+                collected_at=now - timedelta(minutes=i),
+            )
+            for i in range(count)
+        ]
+    )
+
+
+def test_analysis_reaches_categories_outside_newest_global_slice(tmp_path: Path) -> None:
+    items = _events(15)
+    items[-1].category = SourceCategory.RESEARCH
+    items[-1].title = "A paper on model evaluation"
+    items[-2].category = SourceCategory.JOBS
+    items[-2].title = "Software development position"
+    with SQLiteStorage(tmp_path / "radar.db") as store:
+        store.upsert_items(items)
+        results = run_analysis_pipeline(store, MockLLMProvider(), limit=4)
+    assert {item.item_id for item in results} == {items[i].id for i in [0, 1, -2, -1]}
+
+
+def test_retry_only_missing_and_ambiguous_ids(tmp_path: Path) -> None:
+    items = _events(4)
+    calls = []
+
+    class MixedProvider(MockLLMProvider):
+        def analyze_batch(self, batch):
+            calls.append([item.id for item in batch])
+            if len(calls) == 1:
+                good, ambiguous, _, future = super().analyze_batch(items)
+                bad = ambiguous.model_copy(update={"headline_zh": "incorrect"})
+                return [good, bad, ambiguous, future]
+            return super().analyze_batch(batch)
+
+    with SQLiteStorage(tmp_path / "radar.db") as store:
+        store.upsert_items(items)
+        results = run_analysis_pipeline(store, MixedProvider(), limit=4, batch_size=3)
+        assert len(results) == len(store.list_top_analyses()) == 4
+    assert calls == [[i.id for i in items[:3]], [items[1].id, items[2].id], [items[3].id]]
+    assert all(item.headline_zh != "incorrect" for item in results)
+
+
+@pytest.mark.parametrize("failed_call", [1, 2])
+def test_bad_batch_does_not_block_others(tmp_path: Path, caplog, failed_call: int) -> None:
+    class FlakyProvider(MockLLMProvider):
+        calls = 0
+
+        def analyze_batch(self, batch):
+            self.calls += 1
+            if self.calls == failed_call:
+                raise ClientError(400, {"message": "private provider payload"})
+            return super().analyze_batch(batch)
+
+    items = _events(3)
+    with SQLiteStorage(tmp_path / "radar.db") as store:
+        store.upsert_items(items)
+        results = run_analysis_pipeline(store, FlakyProvider(), limit=3, batch_size=1)
+        assert len(results) == 2
+        assert store.list_unanalyzed_items()[0].id == items[failed_call - 1].id
+    assert "2/3" in caplog.text
+    assert "HTTP 400" in caplog.text
+    assert "private provider payload" not in caplog.text
+
+
+def test_empty_model_response_fails_visibly_after_bounded_retry(tmp_path: Path, caplog) -> None:
+    class EmptyProvider(MockLLMProvider):
+        calls = 0
+
+        def analyze_batch(self, batch):
+            self.calls += 1
+            return []
+
+    provider = EmptyProvider()
+    with SQLiteStorage(tmp_path / "radar.db") as store:
+        assert run_analysis_pipeline(store, provider) == []
+        store.upsert_items(_events(2))
+        with pytest.raises(RuntimeError, match="0/2"):
+            run_analysis_pipeline(store, provider, batch_size=2)
+        assert len(store.list_unanalyzed_items()) == 2
+    assert provider.calls == 2
+    assert "0/2" in caplog.text
+
+
+def test_gemini_salvages_valid_draft_from_malformed_batch(tmp_path: Path, caplog) -> None:
+    class OfflineGemini(GeminiProvider):
+        def __init__(self):
+            self.model_name = "offline"
+            self.fallback_models = []
+            self.calls = 0
+
+        def _call_model(self, model, prompt):
+            self.calls += 1
+            if self.calls == 1:
+                good = MockLLMProvider().analyze_batch(items)[0]
+                bad = {"item_id": items[1].id, "what_happened": "private provider payload"}
+                return json.dumps({"analyses": [good.model_dump(), bad]})
+            return "not valid JSON"
+
+    items = _events(2)
+    provider = OfflineGemini()
+    with SQLiteStorage(tmp_path / "radar.db") as store:
+        store.upsert_items(items)
+        results = run_analysis_pipeline(store, provider, batch_size=2)
+        assert [r.item_id for r in results] == [items[0].id]
+    assert provider.calls == 2
+    assert "private provider payload" not in caplog.text
+
+
+def test_analysis_records_model_that_produced_each_row(tmp_path: Path) -> None:
+    class OfflineGemini(GeminiProvider):
+        def __init__(self):
+            self.model_name = "primary"
+            self.fallback_models = ["backup"]
+
+        def _call_model(self, model, prompt):
+            if model == "primary" and items[0].id in prompt:
+                raise ServerError(503, {})
+            batch = [item for item in items if item.id in prompt]
+            drafts = MockLLMProvider().analyze_batch(batch)
+            return json.dumps({"analyses": [draft.model_dump() for draft in drafts]})
+
+    items = _events(2)
+    with SQLiteStorage(tmp_path / "radar.db") as store:
+        store.upsert_items(items)
+        results = run_analysis_pipeline(store, OfflineGemini(), batch_size=1)
+    assert [r.model_used for r in results] == ["backup", "primary"]

@@ -8,6 +8,7 @@ import {
   Newspaper,
   type LucideIcon,
 } from "lucide-react";
+import { isJobResource } from "../data/feed";
 import type { CredibilityTier, RadarItem, SourceCategory } from "../types";
 
 export interface CategoryMeta {
@@ -123,9 +124,11 @@ export function getSourceRoleLabel(tier: CredibilityTier, category: SourceCatego
   return "待核实";
 }
 
-export function getActionLinkLabel(eventType: string | undefined, category: SourceCategory): string {
+export function getActionLinkLabel(item: RadarItem): string {
+  const eventType = item.analysis?.event_type;
+  if (isJobResource(item)) return "查看科研资源";
   if (eventType === "学生优惠") return "查看优惠条款";
-  if (eventType === "招聘实习" || category === "jobs") return "申请岗位";
+  if (eventType === "招聘实习" || item.category === "jobs") return "申请岗位";
   if (eventType === "学习活动") return "活动报名";
   return "阅读原文";
 }
@@ -143,6 +146,7 @@ export function getItemSummary(item: RadarItem): string {
 }
 
 export function getItemTypeTopicEntities(item: RadarItem): string {
+  if (isJobResource(item)) return "科研资源";
   const parts: string[] = [];
   if (item.analysis?.event_type) parts.push(item.analysis.event_type);
   if (item.analysis?.topic) parts.push(item.analysis.topic);

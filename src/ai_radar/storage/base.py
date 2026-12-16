@@ -30,7 +30,9 @@ class StorageBackend(ABC):
         """Return summary statistics for stored items and source health."""
 
     @abstractmethod
-    def list_unanalyzed_items(self, limit: int = 50) -> list[ProcessedItem]:
+    def list_unanalyzed_items(
+        self, limit: int = 50, category: SourceCategory | None = None
+    ) -> list[ProcessedItem]:
         """Return stored items that do not yet have an entry in analyses."""
 
     @abstractmethod

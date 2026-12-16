@@ -1,9 +1,11 @@
 """Unit tests for URL normalization, hashing, and RapidFuzz deduplication."""
 
 from datetime import UTC, datetime
+from pathlib import Path
 
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
 from ai_radar.processing import clean_items, deduplicate_items, normalize_url
+from ai_radar.storage import SQLiteStorage
 
 
 def _raw(
@@ -74,3 +76,25 @@ def test_rapidfuzz_merges_similar_titles_preserving_all_urls() -> None:
     claude_item = next(i for i in deduped if "Claude" in i.title)
     urls = {ref.url for ref in claude_item.related_sources}
     assert urls == {"https://techcrunch.com/claude-45", "https://arstechnica.com/claude-45"}
+
+
+def test_jobs_merge_only_on_canonical_url_and_upsert_idempotently(tmp_path: Path) -> None:
+    raw = [
+        _raw("a", "Software Engineer Intern", "https://a.org/jobs/1", category=SourceCategory.JOBS),
+        _raw("b", "Software Engineer Intern", "https://b.org/jobs/2", category=SourceCategory.JOBS),
+        _raw(
+            "a", "Software Engineer Intern II", "https://a.org/jobs/3", category=SourceCategory.JOBS
+        ),
+        _raw(
+            "alerts",
+            "Summer internship",
+            "https://a.org/jobs/1?utm_source=alert",
+            category=SourceCategory.JOBS,
+        ),
+    ]
+    records = deduplicate_items(clean_items(raw))
+    assert len({item.id for item in records}) == 3
+    assert len(records[0].related_sources) == 2
+    with SQLiteStorage(tmp_path / "jobs.db") as store:
+        assert store.upsert_items(records) == (3, 0)
+        assert store.upsert_items(records) == (0, 3)

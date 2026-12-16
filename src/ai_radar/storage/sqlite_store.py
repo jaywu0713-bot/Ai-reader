@@ -222,9 +222,12 @@ class SQLiteStorage(StorageBackend):
                 ON CONFLICT(canonical_url) DO UPDATE SET
                     title = excluded.title,
                     summary = CASE
+                        WHEN items.category = 'jobs' THEN excluded.summary
                         WHEN length(excluded.summary) > length(items.summary)
                         THEN excluded.summary ELSE items.summary
                     END,
+                    raw_metadata_json = excluded.raw_metadata_json,
+                    published_at = COALESCE(excluded.published_at, items.published_at),
                     image_url = COALESCE(excluded.image_url, items.image_url),
                     related_sources_json = excluded.related_sources_json,
                     collected_at = excluded.collected_at
@@ -249,8 +252,9 @@ class SQLiteStorage(StorageBackend):
             )
             self._conn.execute("DELETE FROM items_fts WHERE item_id = ?", (item.id,))
             self._conn.execute(
-                "INSERT INTO items_fts (item_id, title, summary) VALUES (?, ?, ?)",
-                (item.id, item.title, item.summary),
+                """INSERT INTO items_fts (item_id, title, summary)
+                   SELECT id, title, summary FROM items WHERE id = ?""",
+                (item.id,),
             )
 
         self._conn.commit()
@@ -277,6 +281,18 @@ class SQLiteStorage(StorageBackend):
             ],
         )
         self._conn.commit()
+
+    def latest_source_health(self) -> list[dict[str, Any]]:
+        rows = self._conn.execute(
+            """
+            SELECT source_id, category, status, items_fetched, duration_ms,
+                   error_message, checked_at
+            FROM source_health
+            WHERE id IN (SELECT MAX(id) FROM source_health GROUP BY source_id)
+            ORDER BY source_id ASC
+            """
+        )
+        return [dict(row) for row in rows]
 
     def list_recent_items(
         self,
@@ -333,16 +349,18 @@ class SQLiteStorage(StorageBackend):
             raw_metadata=json.loads(row["raw_metadata_json"]),
         )
 
-    def list_unanalyzed_items(self, limit: int = 50) -> list[ProcessedItem]:
+    def list_unanalyzed_items(
+        self, limit: int = 50, category: SourceCategory | None = None
+    ) -> list[ProcessedItem]:
         rows = self._conn.execute(
             """
             SELECT i.* FROM items i
             LEFT JOIN analyses a ON i.id = a.item_id
-            WHERE a.item_id IS NULL
-            ORDER BY COALESCE(i.published_at, i.collected_at) DESC
+            WHERE a.item_id IS NULL AND (? IS NULL OR i.category = ?)
+            ORDER BY COALESCE(i.published_at, i.collected_at) DESC, i.id
             LIMIT ?
             """,
-            (limit,),
+            (category, category, limit),
         ).fetchall()
         return [self._row_to_processed(row) for row in rows]
 
@@ -439,8 +457,7 @@ class SQLiteStorage(StorageBackend):
                     action_advice=row["action_advice"],
                     subtext_and_context=row["subtext_and_context"],
                     key_terms=[
-                        KeyTermNote.model_validate(kt)
-                        for kt in json.loads(row["key_terms_json"])
+                        KeyTermNote.model_validate(kt) for kt in json.loads(row["key_terms_json"])
                     ],
                     headline_zh=row["headline_zh"],
                     event_type=row["event_type"],
@@ -530,8 +547,7 @@ class SQLiteStorage(StorageBackend):
                 short_essay=row["short_essay"],
                 key_takeaways=json.loads(row["key_takeaways_json"]),
                 citations=[
-                    DigestCitation.model_validate(c)
-                    for c in json.loads(row["citations_json"])
+                    DigestCitation.model_validate(c) for c in json.loads(row["citations_json"])
                 ],
                 model_used=row["model_used"],
                 generated_at=datetime.fromisoformat(row["generated_at"]),

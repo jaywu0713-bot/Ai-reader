@@ -57,6 +57,7 @@ export interface ItemAnalysis {
 }
 
 export interface JobMatchMeta {
+  kind?: "resource" | "posting";
   match_score: number;
   level_fit: "entry_or_intern" | "neutral" | "senior_mismatch";
   location_fit: "local_or_remote" | "unknown" | "too_far";

@@ -39,13 +39,13 @@ sources:
     name: UCI UROP (Undergraduate Research Opportunities)
     category: jobs
     source_type: web_extract
-    url: https://urop.uci.edu/
+    url: https://urop.uci.edu/apply/
     homepage: https://urop.uci.edu/
     credibility_tier: official
     language: en
     fetch_frequency: 12h
     status: verified
-    notes: "Phase 1 probe returned HTTP 200 public HTML (77708 text chars)"
+    notes: "Undergraduate research resources and funding guides, not job postings."
 
   - id: aiatuci
     name: AI at UCI

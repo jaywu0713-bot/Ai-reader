@@ -1,7 +1,7 @@
 """Telegram Bot daily brief formatter and sender using HTTPX."""
 
 import os
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from html import escape
 
 import httpx
@@ -35,9 +35,10 @@ def format_daily_brief(
     analyses: list[AnalyzedItem],
     health_summary: dict[str, int] | None = None,
     max_items: int = 8,
+    edition: date | None = None,
 ) -> list[str]:
     """Format top analyzed items into Telegram HTML messages within the 4096-char limit."""
-    date_str = datetime.now(UTC).strftime("%Y-%m-%d")
+    date_str = (edition or datetime.now(UTC)).strftime("%Y-%m-%d")
     header = f"<b>AI Radar 每日简报 ({date_str} UTC)</b>"
 
     if not analyses:
@@ -126,9 +127,7 @@ def send_telegram_cards(
     token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
     target_chat = chat_id or os.getenv("TELEGRAM_CHAT_ID")
     if not token or not target_chat:
-        raise ValueError(
-            "TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set (or pass --dry-run)."
-        )
+        raise ValueError("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set (or pass --dry-run).")
 
     photo_endpoint = f"https://api.telegram.org/bot{token}/sendPhoto"
     msg_endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
@@ -212,9 +211,7 @@ def send_telegram_messages(
     token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
     target_chat = chat_id or os.getenv("TELEGRAM_CHAT_ID")
     if not token or not target_chat:
-        raise ValueError(
-            "TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set (or pass --dry-run)."
-        )
+        raise ValueError("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set (or pass --dry-run).")
 
     endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
 

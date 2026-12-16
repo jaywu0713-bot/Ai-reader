@@ -1,5 +1,6 @@
 """Per-module daily AI scannable digest generator with image/screenshot resolution."""
 
+import logging
 from datetime import UTC, datetime, timedelta
 from html import escape
 from pathlib import Path
@@ -11,7 +12,13 @@ from google.genai import errors as genai_errors
 from google.genai import types
 
 from ai_radar.analysis.prefilter import DEFAULT_KEYWORDS_PATH, load_keyword_rules, prefilter_items
-from ai_radar.analysis.provider import GeminiProvider, LLMProvider, get_llm_provider
+from ai_radar.analysis.provider import (
+    GeminiProvider,
+    LLMProvider,
+    MockLLMProvider,
+    get_llm_provider,
+    provider_error_label,
+)
 from ai_radar.jobs import load_job_profile
 from ai_radar.jobs.matcher import score_job_item
 from ai_radar.models import (
@@ -22,6 +29,8 @@ from ai_radar.models import (
     SourceCategory,
 )
 from ai_radar.storage.base import StorageBackend
+
+logger = logging.getLogger(__name__)
 
 CATEGORY_ZH_NAMES: dict[SourceCategory, str] = {
     SourceCategory.COMPANY: "公司动态",
@@ -121,13 +130,17 @@ def _generate_draft(
                         temperature=0.25,
                     ),
                 )
-                return ModuleDigestDraft.model_validate_json(resp.text)
+                draft = ModuleDigestDraft.model_validate_json(resp.text)
+                provider.last_model_name = model
+                return draft
             except genai_errors.ServerError as exc:
                 last_exc = exc
                 continue
         if last_exc is not None:
             raise last_exc
 
+    if not isinstance(provider, MockLLMProvider):
+        raise TypeError("This provider cannot generate module digests")
     cat_label = CATEGORY_ZH_NAMES.get(category, category.value)
     top_titles = [item.title for item in items[:3]]
     return ModuleDigestDraft(
@@ -189,6 +202,8 @@ def generate_module_digests(
     resolve_images: bool | None = None,
 ) -> list[ModuleDigest]:
     """Generate one scannable AI digest + deep analysis per category."""
+    if max_items_per_module <= 0:
+        raise ValueError("max_items_per_module must be positive")
     active_provider = provider or get_llm_provider(mock=mock)
     rules = load_keyword_rules(keywords_path)
     job_profile = load_job_profile()
@@ -196,6 +211,7 @@ def generate_module_digests(
     should_fetch_og = (not mock) if resolve_images is None else resolve_images
 
     digests: list[ModuleDigest] = []
+    attempted = 0
     client_ctx = (
         httpx.Client(follow_redirects=True, headers={"User-Agent": "ai-radar/0.1"})
         if should_fetch_og
@@ -221,16 +237,17 @@ def generate_module_digests(
             selected = ranked[:max_items_per_module]
             by_id = {item.id: item for item in selected}
 
+            attempted += 1
             try:
                 draft = _generate_draft(active_provider, category, selected)
-            except Exception:
-                if not digests:
-                    raise
+            except Exception as exc:
+                logger.warning("Digest %s failed (%s)", category.value, provider_error_label(exc))
                 continue
 
-            cited_ids = [cid for cid in draft.cited_item_ids if cid in by_id]
+            cited_ids = list(dict.fromkeys(cid for cid in draft.cited_item_ids if cid in by_id))
             if not cited_ids:
-                cited_ids = [item.id for item in selected[:3]]
+                logger.warning("Digest %s omitted: no valid cited item IDs", category.value)
+                continue
 
             citations = [
                 DigestCitation(
@@ -260,7 +277,7 @@ def generate_module_digests(
                     draft.action_advice,
                 ],
                 citations=citations,
-                model_used=active_provider.model_name,
+                model_used=active_provider.last_model_name or active_provider.model_name,
             )
             storage.upsert_module_digests([digest])
             digests.append(digest)
@@ -268,4 +285,6 @@ def generate_module_digests(
         if client_ctx is not None:
             client_ctx.close()
 
+    if attempted and not digests:
+        raise RuntimeError(f"Digest coverage: 0/{attempted} modules. Check provider and citations.")
     return digests

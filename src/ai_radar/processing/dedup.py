@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 from rapidfuzz import fuzz
 
-from ai_radar.models import CredibilityTier, ProcessedItem
+from ai_radar.models import CredibilityTier, ProcessedItem, SourceCategory
 
 _CREDIBILITY_PRIORITY: dict[CredibilityTier, int] = {
     CredibilityTier.OFFICIAL: 5,
@@ -51,9 +51,17 @@ def deduplicate_items(
     unique_items: list[ProcessedItem] = []
 
     for item in ordered:
-        existing = by_url.get(item.canonical_url) or by_hash.get(item.content_hash)
+        existing = by_url.get(item.canonical_url)
+        # Different openings routinely share titles and locations at the same company.
+        if existing is None and item.category != SourceCategory.JOBS:
+            existing = by_hash.get(item.content_hash)
         if existing is not None:
             _merge_sources(existing, item)
+            continue
+
+        if item.category == SourceCategory.JOBS:
+            by_url[item.canonical_url] = item
+            unique_items.append(item)
             continue
 
         matched_cluster: ProcessedItem | None = None

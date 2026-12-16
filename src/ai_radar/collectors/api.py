@@ -7,6 +7,7 @@ from typing import Any
 import httpx
 
 from ai_radar.collectors.base import BaseCollector
+from ai_radar.jobs.matcher import JobProfile, load_job_profile, matching_keywords
 from ai_radar.models import RawItem, SourceDefinition
 
 
@@ -20,49 +21,16 @@ def _parse_iso_datetime(value: str | None) -> datetime | None:
         return None
 
 
-_ENTRY_JOB_HINTS = (
-    "intern",
-    "new grad",
-    "junior",
-    "entry",
-    "university",
-    "student",
-    "early career",
-    "apprentice",
-)
-_LOCAL_JOB_HINTS = (
-    "los angeles",
-    "baldwin park",
-    "el monte",
-    "pasadena",
-    "santa monica",
-    "burbank",
-    "glendale",
-    "irvine",
-    "orange county",
-)
-_SENIOR_JOB_HINTS = (
-    "senior",
-    "staff",
-    "principal",
-    "director",
-    "vp",
-    "head of",
-    "account executive",
-    "manager",
-)
-
-
-def _greenhouse_priority(job: dict[str, Any]) -> tuple[int, str]:
+def _greenhouse_priority(job: dict[str, Any], profile: JobProfile) -> tuple[int, str]:
+    """Give valid nearby early-career listings priority before the per-source cutoff."""
     title = (job.get("title") or "").lower()
-    loc = ((job.get("location") or {}).get("name") or "").lower()
-    text = f"{title} {loc}"
+    location = (job.get("location") or {}).get("name") or title
     score = 0
-    if any(h in title for h in _ENTRY_JOB_HINTS):
+    if matching_keywords(title, profile.entry_level_keywords):
         score += 50
-    if any(h in text for h in _LOCAL_JOB_HINTS):
+    if matching_keywords(location, profile.target_locations):
         score += 30
-    if any(h in title for h in _SENIOR_JOB_HINTS):
+    if matching_keywords(title, profile.senior_penalty_keywords):
         score -= 40
     return (-score, title)
 
@@ -74,9 +42,12 @@ def _adapt_greenhouse(
     limit: int,
 ) -> list[RawItem]:
     data = collector.fetch(client, str(source.url)).json()
-    jobs = sorted(data.get("jobs", []), key=_greenhouse_priority)
+    profile = load_job_profile()
+    jobs = sorted(data.get("jobs", []), key=lambda job: _greenhouse_priority(job, profile))
     items: list[RawItem] = []
-    for job in jobs[:limit]:
+    for job in jobs:
+        if len(items) >= limit:
+            break
         title = (job.get("title") or "").strip()
         url = (job.get("absolute_url") or "").strip()
         if not title or not url:

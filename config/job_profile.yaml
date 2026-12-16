@@ -55,6 +55,7 @@ target_roles:
   - ai engineer
   - machine learning
   - software engineer
+  - software engineering
   - software developer
   - ai agent
   - automation
@@ -70,13 +71,18 @@ target_roles:
 entry_level_keywords:
   - intern
   - internship
+  - internships
   - co-op
   - new grad
+  - new grads
+  - new graduate
+  - new graduates
   - junior
   - entry level
   - entry-level
   - undergraduate
   - university grad
+  - university graduate
   - early career
   - apprentice
   - student

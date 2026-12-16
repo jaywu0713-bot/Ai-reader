@@ -1,6 +1,8 @@
 """100% local deterministic job & internship matcher (zero PII sent to external LLMs)."""
 
+import re
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, Field
@@ -25,6 +27,7 @@ class JobMatchResult(BaseModel):
     source_id: str
     url: str
     match_score: int = Field(..., ge=0, le=100)
+    kind: Literal["resource", "posting"] = "posting"
     matched_roles: list[str] = Field(default_factory=list)
     matched_locations: list[str] = Field(default_factory=list)
     matched_skills: list[str] = Field(default_factory=list)
@@ -40,20 +43,36 @@ def load_job_profile(path: Path = DEFAULT_JOB_PROFILE_PATH) -> JobProfile:
     return JobProfile.model_validate(data)
 
 
-def _find_matches(text: str, keywords: list[str]) -> list[str]:
-    return [kw for kw in keywords if kw.lower() in text]
+def matching_keywords(text: str, keywords: list[str]) -> list[str]:
+    """Match complete terms, including punctuation such as '3+ years' and 'Sr.'."""
+    return [
+        kw
+        for kw in keywords
+        if kw and re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", text, re.IGNORECASE)
+    ]
 
 
 def score_job_item(item: ProcessedItem, profile: JobProfile) -> JobMatchResult:
     """Score a job/internship item locally against target roles, locations, and level."""
-    text = f"{item.title} {item.summary}".lower()
+    if item.source_id == "uci-urop":
+        return JobMatchResult(
+            item_id=item.id,
+            title=item.title,
+            source_id=item.source_id,
+            url=item.canonical_url,
+            kind="resource",
+            match_score=0,
+            level_fit="neutral",
+        )
 
-    roles = _find_matches(text, profile.target_roles)
-    locations = _find_matches(text, profile.target_locations)
-    far_hits = _find_matches(text, profile.far_location_keywords)
-    skills = _find_matches(text, profile.skill_keywords)
-    entry_hits = _find_matches(text, profile.entry_level_keywords)
-    senior_hits = _find_matches(text, profile.senior_penalty_keywords)
+    text = f"{item.title} {item.summary}"
+    location_text = item.raw_metadata.get("location") or text
+    roles = matching_keywords(text, profile.target_roles)
+    locations = matching_keywords(location_text, profile.target_locations)
+    far_hits = matching_keywords(location_text, profile.far_location_keywords)
+    skills = matching_keywords(text, profile.skill_keywords)
+    entry_hits = matching_keywords(text, profile.entry_level_keywords)
+    senior_hits = matching_keywords(text, profile.senior_penalty_keywords)
 
     score = 25
     score += min(25, len(roles) * 15)
@@ -79,9 +98,7 @@ def score_job_item(item: ProcessedItem, profile: JobProfile) -> JobMatchResult:
 
     clamped = max(0, min(100, score))
     eligible = (
-        level_fit == "entry_or_intern"
-        and location_fit == "local_or_remote"
-        and clamped >= 50
+        level_fit == "entry_or_intern" and location_fit == "local_or_remote" and clamped >= 50
     )
     return JobMatchResult(
         item_id=item.id,

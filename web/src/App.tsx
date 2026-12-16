@@ -3,17 +3,14 @@ import {
   Activity,
   BookOpen,
   Bot,
-  ChevronDown,
-  ChevronUp,
   ExternalLink,
-  Filter,
   GraduationCap,
   Radar,
   Search,
 } from "lucide-react";
 import { BriefChatDrawer } from "./components/BriefChatDrawer";
 import { DetailPanel } from "./components/DetailPanel";
-import { FeedCard } from "./components/FeedCard";
+import { Archive } from "./components/Archive";
 import { GlossaryText } from "./components/GlossaryText";
 import { HealthView } from "./components/HealthView";
 import { ModuleDigestCard } from "./components/ModuleDigestCard";
@@ -27,9 +24,9 @@ import {
   getSourceRoleLabel,
   renderStarsText,
 } from "./config/categories";
+import { categoryFeed, indexFeed, isJobResource, isStale, recommendations } from "./data/feed";
 import { loadRadarData } from "./data/loader";
 import type {
-  CredibilityTier,
   GlossaryEntry,
   ModuleDigest,
   RadarItem,
@@ -37,8 +34,7 @@ import type {
   SourceCategory,
 } from "./types";
 
-type TabMode = "feed" | "health";
-type SortMode = "recommended" | "recent";
+type TabMode = "feed" | "archive" | "health";
 
 const READ_STORAGE_KEY = "ai_radar_read_ids_v1";
 
@@ -73,7 +69,7 @@ function CoverStory({
   const typeTopic = getItemTypeTopicEntities(item);
   const starsText = renderStarsText(item.analysis?.credibility_stars);
   const sourceRole = getSourceRoleLabel(item.credibility_tier, item.category);
-  const ctaLabel = getActionLinkLabel(item.analysis?.event_type, item.category);
+  const ctaLabel = getActionLinkLabel(item);
   const studentLevel = item.analysis?.student_relevance_level;
   const studentReason = item.analysis?.student_relevance_reason;
 
@@ -140,7 +136,7 @@ function CoverStory({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-white/15 text-[#F3F1EA] hover:border-[#79DFC0]/60 hover:text-[#79DFC0] cursor-pointer transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                读解析
+                {item.analysis ? "读解析" : "查看详情"}
               </button>
               <button
                 type="button"
@@ -242,7 +238,7 @@ function SecondaryStoryCard({
               onClick={onReadDetail}
               className="text-[#B7BDB8] hover:text-[#79DFC0] cursor-pointer"
             >
-              读解析
+              {item.analysis ? "读解析" : "查看详情"}
             </button>
             <button
               type="button"
@@ -272,11 +268,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<TabMode>("feed");
   const [category, setCategory] = useState<SourceCategory | "all">("all");
-  const [showArchive, setShowArchive] = useState(false);
-  const [tier, setTier] = useState<CredibilityTier | "all">("all");
   const [eligibleJobsOnly, setEligibleJobsOnly] = useState(true);
-  const [sortBy, setSortBy] = useState<SortMode>("recommended");
-  const [query, setQuery] = useState("");
   const [detailItem, setDetailItem] = useState<RadarItem | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatFocusDigest, setChatFocusDigest] = useState<ModuleDigest | null>(null);
@@ -305,61 +297,12 @@ export default function App() {
     });
   };
 
-  // Deduplicated curated stream for Cover Story / Category feed
-  const curatedItems = useMemo(() => {
-    if (!data) return [];
-    const seen = new Set<string>();
-    const unique: RadarItem[] = [];
-    for (const item of data.items) {
-      if (seen.has(item.id)) continue;
-      seen.add(item.id);
-      if (category !== "all" && item.category !== category) continue;
-      if (
-        category === "jobs" &&
-        eligibleJobsOnly &&
-        item.job_match &&
-        !item.job_match.eligible
-      ) {
-        continue;
-      }
-      unique.push(item);
-    }
-
-    return unique.sort((a, b) => {
-      if (sortBy === "recommended") {
-        const aHas = a.analysis ? 1 : 0;
-        const bHas = b.analysis ? 1 : 0;
-        if (bHas !== aHas) return bHas - aHas;
-        const sa = (a.analysis?.importance_score ?? 0) + (a.analysis?.personal_relevance_score ?? 0);
-        const sb = (b.analysis?.importance_score ?? 0) + (b.analysis?.personal_relevance_score ?? 0);
-        if (sb !== sa) return sb - sa;
-        const aRich = (a.published_at ? 2 : 0) + (a.summary ? 1 : 0);
-        const bRich = (b.published_at ? 2 : 0) + (b.summary ? 1 : 0);
-        if (bRich !== aRich) return bRich - aRich;
-      }
-      const ta = new Date(a.published_at ?? a.collected_at).getTime();
-      const tb = new Date(b.published_at ?? b.collected_at).getTime();
-      return tb - ta;
-    });
-  }, [data, category, eligibleJobsOnly, sortBy]);
-
-  // Archive search/filter list
-  const archiveItems = useMemo(() => {
-    if (!data) return [];
-    const q = query.trim().toLowerCase();
-    return data.items.filter((item) => {
-      if (category !== "all" && item.category !== category) return false;
-      if (tier !== "all" && item.credibility_tier !== tier) return false;
-      if (category === "jobs" && eligibleJobsOnly && item.job_match && !item.job_match.eligible) {
-        return false;
-      }
-      if (q) {
-        const text = `${item.title} ${item.summary} ${item.source_id}`.toLowerCase();
-        if (!text.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [data, category, tier, eligibleJobsOnly, query]);
+  const feed = useMemo(() => indexFeed(data?.items ?? []), [data]);
+  const filteredItems = useMemo(
+    () => categoryFeed(feed.items, category, eligibleJobsOnly),
+    [feed, category, eligibleJobsOnly]
+  );
+  const curatedItems = useMemo(() => recommendations(filteredItems), [filteredItems]);
 
   const activeCategoryDigest = useMemo(() => {
     if (category === "all" || !data?.module_digests) return null;
@@ -390,11 +333,22 @@ export default function App() {
   }
 
   const glossary = data.glossary ?? [];
-  const briefDate = new Date(data.generated_at).toLocaleDateString("zh-CN");
-  const coverStory = category === "all" ? curatedItems[0] : undefined;
-  const secondaryStories = category === "all" ? curatedItems.slice(1, 3) : [];
-  const compactListItems =
-    category === "all" ? curatedItems.slice(3, 18) : curatedItems.slice(0, 20);
+  const stale = isStale(data.generated_at);
+  const date = new Date(data.generated_at);
+  const stamp = Number.isNaN(date.getTime())
+    ? "更新时间未知"
+    : `更新于 ${date.toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" })}`;
+  const leadDigest = !feed.analyzed ? data.module_digests?.[0] : undefined;
+  const showCover = category === "all" && !leadDigest;
+  const coverStory = showCover ? curatedItems[0] : undefined;
+  const secondaryStories = showCover ? curatedItems.slice(1, 3) : [];
+  const compactListItems = showCover ? curatedItems.slice(3, 18) : curatedItems.slice(0, 20);
+  const currentDigest = category === "all" ? leadDigest : activeCategoryDigest;
+
+  const changeTab = (mode: TabMode) => {
+    setTab(mode);
+    window.scrollTo(0, 0);
+  };
 
   const openDetail = (item: RadarItem) => {
     setDetailItem(item);
@@ -417,45 +371,40 @@ export default function App() {
               <Radar className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-x-2.5">
                 <h1 className="text-base font-bold tracking-tight text-[#F3F1EA]">AI Radar</h1>
-                <span className="text-[11px] font-mono text-[#B7BDB8]">{briefDate}</span>
+                <time
+                  dateTime={data.generated_at}
+                  className={stale ? "text-xs text-amber-300" : "text-xs text-[#B7BDB8]"}
+                >
+                  {stamp}{stale && " · 快照可能已过期"}
+                </time>
               </div>
-              <p className="text-[11px] font-mono text-[#B7BDB8]/80">
-                综述 {data.module_digests?.length ?? 0}/7 · 收录 {data.stats.total_items} · 信源{" "}
-                {okSourcesCount}/{data.source_health.length}
+              <p className="text-[11px] text-[#B7BDB8]">
+                综述 {data.module_digests?.length ?? 0}/7 · 可搜 {feed.items.length} 条 ·
+                单条解析 {feed.analyzed}/{feed.items.length} · 信源 {okSourcesCount}/{data.source_health.length}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <nav
               aria-label="视图切换"
               className="inline-flex rounded-lg border border-white/10 p-0.5 bg-[#1B201E]"
             >
-              <button
-                type="button"
-                onClick={() => setTab("feed")}
-                className={`px-3 py-1 text-xs font-medium rounded-md cursor-pointer transition-colors ${
-                  tab === "feed"
-                    ? "bg-[#79DFC0]/15 text-[#79DFC0]"
-                    : "text-[#B7BDB8] hover:text-[#F3F1EA]"
-                }`}
-              >
-                板块综述
-              </button>
-              <button
-                type="button"
-                onClick={() => setTab("health")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md cursor-pointer transition-colors ${
-                  tab === "health"
-                    ? "bg-[#79DFC0]/15 text-[#79DFC0]"
-                    : "text-[#B7BDB8] hover:text-[#F3F1EA]"
-                }`}
-              >
-                <Activity className="w-3.5 h-3.5" aria-hidden="true" />
-                信源健康
-              </button>
+              {(["feed", "archive", "health"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={tab === mode}
+                  onClick={() => changeTab(mode)}
+                  className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer text-[#B7BDB8] hover:text-[#F3F1EA] aria-pressed:bg-[#79DFC0]/15 aria-pressed:text-[#79DFC0]"
+                >
+                  {mode === "health" && <Activity className="w-3.5 h-3.5" aria-hidden="true" />}
+                  {mode === "archive" && <Search className="w-3.5 h-3.5" aria-hidden="true" />}
+                  {{ feed: "板块综述", archive: "搜索收录", health: "信源健康" }[mode]}
+                </button>
+              ))}
             </nav>
 
             <button
@@ -483,221 +432,230 @@ export default function App() {
             <ModuleHub
               activeCategory={category}
               onSelect={setCategory}
-              totalItems={data.stats.total_items}
-              byCategory={data.stats.by_category}
+              totalItems={feed.items.length}
+              byCategory={feed.byCategory}
             />
 
-            {/* Category View: Show Module Digest First */}
-            {category !== "all" && activeCategoryDigest && (
-              <ModuleDigestCard
-                digest={activeCategoryDigest}
-                glossary={glossary}
-                onAskAI={(d) => {
-                  setChatFocusItem(null);
-                  setChatFocusDigest(d);
-                  setChatOpen(true);
-                }}
-              />
-            )}
-
-            {/* Cover Story Homepage Layout */}
-            {category === "all" && coverStory && (
-              <CoverStory
-                item={coverStory}
-                glossary={glossary}
-                onReadDetail={() => openDetail(coverStory)}
-                onAskAI={() => openAskItem(coverStory)}
-              />
-            )}
-
-            {category === "all" && secondaryStories.length > 0 && (
-              <section
-                aria-label="次要故事"
-                className="grid grid-cols-1 md:grid-cols-2 gap-4"
-              >
-                {secondaryStories.map((item) => (
-                  <SecondaryStoryCard
-                    key={item.id}
-                    item={item}
-                    glossary={glossary}
-                    onReadDetail={() => openDetail(item)}
-                    onAskAI={() => openAskItem(item)}
-                  />
-                ))}
-              </section>
-            )}
-
-            {/* Compact Event List */}
-            {compactListItems.length > 0 && (
-              <section aria-label="情报速览列表" className="bg-[#1B201E] border border-white/10 rounded-xl overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between text-xs text-[#B7BDB8]">
-                  <span className="font-semibold text-[#F3F1EA]">
-                    {category === "all"
-                      ? "更多具体动态"
-                      : `${CATEGORY_META[category].label}具体事件`}
-                  </span>
-                  {category === "jobs" && (
-                    <label className="inline-flex items-center gap-1.5 text-[#79DFC0] cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={eligibleJobsOnly}
-                        onChange={(e) => setEligibleJobsOnly(e.target.checked)}
-                      />
-                      <span>仅看实习/新手 &amp; 洛杉矶周边</span>
-                    </label>
-                  )}
-                </div>
-                <ul className="divide-y divide-white/10">
-                  {compactListItems.map((item) => {
-                    const headline = getItemHeadline(item);
-                    const starsText = renderStarsText(item.analysis?.credibility_stars);
-                    const studentLvl = item.analysis?.student_relevance_level;
-                    const eventType =
-                      item.analysis?.event_type || CATEGORY_META[item.category].label;
-                    const cta = getActionLinkLabel(item.analysis?.event_type, item.category);
-                    const isRead = readIds.has(item.id);
-
-                    return (
-                      <li
-                        key={item.id}
-                        className="px-4 py-3 hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => openDetail(item)}
-                          className="text-left min-w-0 flex-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#79DFC0] rounded"
-                        >
-                          <div className="flex items-center gap-2">
-                            {!isRead && (
-                              <span
-                                className="w-1.5 h-1.5 rounded-full bg-[#79DFC0] shrink-0"
-                                aria-hidden="true"
-                              />
-                            )}
-                            <span
-                              className={`text-sm font-medium leading-snug ${
-                                isRead ? "text-[#B7BDB8]" : "text-[#F3F1EA]"
-                              }`}
-                            >
-                              {headline}
-                            </span>
-                          </div>
-                          <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#B7BDB8]">
-                            <span>{eventType}</span>
-                            <span>·</span>
-                            <span className="text-[#79DFC0]">{starsText}</span>
-                            {studentLvl && (
-                              <>
-                                <span>·</span>
-                                <span>学生:{studentLvl}</span>
-                              </>
-                            )}
-                            <span>·</span>
-                            <span>{item.source_id}</span>
-                          </div>
-                        </button>
-
-                        <div className="flex items-center gap-3 shrink-0 text-xs">
-                          <button
-                            type="button"
-                            onClick={() => openDetail(item)}
-                            className="text-[#B7BDB8] hover:text-[#79DFC0] cursor-pointer"
-                          >
-                            详情/依据
-                          </button>
-                          <a
-                            href={item.original_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#79DFC0] hover:underline"
-                          >
-                            {cta}
-                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                          </a>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
-
-            {/* Collapsible Raw Archive */}
-            <section aria-label="原始收录归档" className="pt-2 border-t border-white/10 space-y-3">
-              <button
-                type="button"
-                onClick={() => setShowArchive((v) => !v)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#B7BDB8] bg-[#1B201E] border border-white/10 rounded-lg hover:text-[#F3F1EA] hover:border-white/25 cursor-pointer transition-colors"
-              >
-                {showArchive ? (
-                  <ChevronUp className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
+            {(feed.items.length < data.stats.total_items || !feed.analyzed) && (
+              <p className="text-sm text-[#B7BDB8]" role="status">
+                {feed.items.length < data.stats.total_items && (
+                  <>采集共 {data.stats.total_items} 条，当前快照可搜索 {feed.items.length} 条。</>
                 )}
-                <span>
-                  {showArchive ? "收起原始收录归档" : "展开查看全部原始收录归档"}（
-                  {archiveItems.length} 条）
-                </span>
-              </button>
+                {!feed.analyzed && "当前快照没有单条 AI 解析。"}
+              </p>
+            )}
 
-              {showArchive && (
-                <div className="space-y-4">
-                  <div className="bg-[#1B201E] border border-white/10 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
-                    <div className="relative flex-1 min-w-[220px]">
-                      <Search
-                        className="w-4 h-4 text-[#B7BDB8] absolute left-3 top-1/2 -translate-y-1/2"
-                        aria-hidden="true"
-                      />
-                      <input
-                        type="search"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        placeholder="搜索全部原始收录（标题、摘要、来源）..."
-                        aria-label="搜索原始收录"
-                        className="w-full pl-9 pr-3 py-1.5 text-sm border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] placeholder-[#B7BDB8]/60 focus:outline-none focus:ring-2 focus:ring-[#79DFC0]"
-                      />
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <Filter className="w-3.5 h-3.5 text-[#B7BDB8]" aria-hidden="true" />
-                      <select
-                        aria-label="按可信度筛选"
-                        value={tier}
-                        onChange={(e) => setTier(e.target.value as CredibilityTier | "all")}
-                        className="px-2.5 py-1.5 border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] cursor-pointer"
-                      >
-                        <option value="all">全部来源角色</option>
-                        <option value="official">官方公告</option>
-                        <option value="academic">原始论文</option>
-                        <option value="mainstream_media">媒体报道</option>
-                        <option value="community">社区原帖</option>
-                        <option value="aggregator">聚合来源</option>
-                      </select>
-                      <select
-                        aria-label="排序方式"
-                        value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value as SortMode)}
-                        className="px-2.5 py-1.5 border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] cursor-pointer"
-                      >
-                        <option value="recommended">推荐优先</option>
-                        <option value="recent">最新发布</option>
-                      </select>
-                    </div>
-                  </div>
+            {category === "jobs" && (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <label className="inline-flex items-center gap-2 text-[#79DFC0] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={eligibleJobsOnly}
+                    onChange={(e) => setEligibleJobsOnly(e.target.checked)}
+                  />
+                  仅看大洛杉矶地区实习与初级岗位
+                </label>
+                {eligibleJobsOnly && (
+                  <>
+                    <span role="status" className="text-[#B7BDB8]">
+                      {filteredItems.length ? `匹配 ${filteredItems.length} 条` : "暂无匹配岗位"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setEligibleJobsOnly(false)}
+                      className="text-[#79DFC0] hover:underline cursor-pointer"
+                    >
+                      查看全部 {feed.byCategory.jobs ?? 0} 条收录
+                    </button>
+                  </>
+                )}
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#B7BDB8]">
+                  <span>前往平台查找更多岗位</span>
+                  <a
+                    className="inline-flex items-center gap-1 hover:text-[#79DFC0]"
+                    href="https://uci.joinhandshake.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    UCI Handshake <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                  <a
+                    className="inline-flex items-center gap-1 hover:text-[#79DFC0]"
+                    href="https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer%20Intern&location=Los%20Angeles%2C%20California%2C%20United%20States"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            )}
+            {tab === "archive" ? (
+              <Archive
+                items={filteredItems}
+                readIds={readIds}
+                selectedId={detailItem?.id}
+                onSelect={openDetail}
+              />
+            ) : (
+              <>
+                {currentDigest && (
+                  <ModuleDigestCard
+                    key={currentDigest.category}
+                    digest={currentDigest}
+                    glossary={glossary}
+                    onAskAI={(d) => {
+                      setChatFocusItem(null);
+                      setChatFocusDigest(d);
+                      setChatOpen(true);
+                    }}
+                  />
+                )}
 
-                  <div className="space-y-2.5">
-                    {archiveItems.map((item) => (
-                      <FeedCard
+                {category === "all" && leadDigest && (data.module_digests?.length ?? 0) > 1 && (
+                  <section aria-label="更多板块综述" className="grid sm:grid-cols-2 gap-x-8">
+                    {data.module_digests?.slice(1).map((digest) => (
+                      <button
+                        key={digest.category}
+                        type="button"
+                        className="flex items-baseline gap-3 py-3 border-b border-white/10 text-left text-sm cursor-pointer hover:text-[#79DFC0]"
+                        onClick={() => {
+                          setCategory(digest.category);
+                          window.scrollTo(0, 0);
+                        }}
+                      >
+                        <span className="shrink-0 text-xs text-[#79DFC0]">
+                          {CATEGORY_META[digest.category].label}
+                        </span>
+                        {digest.headline}
+                      </button>
+                    ))}
+                  </section>
+                )}
+
+                {/* Cover Story Homepage Layout */}
+                {coverStory && (
+                  <CoverStory
+                    item={coverStory}
+                    glossary={glossary}
+                    onReadDetail={() => openDetail(coverStory)}
+                    onAskAI={() => openAskItem(coverStory)}
+                  />
+                )}
+
+                {secondaryStories.length > 0 && (
+                  <section
+                    aria-label="次要故事"
+                    className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                  >
+                    {secondaryStories.map((item) => (
+                      <SecondaryStoryCard
                         key={item.id}
                         item={item}
-                        isSelected={detailItem?.id === item.id}
-                        isRead={readIds.has(item.id)}
-                        onSelect={() => openDetail(item)}
+                        glossary={glossary}
+                        onReadDetail={() => openDetail(item)}
+                        onAskAI={() => openAskItem(item)}
                       />
                     ))}
-                  </div>
-                </div>
-              )}
-            </section>
+                  </section>
+                )}
+
+                {/* Compact Event List */}
+                {compactListItems.length > 0 && (
+                  <section aria-label="情报速览列表" className="bg-[#1B201E] border border-white/10 rounded-xl overflow-hidden">
+                    <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between text-xs text-[#B7BDB8]">
+                      <span className="font-semibold text-[#F3F1EA]">
+                        {category === "all"
+                          ? (leadDigest ? "原始动态" : "更多具体动态")
+                          : `${CATEGORY_META[category].label}具体事件`}
+                      </span>
+                    </div>
+                    <ul className="divide-y divide-white/10">
+                      {compactListItems.map((item) => {
+                        const headline = getItemHeadline(item);
+                        const starsText = renderStarsText(item.analysis?.credibility_stars);
+                        const studentLvl = item.analysis?.student_relevance_level;
+                        const eventType = isJobResource(item)
+                          ? "科研资源"
+                          : item.analysis?.event_type || CATEGORY_META[item.category].label;
+                        const cta = getActionLinkLabel(item);
+                        const isRead = readIds.has(item.id);
+
+                        return (
+                          <li
+                            key={item.id}
+                            className="px-4 py-3 hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => openDetail(item)}
+                              className="text-left min-w-0 flex-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#79DFC0] rounded"
+                            >
+                              <div className="flex items-center gap-2">
+                                {!isRead && (
+                                  <span
+                                    className="w-1.5 h-1.5 rounded-full bg-[#79DFC0] shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <span
+                                  className={`text-sm font-medium leading-snug ${
+                                    isRead ? "text-[#B7BDB8]" : "text-[#F3F1EA]"
+                                  }`}
+                                >
+                                  {headline}
+                                </span>
+                              </div>
+                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#B7BDB8]">
+                                <span>{eventType}</span>
+                                <span>·</span>
+                                <span className="text-[#79DFC0]">{starsText}</span>
+                                {studentLvl && (
+                                  <>
+                                    <span>·</span>
+                                    <span>学生:{studentLvl}</span>
+                                  </>
+                                )}
+                                <span>·</span>
+                                <span>{item.source_id}</span>
+                              </div>
+                            </button>
+
+                            <div className="flex items-center gap-3 shrink-0 text-xs">
+                              <button
+                                type="button"
+                                onClick={() => openDetail(item)}
+                                className="text-[#B7BDB8] hover:text-[#79DFC0] cursor-pointer"
+                              >
+                                详情/依据
+                              </button>
+                              <a
+                                href={item.original_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-[#79DFC0] hover:underline"
+                              >
+                                {cta}
+                                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                              </a>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                )}
+                {curatedItems.length > (showCover ? 18 : 20) && (
+                  <button
+                    type="button"
+                    className="text-sm text-[#79DFC0] hover:underline cursor-pointer"
+                    onClick={() => changeTab("archive")}
+                  >
+                    浏览当前范围内的全部 {curatedItems.length} 条收录
+                  </button>
+                )}
+              </>
+            )}
           </>
         )}
       </main>

@@ -4,7 +4,9 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
+import pytest
 
+import ai_radar.analysis.digest as digest
 from ai_radar.analysis import generate_module_digests
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
 from ai_radar.notifications import (
@@ -110,3 +112,46 @@ def test_digest_excludes_outdated_items(tmp_path: Path) -> None:
     cited_urls = [c.url for c in digests[0].citations]
     assert "https://openai.com/news/new" in cited_urls
     assert "https://openai.com/news/old" not in cited_urls
+
+
+def test_digests_isolate_failures_and_never_invent_citations(
+    tmp_path: Path, monkeypatch, caplog
+) -> None:
+    raw = [
+        RawItem(
+            source_id=category.value,
+            category=category,
+            credibility_tier=CredibilityTier.COMMUNITY,
+            title=f"News for {category}",
+            url=f"https://example.org/{category}",
+        )
+        for category in [SourceCategory.COMPANY, SourceCategory.MEDIA, SourceCategory.RESEARCH]
+    ]
+    original = digest._generate_draft
+
+    def partial(provider, category, items):
+        if category == SourceCategory.COMPANY:
+            raise RuntimeError("private provider payload")
+        draft = original(provider, category, items)
+        if category == SourceCategory.MEDIA:
+            draft.cited_item_ids = ["unknown"]
+        else:
+            draft.cited_item_ids *= 2
+        return draft
+
+    monkeypatch.setattr(digest, "_generate_draft", partial)
+    with SQLiteStorage(tmp_path / "digest.db") as store:
+        store.upsert_items(clean_items(raw))
+        results = generate_module_digests(store, mock=True)
+        assert [r.category for r in results] == [SourceCategory.RESEARCH]
+        assert len(results[0].citations) == 1
+        assert len(store.list_latest_module_digests()) == 1
+    assert "private provider payload" not in caplog.text
+    assert "company" in caplog.text
+    assert "media" in caplog.text
+
+    with SQLiteStorage(tmp_path / "empty.db") as store:
+        store.upsert_items(clean_items(raw[:2]))
+        with pytest.raises(RuntimeError, match="0/2"):
+            generate_module_digests(store, mock=True)
+        assert store.list_latest_module_digests() == []
