@@ -64,9 +64,9 @@ ai-radar brief --snapshot "$run_dir/radar.json" --mock --dry-run
 
 ## 发布与回看
 
-[每日工作流](.github/workflows/daily_radar.yml) 每日 UTC 15:17 排队，也支持手动触发。建议检查 Actions 的运行摘要确认实际时间和覆盖率。分析或综述缺失时保留已完成的结果并告警。采集为空或全量导出发现失效的内部引用时，不更新网页数据。
+[每日工作流](.github/workflows/daily_radar.yml) 每日 UTC 15:17 排队，也支持手动触发。手动运行默认不发送 Telegram，勾选 `send_telegram` 可启用通知。定时运行仍会正常发送。建议检查 Actions 的运行摘要确认实际时间和覆盖率。分析或综述缺失时保留已完成的结果并告警。采集为空或全量导出发现失效的内部引用时，不更新网页数据。
 
-发布作业同时提交网页 JSON 和 `history/YYYY-MM-DD.json.gz`。日期采用 UTC，同一天重复运行保留该日最后一次发布，之前的版本可由 Git 找回。归档不随网页打包。可用 `gzip -dc history/YYYY-MM-DD.json.gz` 检查对应日期的 JSON。Telegram 作业按发布提交版本加载同一份数据，无分析和综述时跳过，发送失败不会撤销数据更新。
+发布作业仅允许提交网页快照、历史索引和 `history/YYYY-MM-DD.json.gz`。日期采用 UTC，同一天重复运行保留该日最后一次发布，之前的版本可由 Git 找回。归档不随网页打包。可用 `gzip -dc history/YYYY-MM-DD.json.gz` 检查对应日期的 JSON。Telegram 作业按发布提交版本加载同一份数据，无分析和综述时跳过，发送失败不会撤销数据更新。
 
 ## 检查
 

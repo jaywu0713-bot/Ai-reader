@@ -8,6 +8,11 @@ on:
     # 15:17 UTC = 07:17 PST / 08:17 PDT.
     - cron: "17 15 * * *"
   workflow_dispatch:
+    inputs:
+      send_telegram:
+        description: Send the published edition to Telegram
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -93,7 +98,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/public/data/radar.json web/public/data/history.json history/*.json.gz
+          day=$(python -c "import json; print(json.load(open('web/public/data/radar.json'))['generated_at'][:10])")
+          archive="history/$day.json.gz"
+          gzip -dc "$archive" | cmp - web/public/data/radar.json
+          git add -- web/public/data/radar.json web/public/data/history.json "$archive"
+          # Never publish code, config, or unrelated files from a data refresh.
+          git diff --cached --quiet --no-renames -- . \
+            ':(exclude)web/public/data/radar.json' \
+            ':(exclude)web/public/data/history.json' ":(exclude)$archive"
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): update daily radar.json"
             git push origin "HEAD:$GITHUB_REF"
@@ -102,7 +114,7 @@ jobs:
 
   telegram:
     needs: publish
-    if: needs.publish.outputs.has_brief == 'yes'
+    if: needs.publish.outputs.has_brief == 'yes' && (github.event_name == 'schedule' || inputs.send_telegram)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
