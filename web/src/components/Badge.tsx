@@ -4,7 +4,7 @@ import type { CredibilityTier, SourceCategory } from "../types";
 const TIER_META: Record<CredibilityTier, { label: string; className: string }> = {
   official: {
     label: "官方公告",
-    className: "bg-[#79DFC0]/12 text-[#79DFC0] border-[#79DFC0]/30",
+    className: "bg-[var(--key)]/12 text-[var(--key)] border-[var(--key)]/30",
   },
   academic: {
     label: "原始论文",
@@ -12,7 +12,7 @@ const TIER_META: Record<CredibilityTier, { label: string; className: string }> =
   },
   mainstream_media: {
     label: "媒体报道",
-    className: "bg-white/5 text-[#B7BDB8] border-white/15",
+    className: "bg-white/5 text-[var(--sub)] border-[var(--line)]",
   },
   community: {
     label: "社区原帖",
@@ -20,7 +20,7 @@ const TIER_META: Record<CredibilityTier, { label: string; className: string }> =
   },
   aggregator: {
     label: "聚合来源",
-    className: "bg-white/5 text-[#B7BDB8] border-white/15",
+    className: "bg-white/5 text-[var(--sub)] border-[var(--line)]",
   },
   unverified: {
     label: "待核实",

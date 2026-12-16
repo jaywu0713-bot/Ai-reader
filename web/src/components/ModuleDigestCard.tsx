@@ -19,21 +19,21 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
   const showImage = !heroFailed && Boolean(primaryImage);
 
   return (
-    <article className="bg-[#1B201E] border border-white/10 rounded-xl overflow-hidden">
+    <article className="bg-[var(--panel)] border border-[var(--line)] rounded-xl overflow-hidden">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
         <div className={`${showImage ? "md:col-span-7" : "md:col-span-12"} p-5 space-y-3.5`}>
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs text-[#B7BDB8]">
+            <div className="flex items-center gap-2 text-xs text-[var(--sub)]">
               <span className={`w-2 h-2 rounded-full ${meta.dotClass}`} aria-hidden="true" />
-              <Icon className="w-3.5 h-3.5 text-[#79DFC0]" aria-hidden="true" />
-              <span className="font-semibold text-[#F3F1EA]">{meta.label}综述</span>
+              <Icon className="w-3.5 h-3.5 text-[var(--key)]" aria-hidden="true" />
+              <span className="font-semibold text-[var(--ink)]">{meta.label}综述</span>
               <span className="font-mono text-[11px]">{digest.digest_date}</span>
             </div>
             {onAskAI && (
               <button
                 type="button"
                 onClick={() => onAskAI(digest)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-[#79DFC0]/40 text-[#79DFC0] hover:bg-[#79DFC0]/10 cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--key)]/40 text-[var(--key)] hover:bg-[var(--key)]/10 cursor-pointer transition-colors"
               >
                 <Bot className="w-3.5 h-3.5" aria-hidden="true" />
                 问 AI
@@ -41,17 +41,17 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
             )}
           </div>
 
-          <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#F3F1EA] leading-snug flex items-start gap-2">
-            <Sparkles className="w-4 h-4 text-[#79DFC0] shrink-0 mt-1.5" aria-hidden="true" />
+          <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink)] leading-snug flex items-start gap-2">
+            <Sparkles className="w-4 h-4 text-[var(--key)] shrink-0 mt-1.5" aria-hidden="true" />
             <span>
               <GlossaryText text={digest.headline} glossary={glossary} />
             </span>
           </h2>
 
-          <ul className="space-y-1.5 text-sm text-[#F3F1EA]/90">
+          <ul className="space-y-1.5 text-sm text-[var(--ink)]/90">
             {digest.dynamic_summary && (
               <li>
-                <span className="text-[#79DFC0] font-semibold mr-1.5">动态</span>
+                <span className="text-[var(--key)] font-semibold mr-1.5">动态</span>
                 <GlossaryText text={digest.dynamic_summary.replace(/^【动态】\s*/, "")} glossary={glossary} />
               </li>
             )}
@@ -82,9 +82,9 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
           </ul>
 
           {(digest.deep_analysis || digest.short_essay) && (
-            <div className="p-3 rounded-lg bg-[#141716] border border-white/10 text-xs text-[#B7BDB8] leading-relaxed">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#F3F1EA] mr-1.5">
-                <Lightbulb className="w-3.5 h-3.5 text-[#79DFC0]" aria-hidden="true" />
+            <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--line)] text-xs text-[var(--sub)] leading-relaxed">
+              <span className="inline-flex items-center gap-1 font-semibold text-[var(--ink)] mr-1.5">
+                <Lightbulb className="w-3.5 h-3.5 text-[var(--key)]" aria-hidden="true" />
                 深度解析
               </span>
               <GlossaryText
@@ -102,7 +102,7 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
                   href={c.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded border border-white/10 bg-[#141716] text-[#79DFC0] hover:border-[#79DFC0]/50 transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded border border-[var(--line)] bg-[var(--bg)] text-[var(--key)] hover:border-[var(--key)]/50 transition-colors"
                 >
                   <span className="truncate max-w-[220px]">{c.title}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -113,7 +113,7 @@ export function ModuleDigestCard({ digest, glossary, onAskAI }: ModuleDigestCard
         </div>
 
         {showImage && (
-          <div className="md:col-span-5 bg-[#141716] min-h-[200px]">
+          <div className="md:col-span-5 bg-[var(--bg)] min-h-[200px]">
             <img
               src={primaryImage!}
               alt={digest.headline}

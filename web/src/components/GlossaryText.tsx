@@ -4,7 +4,7 @@ import type { GlossaryEntry } from "../types";
 
 const KIND_LABELS: Record<GlossaryEntry["kind"], { label: string; badgeClass: string }> = {
   concept: { label: "技术概念", badgeClass: "bg-indigo-500/20 text-indigo-200 border-indigo-400/30" },
-  company: { label: "AI 公司/机构", badgeClass: "bg-[#79DFC0]/15 text-[#79DFC0] border-[#79DFC0]/30" },
+  company: { label: "AI 公司/机构", badgeClass: "bg-[var(--key)]/15 text-[var(--key)] border-[var(--key)]/30" },
   person: { label: "核心人物", badgeClass: "bg-amber-500/20 text-amber-200 border-amber-400/30" },
 };
 
@@ -71,7 +71,7 @@ export function GlossaryText({
               setActiveEntry((prev) => (prev?.term === matched.term ? null : matched));
             }}
             title={`点击查看「${matched.term}」背景解释`}
-            className="inline border-b border-dotted border-[#79DFC0] text-[#79DFC0] font-medium hover:bg-[#79DFC0]/10 rounded-xs px-0.5 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#79DFC0]"
+            className="inline border-b border-dotted border-[var(--key)] text-[var(--key)] font-medium hover:bg-[var(--key)]/10 rounded-xs px-0.5 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--key)]"
           >
             {part}
           </button>
@@ -82,12 +82,12 @@ export function GlossaryText({
         <span
           role="dialog"
           aria-label={`${activeEntry.term} 解释`}
-          className="block mt-2 p-3 rounded-lg bg-[#1F2422] text-[#F3F1EA] text-xs shadow-xl border border-white/15 space-y-1.5"
+          className="block mt-2 p-3 rounded-lg bg-[var(--paper)] text-[var(--ink)] text-xs shadow-xl border border-[var(--line)] space-y-1.5"
         >
           <span className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-2">
-              <BookOpen className="w-3.5 h-3.5 text-[#79DFC0] shrink-0" aria-hidden="true" />
-              <strong className="text-sm text-[#F3F1EA]">{activeEntry.term}</strong>
+              <BookOpen className="w-3.5 h-3.5 text-[var(--key)] shrink-0" aria-hidden="true" />
+              <strong className="text-sm text-[var(--ink)]">{activeEntry.term}</strong>
               <span
                 className={`px-1.5 py-0.5 text-[10px] rounded border ${
                   KIND_LABELS[activeEntry.kind].badgeClass
@@ -100,14 +100,14 @@ export function GlossaryText({
               type="button"
               onClick={() => setActiveEntry(null)}
               aria-label="关闭术语解释"
-              className="p-0.5 text-[#B7BDB8] hover:text-[#F3F1EA] cursor-pointer"
+              className="p-0.5 text-[var(--sub)] hover:text-[var(--ink)] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </span>
-          <span className="block text-[#F3F1EA]/90 leading-relaxed">{activeEntry.summary}</span>
+          <span className="block text-[var(--ink)]/90 leading-relaxed">{activeEntry.summary}</span>
           {activeEntry.context && (
-            <span className="block text-[#B7BDB8] leading-relaxed">
+            <span className="block text-[var(--sub)] leading-relaxed">
               行业语境：{activeEntry.context}
             </span>
           )}

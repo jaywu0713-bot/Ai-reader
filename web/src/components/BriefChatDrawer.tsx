@@ -1,6 +1,10 @@
 import { Bot, RotateCcw, Send, Settings, X } from "lucide-react";
-import { useState } from "react";
-import { CATEGORY_META, getItemHeadline, getItemSummary } from "../config/categories";
+import { useState, useEffect, useRef } from "react";
+import {
+  CATEGORY_META,
+  getItemHeadline,
+  getItemSummary,
+} from "../config/categories";
 import type { ModuleDigest, RadarItem } from "../types";
 
 type ProviderKind = "gemini" | "openai" | "ollama";
@@ -23,8 +27,10 @@ const DEFAULT_CONFIG: BYOKConfig = {
 
 function loadConfig(): BYOKConfig {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...DEFAULT_CONFIG, ...(JSON.parse(raw) as Partial<BYOKConfig>) } : DEFAULT_CONFIG;
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    return raw
+      ? { ...DEFAULT_CONFIG, ...(JSON.parse(raw) as Partial<BYOKConfig>) }
+      : DEFAULT_CONFIG;
   } catch {
     return DEFAULT_CONFIG;
   }
@@ -35,7 +41,10 @@ interface ChatMessage {
   content: string;
 }
 
+const conversations = new Map<string, ChatMessage[]>();
 interface BriefChatDrawerProps {
+  scope: string;
+  fallbackItems: RadarItem[];
   open: boolean;
   onClose: () => void;
   digests: ModuleDigest[];
@@ -46,11 +55,12 @@ interface BriefChatDrawerProps {
 function buildContextPrompt(
   digests: ModuleDigest[],
   focusedDigest: ModuleDigest | null,
-  focusedItem: RadarItem | null
+  focusedItem: RadarItem | null,
 ): string {
   let body = "";
   if (focusedItem) {
-    const label = CATEGORY_META[focusedItem.category]?.label ?? focusedItem.category;
+    const label =
+      CATEGORY_META[focusedItem.category]?.label ?? focusedItem.category;
     const sources = (
       focusedItem.related_sources.length > 0
         ? focusedItem.related_sources
@@ -83,7 +93,9 @@ function buildContextPrompt(
     body = target
       .map((d) => {
         const label = CATEGORY_META[d.category]?.label ?? d.category;
-        const links = d.citations.map((c) => `- ${c.title} (${c.url})`).join("\n");
+        const links = d.citations
+          .map((c) => `- ${c.title} (${c.url})`)
+          .join("\n");
         return (
           `[${label}] ${d.headline}\n` +
           `动态: ${d.dynamic_summary ?? ""}\n` +
@@ -110,20 +122,25 @@ function buildContextPrompt(
 async function callUserLLM(
   cfg: BYOKConfig,
   systemContext: string,
-  history: ChatMessage[]
+  history: ChatMessage[],
 ): Promise<string> {
   const recentHistory = history.slice(-12);
 
   if (cfg.provider === "gemini") {
     if (!cfg.apiKey.trim()) {
-      throw new Error("请先在上方设置中填入你自己的 Gemini API Key（仅保存在本地浏览器）。");
+      throw new Error(
+        "请先在上方设置中填入你自己的 Gemini API Key（仅本次会话有效）。",
+      );
     }
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      cfg.model.trim() || "gemini-3.5-flash-lite"
-    )}:generateContent?key=${encodeURIComponent(cfg.apiKey.trim())}`;
+      cfg.model.trim() || "gemini-3.5-flash-lite",
+    )}:generateContent`;
     const resp = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": cfg.apiKey.trim(),
+      },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemContext }] },
         contents: recentHistory.map((m) => ({
@@ -140,14 +157,20 @@ async function callUserLLM(
   }
 
   if (cfg.provider === "ollama") {
-    const base = (cfg.baseUrl.trim() || "http://localhost:11434").replace(/\/$/, "");
+    const base = (cfg.baseUrl.trim() || "http://localhost:11434").replace(
+      /\/$/,
+      "",
+    );
     const resp = await fetch(`${base}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: cfg.model.trim() || "qwen2.5",
         stream: false,
-        messages: [{ role: "system", content: systemContext }, ...recentHistory],
+        messages: [
+          { role: "system", content: systemContext },
+          ...recentHistory,
+        ],
       }),
     });
     if (!resp.ok) throw new Error(`Ollama 错误 (HTTP ${resp.status})`);
@@ -158,7 +181,10 @@ async function callUserLLM(
   if (!cfg.apiKey.trim()) {
     throw new Error("请先在上方设置中填入你的 API Key。");
   }
-  const base = (cfg.baseUrl.trim() || "https://api.openai.com/v1").replace(/\/$/, "");
+  const base = (cfg.baseUrl.trim() || "https://api.openai.com/v1").replace(
+    /\/$/,
+    "",
+  );
   const resp = await fetch(`${base}/chat/completions`, {
     method: "POST",
     headers: {
@@ -178,6 +204,8 @@ async function callUserLLM(
 }
 
 export function BriefChatDrawer({
+  scope,
+  fallbackItems,
   open,
   onClose,
   digests,
@@ -185,17 +213,30 @@ export function BriefChatDrawer({
   focusedItem,
 }: BriefChatDrawerProps) {
   const [config, setConfig] = useState<BYOKConfig>(() => loadConfig());
-  const [showSettings, setShowSettings] = useState(() => !loadConfig().apiKey);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [showSettings, setShowSettings] = useState(
+    () => loadConfig().provider !== "ollama" && !loadConfig().apiKey,
+  );
+  const [messages, setMessages] = useState<ChatMessage[]>(
+    () => conversations.get(scope) || [],
+  );
+  function remember(history: ChatMessage[]) {
+    conversations.set(scope, history);
+    setMessages(history);
+  }
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const timeline = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (timeline.current)
+      timeline.current.scrollTop = timeline.current.scrollHeight;
+  }, [messages, loading]);
   if (!open) return null;
 
   const saveConfig = (next: BYOKConfig) => {
     setConfig(next);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
       // ignore
     }
@@ -205,16 +246,36 @@ export function BriefChatDrawer({
     const q = (textOverride ?? input).trim();
     if (!q || loading) return;
     setInput("");
-    const nextHistory: ChatMessage[] = [...messages, { role: "user", content: q }];
+    const nextHistory: ChatMessage[] = [
+      ...(conversations.get(scope) || []),
+      { role: "user", content: q },
+    ];
     setMessages(nextHistory);
     setLoading(true);
     try {
-      const ctx = buildContextPrompt(digests, focusedDigest, focusedItem);
+      const ctx =
+        buildContextPrompt(digests, focusedDigest, focusedItem) +
+        (!focusedItem && !digests.length
+          ? fallbackItems
+              .slice(0, 15)
+              .map((s) =>
+                [
+                  getItemHeadline(s),
+                  getItemSummary(s).slice(0, 300),
+                  s.original_url,
+                ].join(" "),
+              )
+              .join("\n")
+          : "");
       const reply = await callUserLLM(config, ctx, nextHistory);
-      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+      remember([...nextHistory, { role: "assistant", content: reply }]);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "请求失败";
-      setMessages((prev) => [...prev, { role: "assistant", content: `出错了：${msg}` }]);
+      setMessages([
+        ...nextHistory,
+        { role: "assistant", content: `出错了：${msg}` },
+      ]);
+      setInput(q);
     } finally {
       setLoading(false);
     }
@@ -224,30 +285,38 @@ export function BriefChatDrawer({
     ? `当前事件：${getItemHeadline(focusedItem).slice(0, 26)}...`
     : focusedDigest
       ? `当前板块：${CATEGORY_META[focusedDigest.category].label}`
-      : `全部 ${digests.length} 个板块今日简报`;
+      : digests.length
+        ? `全部 ${digests.length} 个板块今日简报`
+        : `本期前 ${Math.min(fallbackItems.length, 15)} 条收录`;
 
   return (
-    <div className="fixed inset-0 z-40 bg-black/60 flex justify-end">
+    <div className="h-full">
       <section
         aria-label="AI 问简报助手"
-        className="w-full max-w-md bg-[#1B201E] text-[#F3F1EA] h-full flex flex-col shadow-2xl border-l border-white/10"
+        className="w-full max-w-md bg-[var(--panel)] text-[var(--ink)] h-full overflow-y-auto flex flex-col shadow-2xl border-l border-[var(--line)]"
       >
-        <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+        <div className="px-4 py-3 border-b border-[var(--line)] flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <Bot className="w-4.5 h-4.5 text-[#79DFC0] shrink-0" aria-hidden="true" />
+            <Bot
+              className="w-4.5 h-4.5 text-[var(--key)] shrink-0"
+              aria-hidden="true"
+            />
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[#F3F1EA]">AI 问简报（多轮随身导师）</h2>
-              <p className="text-[11px] text-[#B7BDB8] truncate">{scopeLabel}</p>
+              <h2 className="text-sm font-bold text-[var(--ink)]">AI 助手</h2>
+              <p className="text-[11px] text-[var(--sub)] truncate">
+                {scopeLabel}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-1 shrink-0">
             {messages.length > 0 && (
               <button
                 type="button"
-                onClick={() => setMessages([])}
+                disabled={loading}
+                onClick={() => remember([])}
                 title="清空对话"
                 aria-label="清空对话"
-                className="p-1.5 rounded-md text-[#B7BDB8] hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-md text-[var(--sub)] hover:bg-white/10 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -256,7 +325,7 @@ export function BriefChatDrawer({
               type="button"
               onClick={() => setShowSettings((s) => !s)}
               aria-label="模型设置"
-              className="p-1.5 rounded-md text-[#B7BDB8] hover:bg-white/10 cursor-pointer"
+              className="p-1.5 rounded-md text-[var(--sub)] hover:bg-white/10 cursor-pointer"
             >
               <Settings className="w-4 h-4" />
             </button>
@@ -264,7 +333,7 @@ export function BriefChatDrawer({
               type="button"
               onClick={onClose}
               aria-label="关闭问答"
-              className="p-1.5 rounded-md text-[#B7BDB8] hover:bg-white/10 cursor-pointer"
+              className="p-1.5 rounded-md text-[var(--sub)] hover:bg-white/10 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -272,13 +341,15 @@ export function BriefChatDrawer({
         </div>
 
         {showSettings && (
-          <div className="p-4 bg-[#141716] border-b border-white/10 space-y-2.5 text-xs">
-            <p className="text-[11px] text-[#B7BDB8]">
-              密钥仅保存在你自己的浏览器本地（localStorage），绝不上传服务器。
+          <div className="p-4 bg-[var(--bg)] border-b border-[var(--line)] space-y-2.5 text-xs">
+            <p className="text-[11px] text-[var(--sub)]">
+              密钥仅在本标签页会话中保存。发送问题时，所选模型服务会收到请求凭证、问题和当前阅读内容。
             </p>
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1">
-                <span className="text-[#B7BDB8] font-medium">模型提供方</span>
+                <span className="text-[var(--sub)] font-medium">
+                  模型提供方
+                </span>
                 <select
                   value={config.provider}
                   onChange={(e) => {
@@ -290,56 +361,86 @@ export function BriefChatDrawer({
                           ? "qwen2.5"
                           : "gpt-4o-mini";
                     const defaultBase =
-                      p === "ollama" ? "http://localhost:11434" : "https://api.openai.com/v1";
-                    saveConfig({ ...config, provider: p, model: defaultModel, baseUrl: defaultBase });
+                      p === "ollama"
+                        ? "http://localhost:11434"
+                        : "https://api.openai.com/v1";
+                    saveConfig({
+                      ...config,
+                      apiKey: "",
+                      provider: p,
+                      model: defaultModel,
+                      baseUrl: defaultBase,
+                    });
                   }}
-                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA]"
+                  className="w-full px-2 py-1.5 border border-[var(--line)] rounded bg-[var(--panel)] text-[var(--ink)]"
                 >
                   <option value="gemini">Google Gemini</option>
-                  <option value="openai">OpenAI 兼容 (DeepSeek/OpenRouter)</option>
+                  <option value="openai">
+                    OpenAI 兼容 (DeepSeek/OpenRouter)
+                  </option>
                   <option value="ollama">本地 Ollama (免 Key)</option>
                 </select>
               </label>
               <label className="space-y-1">
-                <span className="text-[#B7BDB8] font-medium">模型名</span>
+                <span className="text-[var(--sub)] font-medium">模型名</span>
                 <input
                   type="text"
                   value={config.model}
-                  onChange={(e) => saveConfig({ ...config, model: e.target.value })}
-                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA] font-mono"
+                  onChange={(e) =>
+                    saveConfig({ ...config, model: e.target.value })
+                  }
+                  className="w-full px-2 py-1.5 border border-[var(--line)] rounded bg-[var(--panel)] text-[var(--ink)] font-mono"
                 />
               </label>
             </div>
             {config.provider !== "gemini" && (
               <label className="block space-y-1">
-                <span className="text-[#B7BDB8] font-medium">API Base URL</span>
+                <span className="text-[var(--sub)] font-medium">
+                  API Base URL
+                </span>
                 <input
                   type="text"
                   value={config.baseUrl}
-                  onChange={(e) => saveConfig({ ...config, baseUrl: e.target.value })}
-                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA] font-mono"
+                  onChange={(e) =>
+                    saveConfig({
+                      ...config,
+                      apiKey: "",
+                      baseUrl: e.target.value,
+                    })
+                  }
+                  className="w-full px-2 py-1.5 border border-[var(--line)] rounded bg-[var(--panel)] text-[var(--ink)] font-mono"
                 />
               </label>
             )}
             {config.provider !== "ollama" && (
               <label className="block space-y-1">
-                <span className="text-[#B7BDB8] font-medium">你的 API Key</span>
+                <span className="text-[var(--sub)] font-medium">
+                  你的 API Key
+                </span>
                 <input
                   type="password"
                   value={config.apiKey}
                   placeholder="粘贴你的 API Key..."
-                  onChange={(e) => saveConfig({ ...config, apiKey: e.target.value })}
-                  className="w-full px-2 py-1.5 border border-white/15 rounded bg-[#1B201E] text-[#F3F1EA] font-mono"
+                  onChange={(e) =>
+                    saveConfig({ ...config, apiKey: e.target.value })
+                  }
+                  className="w-full px-2 py-1.5 border border-[var(--line)] rounded bg-[var(--panel)] text-[var(--ink)] font-mono"
                 />
               </label>
             )}
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
+        <div
+          ref={timeline}
+          aria-live="polite"
+          className="flex-1 min-h-32 overflow-y-auto p-4 space-y-3 text-sm"
+        >
           {messages.length === 0 && (
             <div className="space-y-2">
-              <p className="text-xs text-[#B7BDB8]">支持连续多轮追问！你可以点击下面问题或自由提问：</p>
+              <p className="text-xs text-[var(--sub)]">
+                支持连续多轮追问！你可以点击下面问题或自由提问：
+              </p>
               {[
                 "用大白话给我讲讲这件事的前因后果",
                 "这和学生学习、项目或实习有什么关系？",
@@ -349,7 +450,7 @@ export function BriefChatDrawer({
                   key={q}
                   type="button"
                   onClick={() => handleSend(q)}
-                  className="block w-full text-left px-3 py-2 text-xs rounded-lg border border-white/10 bg-[#141716] hover:border-[#79DFC0]/50 text-[#F3F1EA] cursor-pointer transition-colors"
+                  className="block w-full text-left px-3 py-2 text-xs rounded-lg border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--key)]/50 text-[var(--ink)] cursor-pointer transition-colors"
                 >
                   {q}
                 </button>
@@ -362,15 +463,35 @@ export function BriefChatDrawer({
               key={idx}
               className={`p-3 rounded-xl text-xs leading-relaxed whitespace-pre-wrap ${
                 m.role === "user"
-                  ? "bg-[#79DFC0] text-[#141716] font-medium ml-8"
-                  : "bg-[#141716] text-[#F3F1EA] border border-white/10 mr-6"
+                  ? "bg-[var(--key)] text-[var(--button)] font-medium ml-8"
+                  : "bg-[var(--bg)] text-[var(--ink)] border border-[var(--line)] mr-6"
               }`}
             >
-              {m.content}
+              {m.role === "assistant"
+                ? m.content
+                    .split(/(https?:\/\/[^\s)）<>，。]+)/g)
+                    .map((part, i) =>
+                      i % 2 ? (
+                        <a
+                          className="underline break-all"
+                          key={i}
+                          href={part}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {part}
+                        </a>
+                      ) : (
+                        part
+                      ),
+                    )
+                : m.content}
             </div>
           ))}
 
-          {loading && <p className="text-xs text-[#B7BDB8]">正在思考中...</p>}
+          {loading && (
+            <p className="text-xs text-[var(--sub)]">正在思考中...</p>
+          )}
         </div>
 
         <form
@@ -378,20 +499,21 @@ export function BriefChatDrawer({
             e.preventDefault();
             handleSend();
           }}
-          className="p-3 border-t border-white/10 flex gap-2"
+          className="p-3 border-t border-[var(--line)] flex gap-2"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            disabled={loading}
             placeholder="针对当前内容提问或连续追问..."
-            className="flex-1 px-3 py-2 text-sm border border-white/15 rounded-lg bg-[#141716] text-[#F3F1EA] placeholder-[#B7BDB8]/60 focus:outline-none focus:ring-2 focus:ring-[#79DFC0]"
+            className="flex-1 px-3 py-2 text-sm border border-[var(--line)] rounded-lg bg-[var(--bg)] text-[var(--ink)] placeholder-[var(--sub)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--key)]"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
             aria-label="发送问题"
-            className="px-3.5 py-2 rounded-lg bg-[#79DFC0] text-[#141716] font-semibold hover:opacity-90 disabled:opacity-40 cursor-pointer"
+            className="px-3.5 py-2 rounded-lg bg-[var(--key)] text-[var(--button)] font-semibold hover:opacity-90 disabled:opacity-40 cursor-pointer"
           >
             <Send className="w-4 h-4" />
           </button>
