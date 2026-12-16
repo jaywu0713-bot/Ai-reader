@@ -8,6 +8,7 @@ import base64
 import os
 import re
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 import httpx
 from bs4 import BeautifulSoup
@@ -18,7 +19,13 @@ from ai_radar.models import CredibilityTier, RawItem, SourceCategory
 
 GMAIL_API_BASE = "https://gmail.googleapis.com/gmail/v1/users/me"
 GMAIL_TOKEN_URI = "https://oauth2.googleapis.com/token"
-_JOB_LINK_HINTS = ("linkedin.com/jobs", "indeed.com/", "joinhandshake.com/", "greenhouse.io")
+_JOB_LINK_HINTS = (
+    "linkedin.com/jobs",
+    "linkedin.com/comm/jobs",
+    "indeed.com/",
+    "joinhandshake.com/",
+    "greenhouse.io",
+)
 
 
 def _decode_base64url(data: str) -> str:
@@ -88,6 +95,7 @@ def parse_job_alert_email(
                     category=SourceCategory.JOBS,
                     credibility_tier=CredibilityTier.AGGREGATOR,
                     title=subject[:200] or "Job Alert",
+                    raw_metadata={"title_from_subject": True},
                     url=href,
                     summary=f"From email alert: {subject} ({sender})",
                 )
@@ -165,3 +173,33 @@ def fetch_gmail_job_alerts(
 
     with httpx.Client(timeout=15.0) as managed_client:
         return _run(managed_client)
+
+
+def career_links(items: list[RawItem]) -> list[dict[str, str]]:
+    """Only pass canonical posting URLs and anchor titles to the private career view."""
+    links: dict[str, dict[str, str]] = {}
+    for item in items:
+        try:
+            u = urlsplit(str(item.url))
+            host = u.hostname or ""
+            if u.scheme != "https" or u.username or u.password or u.port:
+                continue
+        except ValueError:
+            continue
+        if re.fullmatch(r"(?:[a-z0-9-]+\.)*linkedin\.com", host):
+            match = re.fullmatch(r"/(?:comm/)?jobs/view/(?:[^/]*-)?(\d+)/?", u.path)
+            job_id = match[1] if match else parse_qs(u.query).get("currentJobId", [""])[0]
+            if not u.path.startswith(("/jobs/", "/comm/jobs/")) or not job_id.isdecimal():
+                continue
+            url = f"https://www.linkedin.com/jobs/view/{job_id}/"
+        elif re.fullmatch(r"(?:[a-z0-9-]+\.)*joinhandshake\.com", host) and re.fullmatch(
+            r"/(?:(?:stu/|public/)?jobs|job-search)/\d+/?", u.path
+        ):
+            url = f"https://{host}{u.path}"
+        else:
+            continue
+        links[url] = {
+            "url": url,
+            "title": "" if item.raw_metadata.get("title_from_subject") else item.title,
+        }
+    return list(links.values())

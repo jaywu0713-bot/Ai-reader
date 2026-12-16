@@ -155,3 +155,29 @@ def test_new_graduate_and_internship_variants() -> None:
         )
     )
     assert all(m.eligible and m.matched_roles for m in matches)
+
+
+def test_private_career_export_excludes_email_content_and_tracking(tmp_path, monkeypatch):
+    import json
+
+    from ai_radar import cli
+
+    body = """
+    <a href="https://www.linkedin.com/comm/jobs/view/123?tracking=private">ML Intern</a>
+    <a href="https://uci.joinhandshake.com/stu/jobs/987?token=secret">AI Engineer</a>
+    <a href="https://evil.example/linkedin.com/jobs/view/17">Lookalike</a>
+    """
+    rows = parse_job_alert_email("Private subject", "private@localhost", body)
+    rows += parse_job_alert_email(
+        "Private subject", "private@localhost", "https://linkedin.com/jobs/view/567"
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cli, "fetch_gmail_job_alerts", lambda max_messages: rows)
+    assert cli.main(["jobs-gmail", "--career-json"]) == 0
+    output = tmp_path / "data/private-career.json"
+    assert json.loads(output.read_text()) == [
+        {"url": "https://www.linkedin.com/jobs/view/123/", "title": "ML Intern"},
+        {"url": "https://uci.joinhandshake.com/stu/jobs/987", "title": "AI Engineer"},
+        {"url": "https://www.linkedin.com/jobs/view/567/", "title": ""},
+    ]
+    assert list(tmp_path.rglob("*.*")) == [output]

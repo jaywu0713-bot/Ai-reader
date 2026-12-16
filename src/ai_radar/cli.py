@@ -104,6 +104,9 @@ def build_parser() -> argparse.ArgumentParser:
     jmt.add_argument("--all", action="store_true", help="Include senior/far-location jobs")
 
     jgm = sub.add_parser("jobs-gmail", help="Fetch and ingest job alerts via Gmail API")
+    jgm.add_argument(
+        "--career-json", action="store_true", help="Write private job links instead of ingesting"
+    )
     jgm.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
     jgm.add_argument("--limit", type=int, default=10, help="Max alert emails to parse")
 
@@ -283,6 +286,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "jobs-gmail":
         raw_jobs = fetch_gmail_job_alerts(max_messages=args.limit)
+        if args.career_json:
+            from ai_radar.jobs.gmail_alerts import career_links
+
+            links = career_links(raw_jobs)
+            target = Path("data/private-career.json")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(links, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"Exported {len(links)} job links to {target}")
+            return 0
         deduped = deduplicate_items(clean_items(raw_jobs))
         with SQLiteStorage(args.db) as store:
             inserted, updated = store.upsert_items(deduped)

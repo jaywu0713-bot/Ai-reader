@@ -1,0 +1,326 @@
+.skillToggle {
+  display: none;
+}
+.jobLine,
+.jobSide h3,
+.board h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.jobTabs {
+  border-bottom: 1px solid var(--line);
+  justify-content: flex-start;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+.jobTabs button {
+  padding: 0 0 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--sub);
+}
+.jobTabs button[aria-pressed="true"] {
+  border-color: var(--key);
+}
+.jobTabs small,
+.board h3 span {
+  font: 13px monospace;
+  background: var(--paper);
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.jobSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 30px;
+}
+.career .filters label {
+  flex: 1 1 220px;
+  position: relative;
+}
+.career .filters label svg {
+  position: absolute;
+  left: 12px;
+  color: var(--faint);
+}
+.career .filters label input {
+  padding-left: 38px;
+  min-width: 0;
+}
+.refiners,
+.guidance {
+  justify-content: flex-start;
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 20px;
+}
+.refiners span {
+  margin-left: auto;
+}
+.refiners button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.position,
+.board section,
+.board article {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--panel);
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.position {
+  display: grid;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.position > .jobLine:first-child,
+.jobSide a,
+.jobDialog a,
+.overlap strong,
+.board small {
+  color: var(--key);
+}
+.position h3 {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.career a svg,
+.jobDialog a svg {
+  display: inline;
+}
+.career button:hover,
+.career summary:hover {
+  color: var(--key);
+}
+.career .primary:hover {
+  color: var(--button);
+}
+.overlap {
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 9px;
+  font-size: 13px;
+}
+.operations {
+  justify-content: flex-start;
+  margin-top: 6px;
+  gap: 18px;
+}
+.operations select {
+  margin-right: auto;
+  color: var(--key);
+}
+.career summary {
+  cursor: pointer;
+}
+.position details p {
+  white-space: pre-wrap;
+  margin: 12px 0;
+}
+.jobSide p,
+.jobSide small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--faint);
+  margin: 10px 0;
+}
+.jobSide a {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+.pills button,
+.career .operations select,
+.board select {
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--bg);
+}
+.pills button[aria-pressed="true"] {
+  border-color: var(--key);
+  background: color-mix(in srgb, var(--key) 12%, transparent);
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.board section {
+  padding: 14px;
+}
+.board h3 {
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.board h3:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--key);
+  border-radius: 50%;
+}
+.board section:nth-child(1) h3:before {
+  background: #8da1a7;
+}
+.board section:nth-child(2) h3:before {
+  background: #7cbbff;
+}
+.board section:nth-child(3) h3:before {
+  background: #ba9bff;
+}
+.board h3 span {
+  margin-left: auto;
+}
+.board article {
+  display: grid;
+  gap: 10px;
+  cursor: grab;
+  background: var(--bg);
+  padding: 14px;
+  margin: 10px 0;
+}
+.board article a {
+  font-weight: 600;
+}
+.vacant {
+  padding: 32px 0;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--faint);
+  text-align: center;
+  font-size: 13px;
+}
+.late {
+  color: #e78e58;
+}
+.light .late {
+  color: #a53617;
+}
+.jobDialog form {
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.jobDialog h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.jobDialog fieldset,
+.jobDialog label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.jobDialog fieldset {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.jobDialog input,
+.jobDialog textarea,
+.jobDialog select {
+  width: 100%;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.jobDialog input[type="file"]::file-selector-button {
+  color: var(--key);
+  margin-right: 12px;
+  cursor: pointer;
+}
+.jobFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 940px) {
+  .jobSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jobSide {
+    grid-row: 1;
+  }
+  .jobSide .box:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+  }
+  .jobSide .box:last-child :is(h3, p) {
+    display: none;
+  }
+  .jobSide a {
+    margin: 0;
+    font-size: 13px;
+  }
+  .pills[data-expanded="false"] button:nth-child(n + 9)[aria-pressed="false"] {
+    display: none;
+  }
+  .skillToggle {
+    display: inline-flex;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--key);
+  }
+  .career .filters select {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  .jobTabs {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .jobTabs button {
+    gap: 4px;
+  }
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .position,
+  .jobDialog form {
+    padding: 14px;
+  }
+  .board h3 {
+    margin-bottom: 8px;
+  }
+  .vacant {
+    padding: 12px;
+  }
+  .jobDialog form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jobDialog input {
+    min-width: 0;
+  }
+  .career .filters label {
+    flex-basis: 100%;
+  }
+}

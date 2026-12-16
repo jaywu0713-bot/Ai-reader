@@ -12,6 +12,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (active) {
         titleEl.value = active.title || "";
         urlEl.value = active.url || "";
+        if (
+          /^https:\/\/(?:[a-z0-9-]+\.)*(?:linkedin\.com|joinhandshake\.com)\//i.test(
+            urlEl.value,
+          )
+        ) {
+          categoryEl.value = "jobs";
+          summaryEl.placeholder = "粘贴岗位技能要求，供职业中心匹配";
+        }
       }
     });
   }
@@ -27,13 +35,18 @@ document.addEventListener("DOMContentLoaded", () => {
         summary: summaryEl.value.trim(),
       },
     ];
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
     const downloadUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = downloadUrl;
     link.download = `ai-radar-bookmark-${Date.now()}.json`;
     link.click();
     URL.revokeObjectURL(downloadUrl);
-    statusEl.textContent = "已导出！运行 ai-radar import-json <文件> 即可入库。";
+    statusEl.textContent =
+      categoryEl.value === "jobs"
+        ? "在 AI Radar 职业中心选择导入岗位并打开 JSON 文件。"
+        : "已导出！运行 ai-radar import-json <文件> 即可入库。";
   });
 });
