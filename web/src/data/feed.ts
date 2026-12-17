@@ -86,8 +86,10 @@ export function modelUpdates(items: RadarItem[], generated: string) {
     if (!(age >= 0 && age <= 30 * 86400000)) continue;
     const official = item.source_id === "deepseek-news";
     const vendor = official ? "deepseek-ai" : item.title.split("/")[0].toLowerCase();
-    if (!official && !item.source_id.startsWith("hf-") &&
-        !(item.source_id === "huggingface-models" && ["deepseek-ai","qwen","zai-org","moonshotai","minimaxai"].includes(vendor))) continue;
+    if (!official && !(
+      ["deepseek-ai", "qwen", "zai-org", "moonshotai", "minimaxai"].includes(vendor) &&
+      (item.source_id === "huggingface-models" || item.source_id === "hf-" + vendor)
+    )) continue;
     if (!latest.has(vendor)) latest.set(vendor,item);
   }
   return [...latest.values()];
