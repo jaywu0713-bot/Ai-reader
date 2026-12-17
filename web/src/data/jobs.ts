@@ -118,7 +118,7 @@ export function posting(url: string) {
   }
 }
 export function levelFrom(title: string) {
-  if (/\b(intern(ship)?|co-op)\b|实习/i.test(title)) return "实习";
+  if (/\b(intern(ship)?s?|co-op)\b|实习/i.test(title)) return "实习";
   if (/\b(new grad(uate)?|entry[ -]level|junior)\b|校招/i.test(title))
     return "校招 / 初级";
   if (/\b(sr|senior|principal|staff|lead|director)\b/i.test(title))
@@ -211,17 +211,28 @@ export function inRegion(job: Job, region: string) {
   if (region === "远程") return job.mode === "远程";
   if (region === "Irvine") return /\birvine\b|尔湾/i.test(job.city);
   if (region === "大洛杉矶")
-    return /\b(los angeles|LA|pasadena|santa monica|culver city|burbank|long beach|glendale|torrance|anaheim|orange county|irvine|santa ana|pomona|costa mesa|riverside)\b|洛杉矶|尔湾/i.test(
-      job.city,
-    );
+    return job.city
+      .split(/[;|/]|\s+or\s+/i)
+      .some(
+        (city) =>
+          /\b(los angeles|baldwin park|el monte|pasadena|alhambra|arcadia|covina|west covina|monterey park|city of industry|burbank|glendale|santa monica|culver city|el segundo|torrance|long beach|irvine|orange county|costa mesa|newport beach|tustin|santa ana|anaheim|fullerton|hawthorne|playa vista|pomona|woodland hills|west hollywood|carson|lake forest|huntington beach|redondo beach|manhattan beach|marina del rey|inglewood|santa clarita|buena park|garden grove|seal beach|chatsworth|northridge)\b|^\s*LA(?:,\s*CA)?$|洛杉矶|尔湾/i.test(
+            city,
+          ) &&
+          !/,\s*(?!(?:CA|US|California)\b)(?:[A-Z]{2}|Texas|Arizona|Florida|New York|Illinois)\b/i.test(
+            city,
+          ),
+      );
   return true;
 }
 export function fits(job: Job) {
   return (
     !expired(job) &&
-    (job.eligible ??
-      (job.level !== "资深" &&
-        (inRegion(job, "大洛杉矶") || inRegion(job, "远程"))))
+    job.level === "实习" &&
+    job.mode !== "远程" &&
+    !/\b(remote|sr|senior|staff|lead|principal|director|intern(ship)? (program )?manager)\b|远程/i.test(
+      job.title + " " + job.city,
+    ) &&
+    inRegion(job, "大洛杉矶")
   );
 }
 

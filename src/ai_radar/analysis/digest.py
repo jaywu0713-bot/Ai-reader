@@ -226,8 +226,13 @@ def generate_module_digests(
                 continue
 
             if category == SourceCategory.JOBS:
+                postings = [
+                    item for item in fresh_pool if score_job_item(item, job_profile).eligible
+                ]
+                if not postings:
+                    continue
                 ranked = sorted(
-                    fresh_pool,
+                    postings,
                     key=lambda item: score_job_item(item, job_profile).match_score,
                     reverse=True,
                 )

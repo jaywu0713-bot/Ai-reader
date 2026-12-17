@@ -52,6 +52,28 @@ def matching_keywords(text: str, keywords: list[str]) -> list[str]:
     ]
 
 
+def is_local_internship(title: str, location: str, profile: JobProfile) -> bool:
+    if not re.search(r"\b(intern(ship)?s?|co-op)\b|实习", title, re.I):
+        return False
+    if re.search(
+        r"\b(sr|senior|staff|lead|principal|director|intern(ship)? (program )?manager)\b",
+        title,
+        re.I,
+    ):
+        return False
+    if re.search(r"\bremote\b", location + " " + title, re.I):
+        return False
+    return any(
+        matching_keywords(city, profile.target_locations)
+        and not re.search(
+            r",\s*(?!(?:CA|US|California)\b)(?:[A-Z]{2}|Texas|Arizona|Florida|New York|Illinois)\b",
+            city,
+            re.I,
+        )
+        for city in re.split(r"[;|/]|\s+or\s+", location)
+    )
+
+
 def score_job_item(item: ProcessedItem, profile: JobProfile) -> JobMatchResult:
     """Score a job/internship item locally against target roles, locations, and level."""
     if item.source_id == "uci-urop":
@@ -97,8 +119,8 @@ def score_job_item(item: ProcessedItem, profile: JobProfile) -> JobMatchResult:
         level_fit = "neutral"
 
     clamped = max(0, min(100, score))
-    eligible = (
-        level_fit == "entry_or_intern" and location_fit == "local_or_remote" and clamped >= 50
+    eligible = is_local_internship(
+        item.title, item.raw_metadata.get("location") or item.summary, profile
     )
     return JobMatchResult(
         item_id=item.id,

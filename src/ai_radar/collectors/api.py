@@ -7,7 +7,12 @@ from typing import Any
 import httpx
 
 from ai_radar.collectors.base import BaseCollector
-from ai_radar.jobs.matcher import JobProfile, load_job_profile, matching_keywords
+from ai_radar.jobs.matcher import (
+    JobProfile,
+    is_local_internship,
+    load_job_profile,
+    matching_keywords,
+)
 from ai_radar.models import RawItem, SourceDefinition
 
 
@@ -22,17 +27,8 @@ def _parse_iso_datetime(value: str | None) -> datetime | None:
 
 
 def _greenhouse_priority(job: dict[str, Any], profile: JobProfile) -> tuple[int, str]:
-    """Give valid nearby early-career listings priority before the per-source cutoff."""
     title = (job.get("title") or "").lower()
-    location = (job.get("location") or {}).get("name") or title
-    score = 0
-    if matching_keywords(title, profile.entry_level_keywords):
-        score += 50
-    if matching_keywords(location, profile.target_locations):
-        score += 30
-    if matching_keywords(title, profile.senior_penalty_keywords):
-        score -= 40
-    return (-score, title)
+    return (-len(matching_keywords(title, profile.target_roles)), title)
 
 
 def _adapt_greenhouse(
@@ -43,7 +39,14 @@ def _adapt_greenhouse(
 ) -> list[RawItem]:
     data = collector.fetch(client, str(source.url)).json()
     profile = load_job_profile()
-    jobs = sorted(data.get("jobs", []), key=lambda job: _greenhouse_priority(job, profile))
+    local = (
+        job
+        for job in data.get("jobs", [])
+        if is_local_internship(
+            job.get("title") or "", (job.get("location") or {}).get("name") or "", profile
+        )
+    )
+    jobs = sorted(local, key=lambda job: _greenhouse_priority(job, profile))
     items: list[RawItem] = []
     for job in jobs:
         if len(items) >= limit:

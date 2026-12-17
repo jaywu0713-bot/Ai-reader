@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   archiveResults,
+  modelUpdates,
   categoryFeed,
   indexFeed,
   isJobResource,
@@ -82,4 +83,12 @@ test("daily snapshot allows schedule jitter but flags missed updates and invalid
   assert.equal(isStale("2026-12-11T14:00:00Z", now), false);
   assert.equal(isStale("2026-12-10T15:17:00Z", now), true);
   assert.equal(isStale("bad", now), true);
+});
+
+test("model updates and search tolerate version separators", () => {
+  const release = item("DeepSeek-V4.1-Flash-1214 更新", "company", "deepseek-news");
+  const repo = item("deepseek-ai/DeepSeek-V4.1-Flash-1214", "opensource", "hf-deepseek-ai", {published_at:"2026-12-10T00:00:00Z"});
+  assert.deepEqual(modelUpdates([repo, release], "2026-12-17"), [release]);
+  assert.deepEqual(modelUpdates([release], "2027-02-01"), []);
+  assert.deepEqual(archiveResults([release, repo, item("DeepSeek-V4.1-1017")], "deepseek v4.1 1214", "all", "recent"), [release,repo]);
 });

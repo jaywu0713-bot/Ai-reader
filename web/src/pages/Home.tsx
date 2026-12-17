@@ -15,10 +15,14 @@ import {
 } from "../config/categories";
 import { Artwork, tint } from "../components/Artwork";
 import { Rows, Save, Tile, useRadar } from "./shared";
-import { recommendations } from "../data/feed";
+import { recommendations, modelUpdates } from "../data/feed";
 export function Home() {
   const { data, briefs, items, light, open, ask } = useRadar();
   const ranked = useMemo(() => recommendations(items), [items]);
+  const updates = useMemo(
+    () => modelUpdates(items, data.generated_at),
+    [items, data.generated_at],
+  );
   const slides = [...briefs];
   for (const item of ranked)
     if (!slides.some((s) => s.category === item.category)) slides.push(item);
@@ -83,6 +87,27 @@ export function Home() {
           </div>
         )}
       </section>
+      {updates.length > 0 && (
+        <section aria-label="模型动态">
+          <div className="strip">
+            <h2>模型动态</h2>
+            <span className="counts">近 30 天 · 各团队最新一条</span>
+          </div>
+          <div className="modelUpdates">
+            {updates.map((item) => (
+              <button key={item.id} onClick={() => open(item)}>
+                <span>
+                  {item.published_at?.slice(5, 10)} ·{" "}
+                  {item.source_id === "deepseek-news"
+                    ? "官方公告"
+                    : "Hugging Face 新仓库"}
+                </span>
+                <strong>{item.title}</strong>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       {slides.length > 1 && (
         <>
           <div className="strip">

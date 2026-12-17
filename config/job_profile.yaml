@@ -28,8 +28,24 @@ target_locations:
   - santa ana
   - anaheim
   - fullerton
-  - southern california
-  - socal
+  - hawthorne
+  - playa vista
+  - pomona
+  - woodland hills
+  - west hollywood
+  - carson
+  - lake forest
+  - huntington beach
+  - redondo beach
+  - manhattan beach
+  - marina del rey
+  - inglewood
+  - santa clarita
+  - buena park
+  - garden grove
+  - seal beach
+  - chatsworth
+  - northridge
 
 far_location_keywords:
   - remote
@@ -60,6 +76,9 @@ target_roles:
   - ai agent
   - automation
   - data analyst
+  - software intern
+  - data engineering
+  - data science
   - data engineer
   - research assistant
   - urop

@@ -154,7 +154,7 @@ def test_new_graduate_and_internship_variants() -> None:
             ]
         )
     )
-    assert all(m.eligible and m.matched_roles for m in matches)
+    assert {m.title for m in matches if m.eligible} == {"Software Engineering Internships"}
 
 
 def test_private_career_export_excludes_email_content_and_tracking(tmp_path, monkeypatch):
@@ -181,3 +181,13 @@ def test_private_career_export_excludes_email_content_and_tracking(tmp_path, mon
         {"url": "https://www.linkedin.com/jobs/view/567/", "title": ""},
     ]
     assert list(tmp_path.rglob("*.*")) == [output]
+
+
+def test_local_internship_excludes_homonyms_and_unrelated_levels():
+    jobs = [
+        _job("Software Intern", "Pasadena, TX"),
+        _job("Intern Program Manager", "Los Angeles, USA"),
+        _job("Remote Intern", "Irvine, CA"),
+        _job("Data Co-op", "Seattle, WA; Long Beach, CA"),
+    ]
+    assert [m.title for m in match_jobs(clean_items(jobs)) if m.eligible] == ["Data Co-op"]

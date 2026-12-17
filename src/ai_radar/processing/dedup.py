@@ -59,7 +59,12 @@ def deduplicate_items(
             _merge_sources(existing, item)
             continue
 
-        if item.category == SourceCategory.JOBS:
+        # Similar version names often identify different releases.
+        if (
+            item.category == SourceCategory.JOBS
+            or item.source_id == "deepseek-news"
+            or item.canonical_url.startswith("https://huggingface.co/")
+        ):
             by_url[item.canonical_url] = item
             unique_items.append(item)
             continue

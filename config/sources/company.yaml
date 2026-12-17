@@ -54,3 +54,14 @@ sources:
     language: en
     fetch_frequency: 4h
     status: verified
+
+  - id: deepseek-news
+    name: DeepSeek 更新日志
+    category: company
+    source_type: web_extract
+    url: https://api-docs.deepseek.com/zh-cn/updates/
+    homepage: https://api-docs.deepseek.com/zh-cn/
+    credibility_tier: official
+    language: zh
+    fetch_frequency: 6h
+    status: verified

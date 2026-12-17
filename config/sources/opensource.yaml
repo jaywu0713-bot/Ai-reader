@@ -32,3 +32,58 @@ sources:
     language: en
     fetch_frequency: 6h
     status: verified
+
+  - id: hf-deepseek-ai
+    name: deepseek-ai Models
+    category: opensource
+    source_type: official_api
+    url: https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=5
+    homepage: https://huggingface.co/deepseek-ai
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: hf-qwen
+    name: Qwen Models
+    category: opensource
+    source_type: official_api
+    url: https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=5
+    homepage: https://huggingface.co/Qwen
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: hf-zai-org
+    name: zai-org Models
+    category: opensource
+    source_type: official_api
+    url: https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=5
+    homepage: https://huggingface.co/zai-org
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: hf-moonshotai
+    name: moonshotai Models
+    category: opensource
+    source_type: official_api
+    url: https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=5
+    homepage: https://huggingface.co/moonshotai
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: hf-minimaxai
+    name: MiniMaxAI Models
+    category: opensource
+    source_type: official_api
+    url: https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=5
+    homepage: https://huggingface.co/MiniMaxAI
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified

@@ -255,3 +255,27 @@ def test_runner_isolates_source_failures() -> None:
     assert items[0].source_id == "good"
     status_by_id = {h.source_id: h.status for h in health}
     assert status_by_id == {"bad": "error", "disabled": "skipped", "good": "ok"}
+
+
+def test_deepseek_announcements_survive_url_cleanup():
+    from datetime import UTC, datetime, timedelta
+
+    from ai_radar.processing import clean_items, deduplicate_items
+
+    today = datetime.now(UTC)
+    earlier = today - timedelta(days=2)
+    url = "https://api-docs.deepseek.com/zh-cn/updates/"
+    html = f"""
+    <aside><a href="/zh-cn/news/news{today:%y%m%d}/">More</a></aside>
+    <article>
+    <h2>{today:%Y-%m-%d}</h2><h3>DeepSeek-V4.1-Flash-1214</h3><p>New</p>
+    <h2>{earlier:%Y-%m-%d}</h2><h3>DeepSeek-V4.1-Flash-1017</h3><p>Old</p>
+    </article>"""
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, text=html))
+    ) as client:
+        raw = WebExtractCollector(request_delay=0).collect(
+            _src("deepseek-news", SourceType.WEB_EXTRACT, url), client
+        )
+    assert raw[0].url.endswith(f"/news/news{today:%y%m%d}/")
+    assert len(deduplicate_items(clean_items(raw))) == 2

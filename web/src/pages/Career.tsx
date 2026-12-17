@@ -34,7 +34,7 @@ export function Career() {
     [query, search] = useState(""),
     [region, locate] = useState(""),
     [source, filter] = useState("");
-  const [eligible, limit] = useState(false),
+  const [eligible, limit] = useState(true),
     [active, hide] = useState(false),
     [edit, dialog] = useState<Job | null | undefined>(),
     [drag, grab] = useState("");
@@ -90,7 +90,7 @@ export function Career() {
     search("");
     locate("");
     filter("");
-    limit(false);
+    limit(true);
     hide(false);
   }
   const visible = all
@@ -112,7 +112,7 @@ export function Career() {
         (b.percent ?? -1) - (a.percent ?? -1),
     );
   const tabs = [
-    ["岗位库", all.length],
+    ["岗位库", visible.length],
     ["投递看板", tracked.length],
     ["科研资源", resources.length],
   ] as const;
@@ -237,7 +237,10 @@ export function Career() {
                 <select
                   aria-label="地区"
                   value={region}
-                  onChange={(e) => locate(e.target.value)}
+                  onChange={(e) => {
+                    locate(e.target.value);
+                    if (e.target.value === "远程") limit(false);
+                  }}
                 >
                   <option value="">全部地区</option>
                   {["大洛杉矶", "Irvine", "远程"].map((x) => (
@@ -258,10 +261,13 @@ export function Career() {
               <div className="jobLine refiners">
                 <button
                   aria-pressed={eligible}
-                  onClick={() => limit(!eligible)}
+                  onClick={() => {
+                    if (region === "远程") locate("");
+                    limit(!eligible);
+                  }}
                 >
                   <SlidersHorizontal size={15} />
-                  符合条件
+                  洛杉矶周边实习
                 </button>
                 <button aria-pressed={active} onClick={() => hide(!active)}>
                   隐藏已截止
@@ -355,7 +361,7 @@ export function Career() {
                 </div>
               )}
               <p className="muted">
-                按技能覆盖率排序。符合条件按地区和职级初筛，开放状态请以原帖为准。
+                按技能覆盖率排序。默认仅显示大洛杉矶和橙县实习。关闭筛选可查看其他导入记录，开放状态以原帖为准。
               </p>
             </section>
             <section className="jobSide">
@@ -407,12 +413,12 @@ export function Career() {
                     encodeURIComponent(
                       query.trim() || "Software Engineer Intern",
                     ) +
-                    "&location=Los%20Angeles%2C%20California"
+                    "&location=Los%20Angeles%2C%20California&f_E=1&distance=50"
                   }
                   target="_blank"
                   rel="noreferrer"
                 >
-                  LinkedIn · 洛杉矶 <ArrowUpRight size={16} />
+                  LinkedIn · 洛杉矶实习 <ArrowUpRight size={16} />
                 </a>
                 <p>
                   在平台打开岗位，复制原帖链接到「导入岗位」。仅存本机，可能需学校账号登录。
@@ -431,6 +437,7 @@ export function Career() {
             if (save(changes.map((j) => ({ ...j, eligible: undefined })))) {
               dialog(undefined);
               reset();
+              if (changes.some((j) => !fits(j))) limit(false);
               view("岗位库");
             } else alert("存储失败，请检查本地空间。");
           }}

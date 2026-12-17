@@ -63,12 +63,16 @@ test("bookmark title, skill boundaries, aliases and missing metadata", () => {
   );
 });
 test("Irvine, surrounding cities, deadline and remote fit", () => {
-  const j = { city: "Irvine, CA", deadline: today() };
+  const j = { city: "Irvine, CA", level: "实习", deadline: today() };
   assert(fits(j) && inRegion(j, "Irvine") && inRegion(j, "大洛杉矶"));
   assert.equal(inRegion({ city: "Pasadena" }, "Irvine"), false);
   assert(!expired(j));
   assert(!fits({ ...j, deadline: "2000-01-01" }));
-  assert(fits({ city: "", mode: "远程" }));
+  assert(!fits({ ...j, mode: "远程" }));
+  assert(!fits({ ...j, city: "Pasadena, TX" }));
+  assert(!fits({ ...j, city: "New Orleans, LA" }));
+  assert(!fits({ ...j, level: "校招 / 初级", eligible: true }));
+  assert(fits({ ...j, city: "Long Beach, California" }));
   assert(!fits({ ...j, level: "资深" }));
 });
 test("public feed stays separate from private edits", () => {

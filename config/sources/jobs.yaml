@@ -71,3 +71,58 @@ sources:
     enabled: false
     status: candidate
     notes: "Phase 7 Gmail API integration; no direct web scraping"
+
+  - id: greenhouse-riotgames
+    name: Riot Games Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/riotgames/jobs
+    homepage: https://job-boards.greenhouse.io/riotgames
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-rocketlab
+    name: Rocket Lab Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/rocketlab/jobs
+    homepage: https://job-boards.greenhouse.io/rocketlab
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-ziprecruiter
+    name: ZipRecruiter Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/ziprecruiter/jobs
+    homepage: https://job-boards.greenhouse.io/ziprecruiter
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-vast
+    name: Vast Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/vast/jobs
+    homepage: https://job-boards.greenhouse.io/vast
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-andurilindustries
+    name: Anduril Industries Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/andurilindustries/jobs
+    homepage: https://job-boards.greenhouse.io/andurilindustries
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified

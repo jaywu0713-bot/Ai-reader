@@ -78,23 +78,39 @@ export function recommendations(items: RadarItem[]): RadarItem[] {
   return [...picks, ...ranked.filter((item) => !picks.has(item))];
 }
 
+export function modelUpdates(items: RadarItem[], generated: string) {
+  const latest = new Map<string,RadarItem>();
+  const dates = Date.parse(generated);
+  for (const item of [...items].sort(newestFirst)) {
+    const age = dates - Date.parse(item.published_at ?? "");
+    if (!(age >= 0 && age <= 30 * 86400000)) continue;
+    const official = item.source_id === "deepseek-news";
+    const vendor = official ? "deepseek-ai" : item.title.split("/")[0].toLowerCase();
+    if (!official && !item.source_id.startsWith("hf-") &&
+        !(item.source_id === "huggingface-models" && ["deepseek-ai","qwen","zai-org","moonshotai","minimaxai"].includes(vendor))) continue;
+    if (!latest.has(vendor)) latest.set(vendor,item);
+  }
+  return [...latest.values()];
+}
+
 export function archiveResults(
   items: RadarItem[],
   query: string,
   tier: CredibilityTier | "all",
   sort: SortMode
 ): RadarItem[] {
-  const q = query.trim().toLowerCase();
+  const terms = query.toLowerCase().split(/[\s/_-]+/).filter(Boolean);
   const matches = items.filter((item) => {
     if (tier !== "all" && tier !== item.credibility_tier) return false;
-    if (!q) return true;
+    if (!terms.length) return true;
     const ai = item.analysis;
     const text = [
       item.title, item.summary, item.source_id, ai?.headline_zh, ai?.summary_zh,
       ai?.what_happened, ai?.topic, ...(ai?.entities ?? []), ...(ai?.tags ?? []),
       ...(item.related_sources ?? []).map((source) => source.source_id),
     ];
-    return text.join(" ").toLowerCase().includes(q);
+    const haystack = text.join(" ").toLowerCase();
+    return terms.every(term => haystack.includes(term));
   });
   return sort === "recent" ? matches.sort(newestFirst) : recommendations(matches);
 }

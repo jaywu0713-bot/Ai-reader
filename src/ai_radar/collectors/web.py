@@ -1,5 +1,7 @@
 """HTML web extraction collector using BeautifulSoup and Trafilatura."""
 
+import re
+from datetime import UTC, datetime, timedelta
 from urllib.parse import urljoin, urlsplit
 
 import httpx
@@ -54,6 +56,48 @@ def _urop_resources(source: SourceDefinition, soup: BeautifulSoup, limit: int) -
     return items
 
 
+def _deepseek_updates(source: SourceDefinition, soup: BeautifulSoup, limit: int) -> list[RawItem]:
+    items = []
+    for heading in soup.select("article h2"):
+        if len(items) >= limit:
+            break
+        date = re.search(r"\d{4}-\d{2}-\d{2}", heading.get_text())
+        if not date:
+            continue
+        published = datetime.fromisoformat(date[0]).replace(tzinfo=UTC)
+        if published < datetime.now(UTC) - timedelta(days=45):
+            continue
+        title = summary = ""
+        # Announcement links can be in the sidebar. Fragments alone disappear during cleanup.
+        path = re.compile(rf"^/(?:zh-cn/)?news/news{published:%y%m%d}/?$")
+        link = soup.find("a", href=path)
+        url = (
+            urljoin(str(source.url), link["href"])
+            if link
+            else f"{source.url}?date={date[0]}#{heading.get('id', date[0])}"
+        )
+        for node in heading.find_next_siblings():
+            if node.name == "h2":
+                break
+            if node.name == "h3" and not title:
+                title = node.get_text(strip=True).strip("\u200b")
+            if node.name == "p" and not summary:
+                summary = node.get_text(strip=True)
+        if title:
+            items.append(
+                RawItem(
+                    source_id=source.id,
+                    category=source.category,
+                    credibility_tier=source.credibility_tier,
+                    title=title,
+                    url=url,
+                    published_at=published,
+                    summary=summary[:400],
+                )
+            )
+    return items
+
+
 class WebExtractCollector(BaseCollector):
     """Extract clean article/page content from public HTML pages."""
 
@@ -71,6 +115,8 @@ class WebExtractCollector(BaseCollector):
         html = response.text
 
         soup = BeautifulSoup(html, "html.parser")
+        if source.id == "deepseek-news":
+            return _deepseek_updates(source, soup, limit)
         if source.id == "uci-urop":
             return _urop_resources(source, soup, limit)
 
