@@ -83,6 +83,9 @@ def export_snapshot(
             match.model_dump(
                 include={
                     "match_score",
+                    "focus",
+                    "location",
+                    "company",
                     "level_fit",
                     "location_fit",
                     "eligible",

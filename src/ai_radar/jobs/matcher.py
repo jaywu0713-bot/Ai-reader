@@ -7,12 +7,14 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field
 
+from ai_radar.jobs.focus import Focus
 from ai_radar.models import ProcessedItem
 
 DEFAULT_JOB_PROFILE_PATH = Path("config/job_profile.yaml")
 
 
 class JobProfile(BaseModel):
+    linkedin_postings: dict[str, str] = Field(default_factory=dict)
     target_locations: list[str] = Field(default_factory=list)
     far_location_keywords: list[str] = Field(default_factory=list)
     target_roles: list[str] = Field(default_factory=list)
@@ -22,6 +24,9 @@ class JobProfile(BaseModel):
 
 
 class JobMatchResult(BaseModel):
+    focus: Focus | None = None
+    company: str = ""
+    location: str = ""
     item_id: str
     title: str
     source_id: str
@@ -94,7 +99,7 @@ def score_job_item(item: ProcessedItem, profile: JobProfile) -> JobMatchResult:
     far_hits = matching_keywords(location_text, profile.far_location_keywords)
     skills = matching_keywords(text, profile.skill_keywords)
     entry_hits = matching_keywords(text, profile.entry_level_keywords)
-    senior_hits = matching_keywords(text, profile.senior_penalty_keywords)
+    senior_hits = matching_keywords(item.title, profile.senior_penalty_keywords)
 
     score = 25
     score += min(25, len(roles) * 15)
@@ -122,12 +127,18 @@ def score_job_item(item: ProcessedItem, profile: JobProfile) -> JobMatchResult:
     eligible = is_local_internship(
         item.title, item.raw_metadata.get("location") or item.summary, profile
     )
+    focus = (
+        Focus.model_validate(item.raw_metadata["focus"]) if item.raw_metadata.get("focus") else None
+    )
     return JobMatchResult(
+        focus=focus,
+        company=item.raw_metadata.get("company", ""),
+        location=item.raw_metadata.get("location", ""),
         item_id=item.id,
         title=item.title,
         source_id=item.source_id,
         url=item.canonical_url,
-        match_score=clamped,
+        match_score=focus.priority if focus and eligible else clamped,
         matched_roles=roles,
         matched_locations=locations,
         matched_skills=skills,

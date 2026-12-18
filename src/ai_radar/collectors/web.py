@@ -9,6 +9,7 @@ import trafilatura
 from bs4 import BeautifulSoup
 
 from ai_radar.collectors.base import BaseCollector
+from ai_radar.collectors.openings import handshake
 from ai_radar.models import RawItem, SourceDefinition
 
 # UROP's application directory links to program pages alongside general university
@@ -115,6 +116,8 @@ class WebExtractCollector(BaseCollector):
         html = response.text
 
         soup = BeautifulSoup(html, "html.parser")
+        if source.id.startswith("handshake-"):
+            return handshake(source, soup)[:limit]
         if source.id == "deepseek-news":
             return _deepseek_updates(source, soup, limit)
         if source.id == "uci-urop":

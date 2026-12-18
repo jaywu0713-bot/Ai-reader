@@ -191,3 +191,33 @@ def test_local_internship_excludes_homonyms_and_unrelated_levels():
         _job("Data Co-op", "Seattle, WA; Long Beach, CA"),
     ]
     assert [m.title for m in match_jobs(clean_items(jobs)) if m.eligible] == ["Data Co-op"]
+
+
+def test_ai_focus_requires_evidence_and_distinguishes_preferred_degrees():
+    from ai_radar.jobs.focus import classify
+
+    assert classify("AI Intern", ["Already completed a bachelor's degree"]).education == "unknown"
+    assert (
+        classify(
+            "AI Intern", ["Must have a bachelor's degree and be enrolled in a master's program"]
+        ).education
+        == "graduate"
+    )
+    assert classify("ML Intern (Masters/PhD)", []).education == "graduate"
+    assert (
+        classify(
+            "Business Operations Engineer Intern",
+            ["Our platform is powered by AI to improve accuracy."],
+        ).track
+        == "other"
+    )
+    focus = classify(
+        "Data Engineer Intern",
+        [
+            "Build machine learning pipelines",
+            "Pursuing a bachelor's degree",
+            "Preferred qualifications",
+            "Pursuing a PhD",
+        ],
+    )
+    assert focus.education == "bachelor" and focus.track == "applied"

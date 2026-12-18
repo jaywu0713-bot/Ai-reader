@@ -324,3 +324,43 @@
     flex-basis: 100%;
   }
 }
+.focusTabs,
+.jobBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.focusTabs button,
+.jobBadges span {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--sub);
+  font-size: 13px;
+  background: var(--paper);
+}
+.focusTabs button[aria-pressed="true"] {
+  background: var(--key);
+  color: var(--button);
+}
+.focusTabs b {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.focusHint,
+.position .evidence {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.focusHint {
+  margin: 12px 0 20px;
+}
+.jobBadges [data-degree="bachelor"] {
+  background: var(--halo);
+  color: var(--key);
+}
+.position .evidence {
+  border-left: 2px solid var(--line);
+  padding-left: 10px;
+}

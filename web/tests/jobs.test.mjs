@@ -8,6 +8,10 @@ import {
   fits,
   inRegion,
   snapshotJob,
+  aiCandidate,
+  careerRank,
+  linkedinUrl,
+  platform,
   today,
 } from "../src/data/jobs.ts";
 const url = "https://www.linkedin.com/jobs/view/engineer-123/";
@@ -87,4 +91,43 @@ test("public feed stays separate from private edits", () => {
   assert.equal(job.company, "acme");
   job.stage = "面试";
   assert(!item.stage);
+});
+
+test("career priority distinguishes confirmed bachelor, unverified and graduate AI openings", () => {
+  const job = snapshotJob({
+    source_id: "ashby-test",
+    original_url: "https://jobs.ashbyhq.com/org/123",
+    title: "Data Engineer Intern",
+    summary: "Location: Irvine, CA | Acme | Python",
+    job_match: {
+      location: "Irvine, CA",
+      company: "Acme",
+      focus: { track: "applied", education: "bachelor", linkedin_id: "123" },
+    },
+  });
+  const unverified = { title: "Machine Learning Intern" };
+  assert(fits(job) && aiCandidate(job) && aiCandidate(unverified));
+  assert.equal(platform(job), "Ashby");
+  assert.equal(job.city, "Irvine, CA");
+  assert.equal(linkedinUrl(job), "https://www.linkedin.com/jobs/view/123/");
+  assert.equal(linkedinUrl({ focus: { linkedin_id: "not-a-number" } }), "");
+  assert(careerRank(job) > careerRank(unverified));
+  assert(!aiCandidate({ title: "AI Intern (Masters/PhD)" }));
+  assert(!aiCandidate({ title: "Marketing Intern" }));
+  assert(
+    !aiCandidate({ ...job, focus: { track: "ai", education: "graduate" } }),
+  );
+});
+test("public Handshake postings retain platform and deadline", () => {
+  const job = snapshotJob({
+    source_id: "handshake-123",
+    original_url: "https://app.joinhandshake.com/public/jobs/123",
+    title: "AI Intern",
+    summary: "Location: Los Angeles, CA",
+    job_match: {
+      focus: { track: "ai", education: "bachelor", deadline: "2001-01-01" },
+    },
+  });
+  assert.equal(platform(job), "Handshake");
+  assert(expired(job) && !fits(job));
 });

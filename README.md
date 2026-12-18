@@ -36,6 +36,10 @@ npm --prefix web run dev
 
 ### 职业中心
 
+职业中心默认显示大洛杉矶和橙县的 AI 实习，优先展示岗位原文明确接受本科生的机会。学历匹配不代表符合所有资格条件。切换「全部方向」可查看其他实习和研究生岗位。
+
+每日工作流从 Greenhouse、Ashby、Lever 的公开招聘板拉取岗位，并复查 config/sources/jobs.yaml 中列出的 Handshake 公开职位页。LinkedIn 搜索发现的职位通过 config/job_profile.yaml 的 linkedin_postings 关联到雇主原帖。仅在雇主仍列出岗位时展示关联链接。新增平台线索目前需要人工检索和核对，不使用个人账号登录。
+
 1. 打开 `/#career`，选择「导入岗位」。支持粘贴带职位 ID 的 LinkedIn 和 Handshake 直链、带直链的职位提醒，也可读取 JSON、HTML 和 TXT 文件。预览时补充职位名称、公司、地点、截止日期和技能要求。仅有链接时不会自动访问原帖。平台登录、短链和邮件跳转页需要先打开具体职位。
 2. 可选用 `extension/` 中的 Chrome 扩展。在原帖点击扩展，检查标题和链接，在摘要中粘贴技能要求，导出 JSON 后在职业中心导入。JSON 支持对象或数组，字段为 `url`、`title`、`company`、`city`、`mode`、`level`、`deadline` 和 `description`，仅链接必填。日期使用 YYYY-MM-DD。同平台同 ID 跳过重复导入，跨平台分别保留。
 3. 已自行配置并授权 Gmail 的用户可在仓库根目录主动执行 `ai-radar jobs-gmail --career-json`，默认读取最近两天带 `ai-radar-jobs` 标签的最多十封邮件。该模式跳过 SQLite，只将职位标题和规范链接写入已忽略的 `data/private-career.json`，再次执行会覆盖此文件。通过「导入岗位」读取即可。网站和定时工作流不会自动读取邮箱。

@@ -1,4 +1,4 @@
-import type { RadarItem } from "../types";
+import type { JobFocus, RadarItem } from "../types";
 export const stages = ["待申请", "已投递", "面试", "Offer"] as const;
 export type Stage = (typeof stages)[number];
 export type Job = {
@@ -15,6 +15,7 @@ export type Job = {
   verified: string;
   stage?: Stage;
   eligible?: boolean;
+  focus?: JobFocus;
 };
 export const skills = [
   "Python",
@@ -135,7 +136,10 @@ function modeFrom(text: string) {
         : "";
 }
 export function snapshotJob(item: RadarItem): Job {
-  const city = item.summary.match(/^Location:\s*([^\n]+)/i)?.[1] || "";
+  const city =
+    item.job_match?.location ||
+    item.summary.match(/^Location:\s*([^|\n]+)/i)?.[1]?.trim() ||
+    "";
   return {
     ...(posting(item.original_url) || {
       id: "feed:" + item.original_url,
@@ -143,14 +147,17 @@ export function snapshotJob(item: RadarItem): Job {
       url: item.original_url,
     }),
     title: item.title,
-    company: item.source_id.startsWith("greenhouse-")
-      ? item.source_id.slice(11)
-      : "",
+    focus: item.job_match?.focus ?? undefined,
+    company:
+      item.job_match?.company ||
+      (item.source_id.startsWith("greenhouse-")
+        ? item.source_id.slice(11)
+        : ""),
     city,
     mode: modeFrom(city),
     level: levelFrom(item.title),
-    deadline: "",
-    description: item.summary.replace(/^Location:[^\n]*/i, "").trim(),
+    deadline: item.job_match?.focus?.deadline || "",
+    description: item.summary.replace(/^Location:[^|\n]*\|?/i, "").trim(),
     verified: "",
     eligible: item.job_match?.eligible,
   };
@@ -233,6 +240,59 @@ export function fits(job: Job) {
       job.title + " " + job.city,
     ) &&
     inRegion(job, "大洛杉矶")
+  );
+}
+
+export function focusOf(j: Job): JobFocus {
+  if (j.focus) return j.focus;
+  // Private imports and older snapshots may only have a title. Never infer bachelor access.
+  const ai =
+    /\b(ai|ml|llms?|machine learning|artificial intelligence|deep learning|computer vision|nlp)\b|人工智能|机器学习/i.test(
+      j.title,
+    );
+  const graduate =
+    /\b(ph\.?d|master['’]?s|doctoral|mba)\b|仅限硕博/i.test(j.title) &&
+    !/bachelor|undergrad/i.test(j.title);
+  return {
+    track: ai ? "ai" : "other",
+    education: graduate ? "graduate" : "unknown",
+    ai_evidence: "",
+    degree_evidence: "",
+  };
+}
+
+export function aiCandidate(j: Job) {
+  const f = focusOf(j);
+  return (
+    (f.track === "ai" || f.track === "applied") && f.education !== "graduate"
+  );
+}
+
+export function careerRank(j: Job) {
+  const f = focusOf(j);
+  if (f.education === "graduate") return 0;
+  return (
+    { ai: 8, applied: 7, related: 3, other: 1 }[f.track] +
+    (f.education === "bachelor" ? 2 : 0)
+  );
+}
+
+export function linkedinUrl(j: Job) {
+  const id = j.focus?.linkedin_id;
+  return id && /^\d+$/.test(id)
+    ? "https://www.linkedin.com/jobs/view/" + id + "/"
+    : "";
+}
+
+export function platform(j: Job) {
+  const [key] = j.source.split("-");
+  return (
+    (
+      { greenhouse: "Greenhouse", ashby: "Ashby", lever: "Lever" } as Record<
+        string,
+        string
+      >
+    )[key] || j.source
   );
 }
 

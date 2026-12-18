@@ -12,6 +12,11 @@ import { archiveResults, isJobResource } from "../data/feed";
 import {
   skills,
   matchSkills,
+  aiCandidate,
+  careerRank,
+  focusOf,
+  platform,
+  linkedinUrl,
   stages,
   snapshotJob,
   expired,
@@ -35,6 +40,7 @@ export function Career() {
     [region, locate] = useState(""),
     [source, filter] = useState("");
   const [eligible, limit] = useState(true),
+    [direction, setDirection] = useState("ai"),
     [active, hide] = useState(false),
     [edit, dialog] = useState<Job | null | undefined>(),
     [drag, grab] = useState("");
@@ -56,8 +62,20 @@ export function Career() {
     feed.filter((i) => !isJobResource(i)).map((i) => [snapshotJob(i).id, i]),
   );
   const known = new Map(jobs.map((j) => [j.id, j]));
-  for (const [id, item] of originals)
-    if (!known.has(id)) known.set(id, snapshotJob(item));
+  for (const [id, item] of originals) {
+    const current = snapshotJob(item);
+    const existing = known.get(id);
+    known.set(
+      id,
+      existing
+        ? {
+            ...existing,
+            focus: current.focus,
+            deadline: current.deadline || existing.deadline,
+          }
+        : current,
+    );
+  }
   const all = [...known.values()],
     tracked = all.filter((j) => j.stage);
   function save(changes: Job[]) {
@@ -91,24 +109,49 @@ export function Career() {
     locate("");
     filter("");
     limit(true);
+    setDirection("ai");
     hide(false);
   }
-  const visible = all
-    .filter(
-      (j) =>
-        (!source || source === j.source) &&
-        (!eligible || fits(j)) &&
-        (!active || !expired(j)) &&
-        inRegion(j, region) &&
-        [label(j), j.company, j.city, j.level, j.description, j.mode, j.source]
-          .join(" ")
-          .toLowerCase()
-          .includes(query.trim().toLowerCase()),
-    )
-    .map((j) => ({ j, ...matchSkills(j, owned) }))
+  const filtered = all.filter(
+    (j) =>
+      (!source ||
+        source === platform(j) ||
+        (source === "LinkedIn" && linkedinUrl(j))) &&
+      (!eligible || fits(j)) &&
+      (!active || !expired(j)) &&
+      inRegion(j, region) &&
+      [
+        label(j),
+        j.company,
+        j.city,
+        j.level,
+        j.description,
+        j.mode,
+        j.source,
+        aiCandidate(j) ? "AI" : "",
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  const groups = [
+    { id: "ai", label: "AI 推荐", jobs: filtered.filter(aiCandidate) },
+    {
+      id: "bachelor",
+      label: "明确接受本科",
+      jobs: filtered.filter(
+        (j) => aiCandidate(j) && focusOf(j).education === "bachelor",
+      ),
+    },
+    { id: "all", label: "全部方向", jobs: filtered },
+  ];
+  const visible = groups
+    .find((g) => g.id === direction)!
+    .jobs.map((j) => ({ j, ...matchSkills(j, owned) }))
     .sort(
       (a, b) =>
         Number(expired(a.j)) - Number(expired(b.j)) ||
+        careerRank(b.j) - careerRank(a.j) ||
         (b.percent ?? -1) - (a.percent ?? -1),
     );
   const tabs = [
@@ -119,7 +162,7 @@ export function Career() {
   return (
     <div className="career">
       <div className="strip">
-        <h2>职业中心</h2>
+        <h2>AI Career Radar</h2>
         <button className="primary" onClick={() => dialog(null)}>
           <Plus size={17} />
           导入岗位
@@ -224,6 +267,21 @@ export function Career() {
         <>
           <div className="jobSplit">
             <section>
+              <div className="focusTabs" role="group" aria-label="岗位方向">
+                {groups.map((g) => (
+                  <button
+                    key={g.id}
+                    aria-pressed={direction === g.id}
+                    onClick={() => setDirection(g.id)}
+                  >
+                    {g.label} <b>{g.jobs.length}</b>
+                  </button>
+                ))}
+              </div>
+              <p className="focusHint">
+                AI
+                推荐优先显示明确接受本科生的实习，其次为学历待核实的岗位。仅限研究生的岗位可在「全部方向」查看。
+              </p>
               <div className="filters">
                 <label className="jobLine">
                   <Search size={16} />
@@ -239,7 +297,10 @@ export function Career() {
                   value={region}
                   onChange={(e) => {
                     locate(e.target.value);
-                    if (e.target.value === "远程") limit(false);
+                    if (e.target.value === "远程") {
+                      limit(false);
+                      setDirection("all");
+                    }
                   }}
                 >
                   <option value="">全部地区</option>
@@ -253,7 +314,15 @@ export function Career() {
                   onChange={(e) => filter(e.target.value)}
                 >
                   <option value="">全部来源</option>
-                  {[...new Set(all.map((j) => j.source))].map((x) => (
+                  {[
+                    ...new Set(
+                      all.flatMap((j) =>
+                        linkedinUrl(j)
+                          ? [platform(j), "LinkedIn"]
+                          : [platform(j)],
+                      ),
+                    ),
+                  ].map((x) => (
                     <option key={x}>{x}</option>
                   ))}
                 </select>
@@ -276,11 +345,12 @@ export function Career() {
               </div>
               {visible.map(({ j, hit, missing, percent }) => {
                 const item = originals.get(j.id);
+                const focus = focusOf(j);
                 return (
                   <article className="position" key={j.id}>
                     <div className="jobLine">
                       <span>
-                        {j.source} · {j.company || "公司未知"}
+                        {j.company || "公司未知"} · {platform(j)}
                       </span>
                       {item && <Save s={item} />}
                     </div>
@@ -296,6 +366,51 @@ export function Career() {
                         j.level || "类型未知",
                       ].join(" · ")}
                     </p>
+                    <div className="jobBadges">
+                      <span>
+                        {
+                          {
+                            ai: "AI 岗位",
+                            applied: "AI 相关职责或技能",
+                            related: "技术相关",
+                            other: "其他方向",
+                          }[focus.track]
+                        }
+                      </span>
+                      <span data-degree={focus.education}>
+                        {
+                          {
+                            bachelor: "学历符合本科在读",
+                            graduate: "研究生要求",
+                            unknown: "学历待核实",
+                          }[focus.education]
+                        }
+                      </span>
+                    </div>
+                    {focus.track === "applied" && (
+                      <p className="evidence">AI 相关 · {focus.ai_evidence}</p>
+                    )}
+                    {focus.degree_evidence && (
+                      <p className="evidence">
+                        学历原文 · {focus.degree_evidence}
+                      </p>
+                    )}
+                    {focus.restrictions && (
+                      <p className="evidence">
+                        资格提示 · {focus.restrictions}
+                      </p>
+                    )}
+                    {linkedinUrl(j) && (
+                      <a
+                        className="discovery"
+                        href={linkedinUrl(j)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        LinkedIn 职位线索 <ExternalLink size={14} /> ·
+                        请以雇主官网为准
+                      </a>
+                    )}
                     <p className={expired(j) ? "late" : "muted"}>
                       {expired(j)
                         ? "已截止 "
@@ -303,7 +418,11 @@ export function Career() {
                           ? "截止 "
                           : "截止日期未知"}
                       {j.deadline} ·{" "}
-                      {j.verified ? "核实于 " + j.verified : "尚未核实"}
+                      {j.verified
+                        ? "核实于 " + j.verified
+                        : item
+                          ? "收录于 " + item.collected_at.slice(0, 10)
+                          : "尚未核实"}
                     </p>
                     <div className="overlap">
                       {percent === null ? (
@@ -357,11 +476,17 @@ export function Career() {
               })}
               {!visible.length && (
                 <div className="empty">
-                  未找到岗位　<button onClick={reset}>重置筛选</button>
+                  暂无符合条件的岗位　
+                  {direction !== "all" && (
+                    <button onClick={() => setDirection("all")}>
+                      查看全部方向 ·{" "}
+                    </button>
+                  )}
+                  <button onClick={reset}>重置筛选</button>
                 </div>
               )}
               <p className="muted">
-                按技能覆盖率排序。默认仅显示大洛杉矶和橙县实习。关闭筛选可查看其他导入记录，开放状态以原帖为准。
+                覆盖大洛杉矶和橙县，含多地可选岗位。同类岗位按技能匹配度排序。学籍、毕业时间、工作许可及开放状态请以原帖为准。
               </p>
             </section>
             <section className="jobSide">
@@ -411,7 +536,7 @@ export function Career() {
                   href={
                     "https://www.linkedin.com/jobs/search/?keywords=" +
                     encodeURIComponent(
-                      query.trim() || "Software Engineer Intern",
+                      query.trim() || "AI OR Machine Learning OR LLM Intern",
                     ) +
                     "&location=Los%20Angeles%2C%20California&f_E=1&distance=50"
                   }
@@ -438,6 +563,7 @@ export function Career() {
               dialog(undefined);
               reset();
               if (changes.some((j) => !fits(j))) limit(false);
+              if (changes.some((j) => !aiCandidate(j))) setDirection("all");
               view("岗位库");
             } else alert("存储失败，请检查本地空间。");
           }}

@@ -279,3 +279,89 @@ def test_deepseek_announcements_survive_url_cleanup():
         )
     assert raw[0].url.endswith(f"/news/news{today:%y%m%d}/")
     assert len(deduplicate_items(clean_items(raw))) == 2
+
+
+def test_multisite_hybrid_ai_ranked_before_cutoff():
+    jobs = [
+        dict(title="Software Intern", location="Los Angeles, CA", jobUrl="https://example.org/1"),
+        dict(title="AI Intern (PhD)", location="Irvine", jobUrl="https://example.org/2"),
+        dict(
+            title="AI Intern",
+            location="Palo Alto, CA",
+            jobUrl="https://example.org/3",
+            isRemote=True,
+            workplaceType="Hybrid",
+            secondaryLocations=[{"location": "Irvine, CA"}],
+            descriptionHtml="<p>Enrolled in a <strong>Bachelor’s</strong> or Master's program</p>",
+        ),
+        dict(title="AI Intern", location="Irvine", jobUrl="https://example.org/4", isRemote=True),
+    ]
+    source = _src(
+        "ashby-acme",
+        SourceType.OFFICIAL_API,
+        "https://api.ashbyhq.com/posting-api/job-board/acme",
+        SourceCategory.JOBS,
+    )
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, json={"jobs": jobs}))
+    ) as client:
+        (row,) = APICollector(request_delay=0).collect(source, client, limit=1)
+    assert row.url == "https://example.org/3"
+    assert row.raw_metadata["focus"]["education"] == "bachelor"
+
+
+def test_lever_job_evidence_excludes_hiring_notice():
+    job = {
+        "text": "Software Engineering Intern",
+        "categories": {"location": "Torrance CA"},
+        "hostedUrl": "https://jobs.lever.co/acme/1",
+        "description": "We may use artificial intelligence to evaluate applicants.",
+        "lists": [{"text": "Requirements", "content": "<li>Enrolled in a degree program</li>"}],
+    }
+    source = _src(
+        "lever-acme",
+        SourceType.OFFICIAL_API,
+        "https://api.lever.co/v0/postings/acme?mode=json",
+        SourceCategory.JOBS,
+    )
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, json=[job]))
+    ) as client:
+        (row,) = APICollector(request_delay=0).collect(source, client)
+    assert row.raw_metadata["focus"]["track"] == "related"
+    assert row.raw_metadata["focus"]["education"] == "unknown"
+
+
+def test_handshake_public_job_requires_current_local_posting():
+    import json
+
+    source = _src(
+        "handshake-123",
+        SourceType.WEB_EXTRACT,
+        "https://app.joinhandshake.com/public/jobs/123",
+        SourceCategory.JOBS,
+    )
+    job = {
+        "@type": "JobPosting",
+        "title": "AI Intern",
+        "datePosted": "2026-10-01T00:00:00Z",
+        "validThrough": "2099-03-01T03:00:00Z",
+        "hiringOrganization": {"name": "Acme"},
+        "jobLocation": {"address": {"addressLocality": "Los Angeles", "addressRegion": "CA"}},
+        "description": "<p>Currently pursuing a bachelor’s degree</p>",
+    }
+
+    def response(_):
+        return httpx.Response(
+            200, text=f'<script type="application/ld+json">{json.dumps(job)}</script>'
+        )
+
+    collector = WebExtractCollector(request_delay=0)
+    with httpx.Client(transport=httpx.MockTransport(response)) as client:
+        (row,) = collector.collect(source, client)
+        assert row.raw_metadata["focus"]["deadline"] == "2099-02-28"
+        job["jobLocationType"] = "TELECOMMUTE"
+        assert not collector.collect(source, client)
+        del job["jobLocationType"]
+        job["validThrough"] = "2000-03-01T00:00:00Z"
+        assert not collector.collect(source, client)

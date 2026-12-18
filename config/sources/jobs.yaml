@@ -126,3 +126,146 @@ sources:
     language: en
     fetch_frequency: 6h
     status: verified
+
+  - id: greenhouse-faradayfuture
+    name: Faraday Future Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/faradayfuture/jobs
+    homepage: https://job-boards.greenhouse.io/faradayfuture
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-divergent
+    name: Divergent Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/divergent/jobs
+    homepage: https://job-boards.greenhouse.io/divergent
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-parallel
+    name: Parallel Systems Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/parallel/jobs
+    homepage: https://job-boards.greenhouse.io/parallel
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: greenhouse-waymo
+    name: Waymo Jobs
+    category: jobs
+    source_type: official_api
+    url: https://boards-api.greenhouse.io/v1/boards/waymo/jobs
+    homepage: https://job-boards.greenhouse.io/waymo
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: ashby-rivianvw-tech
+    name: Rivian and Volkswagen Group Technologies Jobs
+    category: jobs
+    source_type: official_api
+    url: https://api.ashbyhq.com/posting-api/job-board/rivianvw.tech
+    homepage: https://jobs.ashbyhq.com/rivianvw.tech
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: ashby-hadrian-automation
+    name: Hadrian Jobs
+    category: jobs
+    source_type: official_api
+    url: https://api.ashbyhq.com/posting-api/job-board/hadrian-automation
+    homepage: https://jobs.ashbyhq.com/hadrian-automation
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: ashby-odys-aviation
+    name: Odys Aviation Jobs
+    category: jobs
+    source_type: official_api
+    url: https://api.ashbyhq.com/posting-api/job-board/odys-aviation
+    homepage: https://jobs.ashbyhq.com/odys-aviation
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: ashby-graymatter-robotics
+    name: GrayMatter Robotics Jobs
+    category: jobs
+    source_type: official_api
+    url: https://api.ashbyhq.com/posting-api/job-board/graymatter-robotics
+    homepage: https://jobs.ashbyhq.com/graymatter-robotics
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: lever-field-ai
+    name: Field AI Jobs
+    category: jobs
+    source_type: official_api
+    url: https://api.lever.co/v0/postings/field-ai?mode=json
+    homepage: https://jobs.lever.co/field-ai
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: lever-epwealth
+    name: EP Wealth Advisors Jobs
+    category: jobs
+    source_type: official_api
+    url: https://api.lever.co/v0/postings/epwealth?mode=json
+    homepage: https://jobs.lever.co/epwealth
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: lever-hermeus
+    name: Hermeus Jobs
+    category: jobs
+    source_type: official_api
+    url: https://api.lever.co/v0/postings/hermeus?mode=json
+    homepage: https://jobs.lever.co/hermeus
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: handshake-12061665
+    name: First Resonance Jobs
+    category: jobs
+    source_type: web_extract
+    url: https://app.joinhandshake.com/public/jobs/12061665
+    homepage: https://app.joinhandshake.com/
+    credibility_tier: aggregator
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: handshake-11725718
+    name: Freeform Future Corp. Jobs
+    category: jobs
+    source_type: web_extract
+    url: https://app.joinhandshake.com/public/jobs/11725718
+    homepage: https://app.joinhandshake.com/
+    credibility_tier: aggregator
+    language: en
+    fetch_frequency: 6h
+    status: verified

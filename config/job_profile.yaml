@@ -132,6 +132,12 @@ senior_penalty_keywords:
   - top secret
 
 skill_keywords:
+  - pytorch
+  - tensorflow
+  - machine learning
+  - nlp
+  - docker
+  - aws
   - python
   - java
   - react
@@ -144,3 +150,9 @@ skill_keywords:
   - agent
   - api
   - git
+
+# Public LinkedIn discoveries keyed by the matching employer URL.
+# Keep the employer link as the canonical posting and remove it when no longer listed.
+linkedin_postings:
+  "https://jobs.ashbyhq.com/hadrian-automation/f718bcfe-3f5b-4682-a294-697499caf813": "4460443920"
+  "https://job-boards.greenhouse.io/faradayfuture/jobs/7799326003": "4438816760"

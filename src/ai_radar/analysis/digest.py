@@ -220,14 +220,22 @@ def generate_module_digests(
 
     try:
         for category in SourceCategory:
-            raw_pool = storage.list_recent_items(category=category, limit=40)
+            raw_pool = storage.list_recent_items(
+                category=category, limit=300 if category == SourceCategory.JOBS else 40
+            )
             fresh_pool = _filter_fresh_items(raw_pool, category)
             if not fresh_pool:
                 continue
 
             if category == SourceCategory.JOBS:
                 postings = [
-                    item for item in fresh_pool if score_job_item(item, job_profile).eligible
+                    item
+                    for item in fresh_pool
+                    if (match := score_job_item(item, job_profile)).eligible
+                    and (
+                        not match.focus
+                        or (match.focus.education != "graduate" and match.focus.track != "other")
+                    )
                 ]
                 if not postings:
                     continue

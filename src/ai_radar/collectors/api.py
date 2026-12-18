@@ -1,5 +1,6 @@
 """JSON API collector with clean per-platform adapters."""
 
+import html
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
@@ -7,12 +8,8 @@ from typing import Any
 import httpx
 
 from ai_radar.collectors.base import BaseCollector
-from ai_radar.jobs.matcher import (
-    JobProfile,
-    is_local_internship,
-    load_job_profile,
-    matching_keywords,
-)
+from ai_radar.collectors.openings import posting
+from ai_radar.jobs.matcher import is_local_internship, load_job_profile
 from ai_radar.models import RawItem, SourceDefinition
 
 
@@ -26,49 +23,90 @@ def _parse_iso_datetime(value: str | None) -> datetime | None:
         return None
 
 
-def _greenhouse_priority(job: dict[str, Any], profile: JobProfile) -> tuple[int, str]:
-    title = (job.get("title") or "").lower()
-    return (-len(matching_keywords(title, profile.target_roles)), title)
-
-
-def _adapt_greenhouse(
-    source: SourceDefinition,
-    collector: BaseCollector,
-    client: httpx.Client,
-    limit: int,
-) -> list[RawItem]:
-    data = collector.fetch(client, str(source.url)).json()
-    profile = load_job_profile()
-    local = (
-        job
-        for job in data.get("jobs", [])
-        if is_local_internship(
-            job.get("title") or "", (job.get("location") or {}).get("name") or "", profile
+def _job_fields(job: dict[str, Any], platform: str):
+    if platform == "ashby":
+        if (
+            not job.get("isListed", True)
+            or (job.get("isRemote") and job.get("workplaceType") != "Hybrid")
+            or job.get("workplaceType") == "Remote"
+        ):
+            return None
+        locations = [
+            job.get("location"),
+            *(x.get("location") for x in job.get("secondaryLocations") or []),
+        ]
+        return (
+            job.get("title"),
+            "; ".join(filter(None, locations)),
+            job.get("jobUrl"),
+            _parse_iso_datetime(job.get("publishedAt")),
+            job.get("descriptionHtml") or job.get("descriptionPlain", ""),
         )
+    if platform == "lever":
+        if job.get("workplaceType") == "remote":
+            return None
+        categories = job.get("categories") or {}
+        location = "; ".join(categories.get("allLocations") or []) or categories.get("location")
+        content = [job.get("description") or job.get("descriptionPlain", "")]
+        for section in job.get("lists") or []:
+            content.extend([section.get("text"), section.get("content")])
+        return (
+            job.get("text"),
+            location,
+            job.get("hostedUrl"),
+            datetime.fromtimestamp(job["createdAt"] / 1000, UTC) if job.get("createdAt") else None,
+            "\n".join(filter(None, content)),
+        )
+    return (
+        job.get("title"),
+        (job.get("location") or {}).get("name"),
+        job.get("absolute_url"),
+        _parse_iso_datetime(job.get("updated_at")),
+        html.unescape(job.get("content") or ""),
     )
-    jobs = sorted(local, key=lambda job: _greenhouse_priority(job, profile))
-    items: list[RawItem] = []
-    for job in jobs:
-        if len(items) >= limit:
-            break
-        title = (job.get("title") or "").strip()
-        url = (job.get("absolute_url") or "").strip()
-        if not title or not url:
+
+
+def _adapt_jobs(
+    source: SourceDefinition, collector: BaseCollector, client: httpx.Client, limit: int
+) -> list[RawItem]:
+    url = str(source.url)
+    platform = (
+        "ashby"
+        if "api.ashbyhq.com/" in url
+        else "lever"
+        if "api.lever.co/" in url
+        else "greenhouse"
+    )
+    if platform == "greenhouse":
+        url = str(httpx.URL(url).copy_merge_params({"content": "true"}))
+    data = collector.fetch(client, url).json()
+    profile = load_job_profile()
+    ranked = []
+    for job in data if platform == "lever" else data.get("jobs", []):
+        fields = _job_fields(job, platform)
+        if not fields:
             continue
-        location = (job.get("location") or {}).get("name", "")
-        items.append(
-            RawItem(
-                source_id=source.id,
-                category=source.category,
-                credibility_tier=source.credibility_tier,
-                title=title,
-                url=url,
-                published_at=_parse_iso_datetime(job.get("updated_at")),
-                summary=f"Location: {location}" if location else "",
-                raw_metadata={"location": location, "job_id": job.get("id")},
-            )
+        title, location, link, published, content = fields
+        if (
+            not link
+            or not link.startswith("https://")
+            or not is_local_internship(title or "", location or "", profile)
+        ):
+            continue
+        focus, item = posting(
+            source,
+            profile,
+            title,
+            location,
+            link,
+            published,
+            content,
+            source.name.split(" Jobs")[0],
+            job.get("id"),
         )
-    return items
+        ranked.append((focus.priority, item))
+    ranked.sort(key=lambda pair: -pair[0])
+    return [item for _, item in ranked[:limit]]
 
 
 def _adapt_hackernews(
@@ -263,7 +301,9 @@ def _adapt_bluesky(
 AdapterFn = Callable[[SourceDefinition, BaseCollector, httpx.Client, int], list[RawItem]]
 
 _URL_ADAPTERS: list[tuple[str, AdapterFn]] = [
-    ("boards-api.greenhouse.io", _adapt_greenhouse),
+    ("boards-api.greenhouse.io", _adapt_jobs),
+    ("api.lever.co/v0/postings/", _adapt_jobs),
+    ("api.ashbyhq.com/posting-api/", _adapt_jobs),
     ("hacker-news.firebaseio.com", _adapt_hackernews),
     ("dev.to/api", _adapt_devto),
     ("api.github.com/search/repositories", _adapt_github_search),

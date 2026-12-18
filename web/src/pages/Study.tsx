@@ -6,7 +6,7 @@ import { useHistory } from "./useHistory";
 import { useRadar } from "./shared";
 import { identity, type Story } from "../data/library";
 import { evidence } from "../data/history";
-import { fits, loadCareer, snapshotJob } from "../data/jobs";
+import { aiCandidate, fits, loadCareer, snapshotJob } from "../data/jobs";
 import { isJobResource } from "../data/feed";
 import { suggest, defaults } from "../data/learning";
 import { getItemHeadline, CATEGORY_META } from "../config/categories";
@@ -64,7 +64,10 @@ export function Study({ list }: { list: () => void }) {
     return suggest(
       pool,
       lib,
-      { owned: profile.owned, jobs: [...jobs.values()].filter(fits) },
+      {
+        owned: profile.owned,
+        jobs: [...jobs.values()].filter((j) => fits(j) && aiCandidate(j)),
+      },
       prefs,
     );
   }, [pool, lib, profile, prefs, items]);

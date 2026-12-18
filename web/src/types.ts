@@ -56,7 +56,20 @@ export interface ItemAnalysis {
   model_used: string;
 }
 
+export interface JobFocus {
+  track: "ai" | "applied" | "related" | "other";
+  education: "bachelor" | "unknown" | "graduate";
+  ai_evidence: string;
+  degree_evidence: string;
+  deadline?: string;
+  restrictions?: string;
+  linkedin_id?: string;
+}
+
 export interface JobMatchMeta {
+  focus?: JobFocus | null;
+  company?: string;
+  location?: string;
   kind?: "resource" | "posting";
   match_score: number;
   level_fit: "entry_or_intern" | "neutral" | "senior_mismatch";
