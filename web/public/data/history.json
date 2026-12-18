@@ -9877,5 +9877,3152 @@
     "summary": "Pipeline: image-text-to-text, likes: 2581, downloads: 248295"
    }
   ]
+ },
+ {
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T04:00:31.703255+00:00",
+  "total": 314,
+  "items": [
+   {
+    "id": "071b53475860a62a",
+    "category": "media",
+    "source_id": "jiqizhixin",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://pro.jiqizhixin.com/reference/6e4a88ca-1c0d-4690-a76e-7cfb830edd8f",
+    "title": "为何 SemiAnalysis CEO 看好 AI 却不投 AI？",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "d197ea785b5155f2",
+    "category": "media",
+    "source_id": "jiqizhixin",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://pro.jiqizhixin.com/reference/17207e17-c809-4006-809d-7a0e049d4edd",
+    "title": "人手一个专属 Agent ，为何「三个和尚没水喝」？",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "d19424e0673a6ebc",
+    "category": "media",
+    "source_id": "jiqizhixin",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://pro.jiqizhixin.com/reference/82ac7f3c-3e99-413c-8ea0-e888c737a52c",
+    "title": "英伟达断供后，国产算力迎来「爆发前夜」了吗？？",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "eb278245429f1096",
+    "category": "media",
+    "source_id": "jiqizhixin",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://pro.jiqizhixin.com/inbox",
+    "title": "机 器 之 心 · P R O 通 讯 会 员 一份让您从此不再担心错失 AI 赛道良机的业内通讯",
+    "published_at": null,
+    "summary": "机器之心发布 PRO 会员通讯，聚焦英伟达断供与国产算力 机器之心 PRO 通讯第 50 期涵盖英伟达断供后国产算力现状、OpenAI与微软等联合上下文互操作倡议及阿里视频模型 HappyWan。 机 器 之 心 · P R O 通 讯 会 员 一份让您从此不再担心错失 AI 赛道良机的业内通讯 会员通讯 Week 50 · 英伟达断供后，国产算力迎来「爆发前夜」了吗？ 本周，OpenAI、英伟达、微软和 Notion 联合发起上下文互操作倡议；阿里视频生成模型 HappyWan 引热议。 订阅会员畅读 专题解读 461 英伟达断供后，国产算力迎来「爆发前夜」了吗？？ 人手一个专属 Agent ，为何「三个和尚没水喝」？ 为何 SemiAnalysis CEO 看好 AI 却不投 AI？ 登录 去登录 文章库 PRO会员通讯 SOTA！模型 AI Shortlist AI 好好用 2026 云程奖 文章库 PRO通讯会员 SOTA！模型 AI Shortlist AI 好好用 2026 云程奖 登录"
+   },
+   {
+    "id": "828f8b21ba13074a",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/whats-new-in-tensorflow-222",
+    "title": "What's new in TensorFlow 2.22",
+    "published_at": null,
+    "summary": "TensorFlow 2.22 has been released! Highlights include Python 3.14 support, NVIDIA tensorflow-cuda13 ..."
+   },
+   {
+    "id": "11485689ae88f293",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm",
+    "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+    "published_at": null,
+    "summary": "Google 发布面向 JVM 的 ADK for Kotlin 2.0，支持图工作流与生产级智能体 带来基于图的工作流编排、类型化函数节点、双向实时流及对主流大模型的原生适配，服务于 JVM 开发者生态。 Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenTelemetry tracing, and Dev UI graph visualization."
+   },
+   {
+    "id": "c862b2eec944c0fb",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax",
+    "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+    "published_at": null,
+    "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local Kubernetes cluster, checks what its sandbox can see, and copies the same manifests to GKE. It follows the previous post, \"Agents are sessions, not requests\", and the reader can hand the example to their coding agent."
+   },
+   {
+    "id": "e7fba960c51a2195",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain",
+    "title": "Tuning evaluation metrics to your agent's domain",
+    "published_at": null,
+    "summary": "Built-in AutoRaters give you zero-setup triage across simulated and production agent traces, but hill-climbing prompt, tool, and harness fixes needs metrics tuned to your domain rules. This walkthrough shows how to inspect failing sessions with an open-source coding-agent skill, implement deterministic trace checks and multi-step judges in Gemini platform Evaluation Service, calibrate against human labels, and register pinned metric resources."
+   },
+   {
+    "id": "d38e120c4ddd0af9",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog",
+    "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+    "published_at": null,
+    "summary": "Researchers from MIT Media Lab (Project NANDA), Cisco (AGNTCY), and Google have published a joint architecture connecting enterprise AI Catalogs, SMBs, and individual agents using Agentic Resource Discovery (ARD) and verifiable governance."
+   },
+   {
+    "id": "18c39a40291df888",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio",
+    "title": "Google AI Studio: Publish more, see your data, track usage",
+    "published_at": null,
+    "summary": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Published App Analytics."
+   },
+   {
+    "id": "62c30b8b5ebb0045",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents",
+    "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+    "published_at": null,
+    "summary": "Google 发布 Agent Development Kit (ADK) for Java 2.0 Google 推出 ADK for Java 2.0，为 JVM 开发者带来图工作流编排、强类型工具节点、Spring Boot 双向集成及 Gemini 上下文缓存等企业级特性。 Agent Development Kit (ADK) for Java 2.0 brings graph-based workflow orchestration to Java with a fluent builder DSL, strongly typed function and tool nodes, ClassifierNode routing, declarative retries, and human-in-the-loop pause and resume. Alongside workflow graphs, the release builds on recent enterprise additions including Spring AI and Spring Boot integration that works both ways (use Spring AI models and tools inside ADK agents, and run ADK agents"
+   },
+   {
+    "id": "8fe119aeb1af0a93",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform",
+    "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+    "published_at": null,
+    "summary": "Google 宣布在 Gemini 平台上推出 Harbor 沙箱智能体评估服务 Google Cloud 推出由 Harbor 托管的沙箱评估服务公共预览版，支持在 gVisor 沙箱中运行开源 Harbor 任务以安全评估 AI 智能体。 When an agent modifies files, databases, or services, checking only its final reply or trajectory cannot prove the resulting state is right. Managed Harbor sandbox evaluation, now in Public Preview in Gemini platform's evaluation service, runs open-source Harbor tasks inside gVisor sandboxes in your Google Cloud project and pairs deterministic test scripts with trajectory metrics, versioned datasets, and leaderboards. This walkthrough shows how to package tasks, run a skill"
+   },
+   {
+    "id": "124766f0cd35ff0e",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators",
+    "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+    "published_at": null,
+    "summary": "LiteRT is expanding Gemma 4 acceleration on desktop across three vendor-native backends: NVIDIA TensorRT RTX, Apple Core AI, and OpenVINO™. Desktop-grade models are now available on Hugging Face and runnable with the Google AI Edge stack. Read on for hardware benchmarks and demos in the Antigravity SDK, Foresight, and Eloquent."
+   },
+   {
+    "id": "cd3bb5caa6885341",
+    "category": "learning",
+    "source_id": "google-ai-dev-blog",
+    "credibility_tier": "official",
+    "original_url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a",
+    "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+    "published_at": null,
+    "summary": "Learn how to invoke custom ADK, A2A, Dialogflow, and Workflow Builder chat agents registered in Gemini Enterprise from external apps, custom portals, and multi-agent orchestrators without standing up a standalone A2A server. This guide covers the managed A2A 0.3.0 (HTTP+JSON) proxy architecture, when to pick A2A versus streamAssist, least-privilege IAM, and runnable curl, Python, and ADK code."
+   },
+   {
+    "id": "20cfe620d9418aa6",
+    "category": "jobs",
+    "source_id": "uci-urop",
+    "credibility_tier": "official",
+    "original_url": "https://urop.uci.edu/research-roadmap",
+    "title": "Research Roadmap",
+    "published_at": null,
+    "summary": "Check out the Research Roadmap to see where you are on your research journey and what opportunities are applicable to you."
+   },
+   {
+    "id": "3dce9456fcd59ca6",
+    "category": "jobs",
+    "source_id": "uci-urop",
+    "credibility_tier": "official",
+    "original_url": "https://urop.uci.edu/project-pitch",
+    "title": "Project Pitch Challenge",
+    "published_at": null,
+    "summary": "UC Irvine UROP 举办秋季 Project Pitch Challenge UCI本科生研究办公室（UROP）每年秋季举办Project Pitch Challenge，为在校学生提供向校园社群展示科研项目的平台。 UROP hosts both the UC Irvine Undergraduate Research Symposium each May and the Project Pitch Challenge each fall, where students can share their research with the campus community."
+   },
+   {
+    "id": "fb4b73fd21421401",
+    "category": "jobs",
+    "source_id": "uci-urop",
+    "credibility_tier": "official",
+    "original_url": "https://urop.uci.edu/symposium",
+    "title": "Undergraduate Research Symposium",
+    "published_at": null,
+    "summary": "UROP hosts both the UC Irvine Undergraduate Research Symposium each May and the Project Pitch Challenge each fall, where students can share their research with the campus community."
+   },
+   {
+    "id": "5d893a361db5093d",
+    "category": "jobs",
+    "source_id": "uci-urop",
+    "credibility_tier": "official",
+    "original_url": "https://urop.uci.edu/research-discovery-program",
+    "title": "The Research Discovery Program (RDP)",
+    "published_at": null,
+    "summary": "The Research Discovery Program (RDP) prepares first-year freshmen and transfer students academically, professionally, and personally to conduct research at some point during their academic studies at UCI."
+   },
+   {
+    "id": "e4874184be631b31",
+    "category": "jobs",
+    "source_id": "uci-urop",
+    "credibility_tier": "official",
+    "original_url": "https://urop.uci.edu/urop-awards",
+    "title": "UROP Awards",
+    "published_at": null,
+    "summary": "UROP Awards provide support for research or creative activities to UCI undergraduate students from all majors working under UCI faculty mentor guidance."
+   },
+   {
+    "id": "7fa4e21417336556",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/features/claude-on-mars",
+    "title": "The first AI-planned drive on Mars",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "67bcc7f0597adb97",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/features/project-deal",
+    "title": "Project Deal: our Claude-run marketplace experiment",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "37ee7c598376f45a",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/features/making-of-claude-code",
+    "title": "The making of Claude Code",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "eaff98a3f9771085",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/institute/econ-scenarios",
+    "title": "Scenarios for our economic future",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "2e55831155014269",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/features/ebola-response",
+    "title": "The Situation Report",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "a989f1582084d0cf",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
+    "published_at": null,
+    "summary": "Anthropic 发布 Claude Fable 5.2 与 Claude Mythos 5.2 模型 Anthropic 推出了旨在应对高难度技术工作、编程、金融和科学任务的最强模型系列。"
+   },
+   {
+    "id": "a01aee818330be8c",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    "title": "Measuring model capabilities for pacing the frontier Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "4dc1b7a8c0508de0",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers sep",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "88ab0d834e140996",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/news/risk-report-updates",
+    "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI",
+    "published_at": null,
+    "summary": ""
+   },
+   {
+    "id": "699859a80f98f8df",
+    "category": "company",
+    "source_id": "anthropic-news",
+    "credibility_tier": "official",
+    "original_url": "https://www.anthropic.com/conjectures",
+    "title": "Introducing Claude Conjectures Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in bi",
+    "published_at": null,
+    "summary": "Anthropic 推出 Claude Conjectures 并设立高达 1 亿美元的科研资助计划 Anthropic 联合 Claude 在生物学等公共科学数据中挖掘出数万个候选发现，并开放目录及提供高达 1 亿美元的资助，支持科学界进一步验证。 News Introducing Claude Conjectures Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them. Updating the alignment and AI R&D risk asses"
+   },
+   {
+    "id": "c7dbdf1d8e387c3d",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/0xCoach/TaoSheng",
+    "title": "0xCoach/TaoSheng (585★)",
+    "published_at": "2026-12-18T03:44:07Z",
+    "summary": "涛声 TaoSheng：24小时人生上下文记录，用一部手机全天收音 → 转写 → 认人 → AI 整理成待办与记忆，夜里的鼾声、梦话也记录。无需硬件、无需账号，数据只在你手机里。"
+   },
+   {
+    "id": "0b5c4741d1c147be",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/openclaw/openclaw",
+    "title": "openclaw/openclaw (396374★)",
+    "published_at": "2026-12-18T03:44:02Z",
+    "summary": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞"
+   },
+   {
+    "id": "553e1cc54ebc8182",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/pingdotgg/t3code",
+    "title": "pingdotgg/t3code (104122★)",
+    "published_at": "2026-12-18T03:43:35Z",
+    "summary": "The best way to control Claude Code, Codex and more from any computer or phone"
+   },
+   {
+    "id": "de3e2955aed3e931",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/onyx-dot-app/onyx",
+    "title": "onyx-dot-app/onyx (33850★)",
+    "published_at": "2026-12-18T03:42:24Z",
+    "summary": "开源 AI 平台 Onyx 发布，支持连接多款大语言模型 开源 AI 平台 Onyx 提供高级功能的 AI 聊天界面，能够与各种主流大语言模型（LLM）无缝配合使用。 Open Source AI Platform - AI Chat with advanced features that works with every LLM"
+   },
+   {
+    "id": "ec2b8bd43eefd65f",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/NousResearch/hermes-agent",
+    "title": "NousResearch/hermes-agent (273977★)",
+    "published_at": "2026-12-18T03:42:11Z",
+    "summary": "The agent that grows with you"
+   },
+   {
+    "id": "7b553354eb544407",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+    "title": "rohitg00/ai-engineering-from-scratch (83501★)",
+    "published_at": "2026-12-18T03:40:21Z",
+    "summary": "Learn AI Engineering! Learn it. Build it. Ship it for others."
+   },
+   {
+    "id": "a8a35f3c5a45f667",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/Javis603/token-monitor",
+    "title": "Javis603/token-monitor (4589★)",
+    "published_at": "2026-12-18T03:38:45Z",
+    "summary": "Local-first desktop app with multi-device sync. Track token usage, costs, limits, and sessions across 56+ AI coding tools — Claude Code, Codex, Cursor, OpenCode, Antigravity, OpenClaw, and more."
+   },
+   {
+    "id": "6e18aa23e1f0d144",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/heygen-com/hyperframes",
+    "title": "heygen-com/hyperframes (109701★)",
+    "published_at": "2026-12-18T03:32:29Z",
+    "summary": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen."
+   },
+   {
+    "id": "beef767476532531",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/shanraisshan/claude-code-best-practice",
+    "title": "shanraisshan/claude-code-best-practice (72680★)",
+    "published_at": "2026-12-18T03:32:01Z",
+    "summary": "from vibe coding to agentic engineering - practice makes claude perfect"
+   },
+   {
+    "id": "458c04cd04ca960b",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/morluto/rea",
+    "title": "morluto/rea (503067★)",
+    "published_at": "2026-12-18T03:30:20Z",
+    "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools"
+   },
+   {
+    "id": "2a479877d2b07d12",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
+    "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+    "published_at": "2026-12-18T01:32:25Z",
+    "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming."
+   },
+   {
+    "id": "b024dd1ccace99fe",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQdHp2NEhZT3NEUHVfaXE2ZFpVbzVtREdDZWwyaS1uTl84QkZqTk9aYU5fakxHejR1RjJhdGpKREJUaFV4NFNlVmlDSzYtS3UzWFZnQjBPQ0N2UmxiZWxTRGROUnVsWVVQMnZPOHowWkVSWTJsMlZINFpma0k3ZWIzR0IyVmpRZkJ1c253QzRXMHZrM1FmTlBNWGM1bnNGSFd3Qy00U0ZFZ2M3RG9jVUdrYWNFdDhMN01fbEE5cGJZQzdSSnNWNkRWSkJ1T2c4NjN0WVNBNktrMGw5WFZIZTI5TGZLS2FqQ1Fxb2o0eTA3Z01lcElvekExclg5SVpBOUVTcEVya3drSFhDMDBnekhB?oc=5",
+    "title": "North Texas Democrat would create the Texas Department of Artificial Intelligence; files nearly a dozen AI-related bills - WFAA",
+    "published_at": "2026-12-18T01:27:23Z",
+    "summary": "North Texas Democrat would create the Texas Department of Artificial Intelligence; files nearly a dozen AI-related bills &nbsp;&nbsp; WFAA"
+   },
+   {
+    "id": "019c9b4a2a8a02e5",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite",
+    "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+    "published_at": "2026-12-18T01:02:00Z",
+    "summary": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026."
+   },
+   {
+    "id": "069dde50819744c0",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1",
+    "title": "v0.40.24-rc1: server: abort interrupted cloud responses after gin recovery (#20566)",
+    "published_at": "2026-12-18T00:39:27Z",
+    "summary": "server: abort interrupted cloud responses after gin recovery server: combine early cloud response failure tests Co-authored-by: milennalim 6766266+milennalim@users.noreply.github.com"
+   },
+   {
+    "id": "7abe01ac4b23e6ca",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://defensesindepth.bio/mathocalypse-tracker",
+    "title": "Mathocalypse Tracker",
+    "published_at": "2026-12-18T00:33:39Z",
+    "summary": "HN score: 77, comments: 58"
+   },
+   {
+    "id": "2cdcbd56176a6380",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/vultr/deploying-lobehub-ai-agent-harness-27ii",
+    "title": "Deploying LobeHub — AI Agent Harness",
+    "published_at": "2026-12-18T00:30:59Z",
+    "summary": "LobeHub is an agent harness — a workspace in which you find, build, and collaborate with AI agents —..."
+   },
+   {
+    "id": "3ca93efdfa3c5790",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/18/gilad-edelman",
+    "title": "Quoting Gilad Edelman",
+    "published_at": "2026-12-18T00:27:27Z",
+    "summary": "Simon Willison 博客引用评论批评 AI 挤压文学界人类创作者生存空间 博主 Simon Willison 引用 Gilad Edelman 的观点，探讨了 AI 生成内容对文学界、严肃写作者及读者信任造成的负面冲击与行业危机。 The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers"
+   },
+   {
+    "id": "86e4f3173cf8ea21",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMnhKWm9XZkpQLVVMQnprNDY4NkxOV0ViR2pUV2k0NzVzbnpJQWJwRjVoUUZydXZZRzVnYmRMRnRpWlctNWpoRk94U19PVlRNTWhQbGdPT1dVUUVkWnp3SFhheHlMaVhnRG1FSHR6SzFFSnVqUkIzRTlHbG5nMlZqZUh6OVdVRU1QLVRBNVlrcVoyMXlBd2s2UFFyeXlkR05CbDlhdGZYbDhSeW5XMTRCbGt3?oc=5",
+    "title": "MCRP Research Seminar Series Opens with a Look at How AI Is Reshaping Urban Planning - The University of Texas at Arlington",
+    "published_at": "2026-12-18T00:02:50Z",
+    "summary": "MCRP Research Seminar Series Opens with a Look at How AI Is Reshaping Urban Planning &nbsp;&nbsp; The University of Texas at Arlington"
+   },
+   {
+    "id": "6ee398bf14937982",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVllYV0ozQzRRdlFXdjdWYmJIX2xfWjZZbmNXR3dTQU9FWHQ3TndzRHBxUEhIMFR0TTR4R0NwVUxKX2phWFFxZUU1YWY5dk1SU01DUWNmN3NtNFZ5ZmV3ckRsQ3NsLWI0aWwtTkdzUkNHekJycWFFb0gwU2tNdlBKcGo1ZXZpWWRJeTJKM1VTVERBZnpSQUhVeWRSTURzOFFaVEplRHU3NEh3TDF1TnpWcW9DM2tMbDRyRXhibWhR?oc=5",
+    "title": "Embodied AI as the Next Major Evolution of Artificial Intelligence - Robotics Tomorrow",
+    "published_at": "2026-12-17T23:48:28Z",
+    "summary": "Embodied AI as the Next Major Evolution of Artificial Intelligence &nbsp;&nbsp; Robotics Tomorrow"
+   },
+   {
+    "id": "2a314de7e8671607",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+    "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+    "published_at": "2026-12-17T22:51:03Z",
+    "summary": ""
+   },
+   {
+    "id": "872a8b929c87769b",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon",
+    "title": "UK mountains in the Grand Canyon",
+    "published_at": "2026-12-17T22:32:19Z",
+    "summary": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mountain range near where I grew up in Gloucestershire - would fit into the hole. Thanks to GPT-6.3 Astra and a whole lot of prompting I now have an answer! It does... if you flip it upside down first. Download the video (MP4) Tags: gpt , vibe-coding , tools , geospatial , ai , llms , generative-ai"
+   },
+   {
+    "id": "543daecfcd91b460",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOV1VmbE1EbFF4ajRsMWFXV3EzZzRSY3hlT0NYMm5YUW5Va2VNUnlGcTRIa0pWcjk5R243a3BKVEN3b0o0Tmk2MF9mc0ZaLVZDTXJNeVc4VEJpTTRPQmoxMEhfTXhLYk9UNzdsV1BzaFV6YzByYVpmREFnbDhLX2ZzbUlrRHhWbmh4Wm8tNThwWnBYQW5KdUZmNmZacVU2bnd4Q2dwSWRfSlphdGE5MmRWTHdPa0V1dmp5SGFZRW0tZC1zZkJYM2IwdlR4QVl0azVKR1ZFdTBhbV9CWE5wNFFuVkgxdXhpcTFMWkxwRlg3XzM4RzZydHlYQXcyUQ?oc=5",
+    "title": "Early Feasibility Results of Artificial Intelligence Tumor Detection in Blue Light Cystoscopy - Roger Li - UroToday",
+    "published_at": "2026-12-17T22:16:45Z",
+    "summary": "Early Feasibility Results of Artificial Intelligence Tumor Detection in Blue Light Cystoscopy - Roger Li &nbsp;&nbsp; UroToday"
+   },
+   {
+    "id": "7229c1f3964c7c45",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says",
+    "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+    "published_at": "2026-12-17T22:16:36Z",
+    "summary": "The chatbot allegedly encouraged a twenty-seven-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit."
+   },
+   {
+    "id": "0e3e400d5b8b9910",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQ2JJb0UzLTFQaFpteGtRdW9fNUk2WHpoVlZHU3VqZkJoeGFhd05xOGdrU1VBVkI0T3hnSzBPSEZZRHFnS2ZIMFl1Sm1XYmUycnZrNUFtYVN6OEcxQzFMYmh2UVJxZHJiX1o1S1FYRjRTNUZvaFNWR1VUU01FVW5pZktaVDVsak9sZDEycg?oc=5",
+    "title": "The rise of open-weight artificial intelligence models - SC Media",
+    "published_at": "2026-12-17T21:36:05Z",
+    "summary": "The rise of open-weight artificial intelligence models &nbsp;&nbsp; SC Media"
+   },
+   {
+    "id": "a85fc0749bb16577",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
+    "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+    "published_at": "2026-12-17T21:24:34Z",
+    "summary": "A couple of years ago you could catch AI images by counting fingers. Models got better, and people..."
+   },
+   {
+    "id": "11f9faa2f1c43a76",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/17/datasette-paper",
+    "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
+    "published_at": "2026-12-17T21:14:21Z",
+    "summary": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17) Today's Datasette Advent video is the first by a guest presenter: frequent collaborator Alex Garcia demonstrates his collaborative document editing plugin for Datasette, Datasette Paper . This is a really neat plugin! You can edit markdown documents (with multiple authors active at the same time), and you can also drop custom Datasette widgets into the document. Paste in the URL to a filtered table and that table will be embedded in the document, or use slash commands to add custom SQL queries. The "
+   },
+   {
+    "id": "d4dc076afe42155a",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdEFrVWR3MTh1azBWdTJmZ29HekFYU3l1cXZ0U2tlNlBULXlHbjVmdXRKTm9wN1RoM2JTNkRIS1BlSFg1bjcyY2lkX3RBNWM2eDMzT2lvVHd4anNNOHRDMHNwdVBnREdZUS1ZRWxxUGtPbmxmN3VGWUxZd0dlOEFXdkdYcFBpU0g2ZGNwbFZuZkM1d0RYaVFv?oc=5",
+    "title": "To adapt an AI model to a small device, keep its training notes concise - MIT News",
+    "published_at": "2026-12-17T21:00:00Z",
+    "summary": "To adapt an AI model to a small device, keep its training notes concise &nbsp;&nbsp; MIT News"
+   },
+   {
+    "id": "1b4a1f6b47e4e7e4",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident",
+    "title": "Mercor acknowledges customers paused projects after security incident",
+    "published_at": "2026-12-17T20:58:38Z",
+    "summary": "The Mercor CEO addressed allegations over the startup's China business after an anonymous account claiming to work for a competitor retracted its claims."
+   },
+   {
+    "id": "5956159c363735e0",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang",
+    "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
+    "published_at": "2026-12-17T20:52:29Z",
+    "summary": "\"You realize how crazy this is,\" one Senator told Commerce Secretary Howard Lutnick, after Lutnick said that he knows of no way in which Nvidia Jensen Huang put national security at risk."
+   },
+   {
+    "id": "34e3c20996e253af",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOGt5V0RndzE5QVdGelJWRVJNTlJHalV2YkxQVDJQQ2JGTVhuSVFMMzY3SFJDN3plMmpYMkV0aGdMLWxkQU5jMElmRDFjalU0SkVFTWlxT0QtNW52aUFQbnZmZXdxeThCdHN1RWRNYWp0S3BkaWJqVU1lOWFjVjlpQmFKLThrcDlkV3RabnpXOVpfLW5rOEh3WUVrMUxaSkJMX3lDRzJOMVpycWpiSzhNelNOVVBhU05FSDFRek9BeTJnZVBJanVWUWdxWE9uT0pGOE1LUzBGUQ?oc=5",
+    "title": "This Artificial Intelligence (AI) Stock Just Surged 20% in a Day. Buy It Before It Doubles in 3 Years - The Motley Fool",
+    "published_at": "2026-12-17T20:45:02Z",
+    "summary": "This Artificial Intelligence (AI) Stock Just Surged 20% in a Day. Buy It Before It Doubles in 3 Years &nbsp;&nbsp; The Motley Fool"
+   },
+   {
+    "id": "2ea3de41600aa857",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+    "title": "Keycloak authentication bypass/account takeover vulnerability",
+    "published_at": "2026-12-17T20:44:55Z",
+    "summary": "HN score: 302, comments: 82"
+   },
+   {
+    "id": "bf65636dfcf926e8",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVnNNOWpzZTg2ZG1QMTdrbnlFVjgzUkFxRlVwZFdMS19iZ005bWh6UFhBS1NvSUR2X1FWRmZYN3BpUV9QUG53OHU4ZEE0WGFKc3pucnVDSW9raWVxRmwxNkRLMkFmdU9Ea1pUSE5rMnlhZUZ6bjlsX3lyOUY0NDZnX19zaklWWkxVYTI0cVMtQXVEem02STdjVUlRRVlhZzhieFpoSHozR0kzR2t4bmIxVlNHa2hXSmxxQzQxWQ?oc=5",
+    "title": "IonQ vs. SoundHound AI: Is the Quantum Computing or Artificial Intelligence Stock the Better Buy for 2027? - Nasdaq",
+    "published_at": "2026-12-17T20:38:00Z",
+    "summary": "IonQ vs. SoundHound AI: Is the Quantum Computing or Artificial Intelligence Stock the Better Buy for 2027? &nbsp;&nbsp; Nasdaq"
+   },
+   {
+    "id": "5b36d5beb01f796d",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://blog.magnolia-ca.eu/hello",
+    "title": "Magnolia, a free post-quantum CA operated in Europe",
+    "published_at": "2026-12-17T20:30:57Z",
+    "summary": "HN score: 197, comments: 26"
+   },
+   {
+    "id": "11820096eae84205",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1SaDQyVVFpQjc0SmM5eHlXdnROd0JQVnRqUnpIMlllQkdpbjh5ZXhZMWdkb05aM1VsVEppbl9jZUZSYXV0M3l2T1Q0TTNocE5BV2VOYzh0SjhWUkNhanlIcTNB?oc=5",
+    "title": "15 Top Artificial Intelligence Companies in Berlin - Built In",
+    "published_at": "2026-12-17T20:17:56Z",
+    "summary": "15 Top Artificial Intelligence Companies in Berlin &nbsp;&nbsp; Built In"
+   },
+   {
+    "id": "fceabfe70e34b632",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0",
+    "title": "v0.40.24-rc0: model/renderers: support MolmoWeb2 browser actions (#20604)",
+    "published_at": "2026-12-17T20:00:19Z",
+    "summary": "Render MolmoWeb2 prompts with thinking disabled and preserve browser actions as assistant text so the agent can replay them verbatim. Keep literal markup in typed text and avoid advertising generic tools or thinking inherited from Qwen3.5."
+   },
+   {
+    "id": "7c15b92f8f920c91",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china",
+    "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+    "published_at": "2026-12-17T19:55:41Z",
+    "summary": "Lutnick wants to require chip makers to add software to export-controlled chips that would make the chips unusable if they wound up in banned locations."
+   },
+   {
+    "id": "73e1e7dda6881f0a",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it",
+    "title": "Small pipes could be a big business—if Autofac can automate it",
+    "published_at": "2026-12-17T19:30:32Z",
+    "summary": "TechCrunch 报道：风投与 AI 正试图通过 Autofac 自动化工业流体管道制造 风险投资开始深入传统工业硬件领域，探索利用自动化和技术手段改进金属流体管线等基础制造环节。 Venture capital&#8217;s push into industrial hardware tends to take a top-down approach: High-visbility products like rocket ships and nuclear reactors capture the imagination, then as entrepreneurs dig into the nitty gritty of what it takes to make those a reality, new opportunities emerge. The next one? Fluid lines — the piping, typically metal, that carries [&#8230;]"
+   },
+   {
+    "id": "26040c66e29ca444",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+    "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+    "published_at": "2026-12-17T19:24:18Z",
+    "summary": ""
+   },
+   {
+    "id": "12be5a024826a820",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://mistral.ai/news/mistral-5",
+    "title": "Mistral 5 Nano and Flash",
+    "published_at": "2026-12-17T18:33:57Z",
+    "summary": "HN score: 1072, comments: 296"
+   },
+   {
+    "id": "a9fccf7865d28726",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script",
+    "title": "Longevity seekers are usually the bad guys. One couple wants to flip the script.",
+    "published_at": "2026-12-17T18:30:17Z",
+    "summary": "Poor Demi Moore. Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth. The lead characters of Death Becomes Her met an equally awful fate. So did more evidently evil longevity seekers like Harry Potter’s Voldemort. If you think about it, pretty&#8230;"
+   },
+   {
+    "id": "fa4fe6f1d0157298",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models",
+    "title": "Mistral takes aim at China’s open AI dominance with two new models",
+    "published_at": "2026-12-17T18:29:37Z",
+    "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier."
+   },
+   {
+    "id": "c5a093e7cb1bfb6e",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps",
+    "title": "Lovable now lets you vibe-code native iOS and Android apps",
+    "published_at": "2026-12-17T18:09:35Z",
+    "summary": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores."
+   },
+   {
+    "id": "628f07185602d7a6",
+    "category": "media",
+    "source_id": "techcrunch-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app",
+    "title": "Meta’s Muse wants to be the voice of your app",
+    "published_at": "2026-12-17T18:00:31Z",
+    "summary": "The same model powering Muse's voice interactions is now available to developers."
+   },
+   {
+    "id": "ee706ac258555a12",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "published_at": "2026-12-17T17:52:43Z",
+    "summary": ""
+   },
+   {
+    "id": "293e9cf8213772ef",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+    "title": "1Password autofill leaked name, email and partial card numbers",
+    "published_at": "2026-12-17T17:43:42Z",
+    "summary": "HN score: 371, comments: 184"
+   },
+   {
+    "id": "79428cf43613e413",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
+    "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+    "published_at": "2026-12-17T17:00:35Z",
+    "summary": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs. Developers direct AI agents through [&#8230;]"
+   },
+   {
+    "id": "87588e29dd0215bb",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/index/global-post-election-report",
+    "title": "Global post-election report",
+    "published_at": "2026-12-17T17:00:00Z",
+    "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems."
+   },
+   {
+    "id": "a510a3146ad2bf78",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://opencode.ai/changelog/v2.6.0",
+    "title": "Goodbye Electron: Native desktop and web on Rune",
+    "published_at": "2026-12-17T15:01:06Z",
+    "summary": "HN score: 844, comments: 490"
+   },
+   {
+    "id": "c0ff27db0147c4a9",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/gde/does-a-second-gemini-agent-improve-travel-disruption-triage-72e",
+    "title": "Does a Second Gemini Agent Improve Travel Disruption Triage?",
+    "published_at": "2026-12-17T14:55:00Z",
+    "summary": "A 45-minute delay should trigger an alert in my synthetic travel policy. A 44-minute delay should..."
+   },
+   {
+    "id": "de8f6d27aee50bd0",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+    "title": "Bill C-22's passage is a generational mistake",
+    "published_at": "2026-12-17T14:24:52Z",
+    "summary": "HN score: 1332, comments: 366"
+   },
+   {
+    "id": "b95d965b147c946e",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/kenwalger/your-type-is-not-your-contract-5c4j",
+    "title": "Your Type Is Not Your Contract",
+    "published_at": "2026-12-17T14:07:00Z",
+    "summary": "What type systems guarantee, what they don't, and why the distinction matters. Here is a Java method..."
+   },
+   {
+    "id": "030cb47408f89350",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths",
+    "title": "The Download: AI’s year in 10 charts and China’s grip on rare earths",
+    "published_at": "2026-12-17T13:10:00Z",
+    "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. These 10 charts show what changed in AI in 2026 It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some&#8230;"
+   },
+   {
+    "id": "efe2d5c36bb3a59e",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWnhqZjF1Zm51T0VSMkdYYzFmTWQyNllLQnNuMmctSTR1U1h0SzFZUzJ0Q0VUaHBETEhZR1I4b2NNVENESUxGOFYtcVh1WlNzajZhU2NaWi1Xd0dBQkNMbzF2YU5haUdjaktjbGZEWm5NM21vU1ZlNDEzNEtVVlFSaGxOQnNBWldwbmxiLWZETG5GRVEzY1FMQTdHMnVwRDFlQy10VmM0eS1ncWVPZDFzQg?oc=5",
+    "title": "What Pilots Learned from Autopilot Could Change How Doctors Use Artificial Intelligence - Harvard Medical School",
+    "published_at": "2026-12-17T12:00:00Z",
+    "summary": "What Pilots Learned from Autopilot Could Change How Doctors Use Artificial Intelligence &nbsp;&nbsp; Harvard Medical School"
+   },
+   {
+    "id": "ebb129f770739e0c",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517829.html",
+    "title": "推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API",
+    "published_at": "2026-12-17T11:50:19Z",
+    "summary": "跨本体跨任务零样本泛化"
+   },
+   {
+    "id": "4afc952489ae08ce",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517821.html",
+    "title": "还在让AI当打字机？文明奇点照进现实，你的AI也可以自主研究量子物理",
+    "published_at": "2026-12-17T11:48:44Z",
+    "summary": "24小时AI自主科研系统，完全开源"
+   },
+   {
+    "id": "ea0ff1a2a76b4aa1",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china",
+    "title": "Why is the world so worried about China’s control of rare earths?",
+    "published_at": "2026-12-17T11:00:00Z",
+    "summary": "Leaders from the world’s largest economies met this week at the G20 summit, where they discussed huge topics like the war in Ukraine and how to govern artificial intelligence. Also on the agenda? Dysprosium. That’s right, the international political order hinges in part on lanthanide metals—did you have that on your 2026 bingo card? (Lanthanides&#8230;"
+   },
+   {
+    "id": "9ad839d5f9dba25b",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517805.html",
+    "title": "DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片",
+    "published_at": "2026-12-17T10:54:26Z",
+    "summary": "国产算力生态迎来新变量"
+   },
+   {
+    "id": "5f24f6e7a3deed61",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517786.html",
+    "title": "迈向物理 AI 时代：威云创达探索空间智能与算力协同新路径",
+    "published_at": "2026-12-17T10:00:11Z",
+    "summary": "威云创达以空间智能与异构算力底座支撑物理AI落地"
+   },
+   {
+    "id": "fba9e285dd4a58be",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517780.html",
+    "title": "AIROB消费级四足机器人Brio首次公开亮相",
+    "published_at": "2026-12-17T09:49:46Z",
+    "summary": "赛力斯旗下物理AI品牌AIROB的消费级四足机器人——Brio，首次公开亮相"
+   },
+   {
+    "id": "da82f599e542f574",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026",
+    "title": "These 10 charts show what changed in AI in 2026",
+    "published_at": "2026-12-17T09:40:09Z",
+    "summary": "It’s been a crazy year for AI.&#160; The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself.&#160; At the same time, the AI boom continues to concentrate power among a handful of countries and companies, with China quickly catching up to&#8230;"
+   },
+   {
+    "id": "5a15cc44fd843126",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517765.html",
+    "title": "OpenAI Skydive一夜创飞具身智能，宇树才是“大睡理论”面壁人",
+    "published_at": "2026-12-17T09:34:39Z",
+    "summary": ""
+   },
+   {
+    "id": "12cae74910fee015",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517698.html",
+    "title": "762秒出招94次！黑客攻击暴涨800%，「全球第一云」如何反击？",
+    "published_at": "2026-12-17T07:50:00Z",
+    "summary": "亚马逊云科技提出「纵深信任」"
+   },
+   {
+    "id": "1f4df1ec414b5809",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7",
+    "title": "Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99% Token Explosion and Silent Retry Loop",
+    "published_at": "2026-12-17T07:47:07Z",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge What I Built IncidentLens..."
+   },
+   {
+    "id": "ff5abac2887fdba5",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://support.google.com/mail/answer/17101213?hl=en",
+    "title": "Gmail \"Send as\" for third-party accounts is staying",
+    "published_at": "2026-12-17T06:42:36Z",
+    "summary": "HN score: 98, comments: 40"
+   },
+   {
+    "id": "a63494d4114bb39c",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517693.html",
+    "title": "OmAI联汇正式发布 OttoPlex 御行F1 智飞盒子，构筑无人机具身智能通用大脑软硬一体布局！",
+    "published_at": "2026-12-17T06:04:03Z",
+    "summary": "OmAI联汇正式发布 OttoPlex 御行F1 智飞盒子"
+   },
+   {
+    "id": "4a372049f2b75618",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
+    "title": "The Third Cup: Less Is More",
+    "published_at": "2026-12-17T06:00:57Z",
+    "summary": "When Every Fix Adds Another Rule, Perhaps It's Time to Let Something Go. Lena arrived earlier..."
+   },
+   {
+    "id": "c0869021a44a27f2",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517687.html",
+    "title": "覆盖 2.5 亿+真实源码，AnySearch 全面升级代码搜索能力",
+    "published_at": "2026-12-17T05:39:59Z",
+    "summary": "AI 搜索产品 AnySearch 宣布代码搜索能力全面升级"
+   },
+   {
+    "id": "3da19c99a488835c",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25152",
+    "title": "RSIGraph: A Recursively Self-Improving Planner for Scalable Graph Reasoning",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25152v1 Announce Type: new Abstract: Large language models (LLMs) have demonstrated strong capabilities in mathematical reasoning, yet graph algorithmic tasks remain challenging, particularly as graph size and topological complexity increase. A natural approach is to partition a graph into subgraphs and distribute the resulting reasoning subtasks across a multi-agent system. However, the effectiveness of this divide-and-conquer strategy depends critically on graph partitioning and task decomposition. The structural information needed for reasoning varies with both the graph topology"
+   },
+   {
+    "id": "31f5ad18d5b53c1b",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25160",
+    "title": "Calibrating Agentic LLMs for Clinical Prediction",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25160v1 Announce Type: new Abstract: Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination performance, their calibration performance (that is, whether predicted probabilities accurately reflect absolute clinical risk) remains largely unknown. This gap limits their use in high-stakes medical settings, where well-calibrated risk estimates are essential for guiding treatment and prevention decision-making. In this work, we provide conditional theoretical analyses "
+   },
+   {
+    "id": "56b35180d09ac404",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25177",
+    "title": "Does Performance on Educational Tasks Depend on LLMs' Math Ability?",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25177v1 Announce Type: new Abstract: Large language models (LLMs) increasingly serve as base models for math educational tasks, yet the role of their math ability in downstream educational task performance remains unclear. We introduce GradeDescent, which directly studies this relationship by progressively removing grade-level math ability from a pre-trained model, producing a series of grade-level models that have shared architecture and pretraining. Across three downstream student-facing tasks, knowledge tracing, answer scoring and student simulation, math ability generally correl"
+   },
+   {
+    "id": "c5cfef85c2de6778",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25198",
+    "title": "A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25198v1 Announce Type: new Abstract: Evaluating agents on long-horizon scientific workflows requires detailed, task-specific criteria that credit meaningful intermediate progress. PaperBench provides such criteria for machine learning paper reproduction through expert-written hierarchical rubrics, but creating them is expensive and difficult to scale. A rubric-generation agent could automate this process, yet its quality would ordinarily depend on a manually designed prompt and workflow. We ask whether such an agent can instead improve itself from experience. Starting from a minimal"
+   },
+   {
+    "id": "3e189194fb4594f5",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25217",
+    "title": "AIDE: End-to-end agentic AI for inverse structural design of stretchable electronics",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25217v1 Announce Type: new Abstract: Stretchable electronics enable intimate integration with soft, curvilinear and dynamic biological tissues, but their structural design remains slow and expertise-intensive because features that improve stretchability often compromise electrical performance. Here we present AIDE, an autonomous multi-agent framework in which large language models and vision-language models drive an end-to-end reasoning-simulation-optimization loop, coupling finite-element analysis with active-learning optimization to guide each design decision. An AIDE-designed ser"
+   },
+   {
+    "id": "247c41a7c0ab7291",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25247",
+    "title": "Template-Guided General-Purpose Agent for Closed-Loop TCAD Device Optimization",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25247v1 Announce Type: new Abstract: Conventional technology computer-aided design (TCAD) automation faces challenges arising from complex scripting syntax and demanding debugging requirements. Although existing TCAD agents have established an initial paradigm for natural-language-driven device optimization using large language models, their heavy reliance on domain-specific fine-tuning and fixed prompting workflows makes preliminary data preparation laborious. With the rapid development of harness-style coding agents, it has become increasingly feasible to use brief initial instruc"
+   },
+   {
+    "id": "131518bea8fe3daf",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25282",
+    "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "学术界提出 RoVeRSI：利用嘈杂数据流进行递归自我提升的研究 针对工业系统中递归自我提升依赖高质量反馈的痛点，提出利用来自日常交互的噪声反馈进行持续演进的方法。 arXiv:2612.25282v1 Announce Type: new Abstract: Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. In industrial systems, this improvement must continue as user needs and operating conditions change. Providing high-quality feedback for such ongoing evolution can require costly human review or specialized evaluation infrastructure. A more natural choice is to leverage feedbac"
+   },
+   {
+    "id": "bf83c384384f829e",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25352",
+    "title": "Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25352v1 Announce Type: new Abstract: Language agents manage two categories of context: Memory holds what the agent knows (Park et al., 2023; Packer et al., 2023), and Skills hold how it works (Wang et al., 2023; Anthropic, 2025). Both decide what enters the prompt, but neither governs what the prompt costs. For long-running agents, input cost is dominated by the provider's prompt cache. Across 206,753 model calls and 14,022 sessions recorded in a single developer's production workspace on an agent harness for coding and productivity work between July and November 2026, 89.9% of prom"
+   },
+   {
+    "id": "90cbaa6d53f36667",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25357",
+    "title": "Toposes as Bridges for Verifying Semantic Interoperability Across Lifecycle Bill-of-Materials Views",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25357v1 Announce Type: new Abstract: This paper introduces a symbolic AI workflow that combines knowledge representation (geometric theories, bridge morphisms) with automated reasoning (SMT solving) to verify semantic correspondences between heterogeneous data models and to diagnose why they fail. It targets interoperability between engineering, manufacturing and service Bill-of-Materials views in product lifecycle management, where data exchanged between platforms may be structurally correct yet semantically wrong. Schema-matching, ontology-alignment and model-transformation approa"
+   },
+   {
+    "id": "4d7a3e41231326e9",
+    "category": "research",
+    "source_id": "arxiv-cs-ai",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25373",
+    "title": "Predicting Next-Year Wildfire Burn Probability Across Canada from Real-world Observations",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25373v1 Announce Type: new Abstract: Canadian wildfires pose a growing threat to ecosystems, communities, and infrastructure, highlighting the need for reliable spatial predictions of wildfire risk. While process-based simulators (such as BurnP3/BurnP3+) are widely used for long-term hazard assessment, they are not designed to forecast interannual variations in observed fire activity. In this work, we develop a national-scale, 100~m resolution data-driven AI model, trained on observed burned areas rather than simulator outputs, that predicts next-year wildfire burn probability from "
+   },
+   {
+    "id": "ece598ac484cbfef",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25280",
+    "title": "Zero Entropy Speculative Decoding",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25280v1 Announce Type: new Abstract: In speculative decoding, a lightweight draft model proposes a sequence of tokens that a target language model then verifies in parallel across the sequence dimension. A key challenge of speculative decoding is the entropy of the target model can be large, the distribution is unpredictable, and therefore speculation is statistically challenging. However, by fixing the random bits used for stochastic sampling, the target rollout becomes deterministic. In this work we investigate Zero Entropy Speculative Decoding, a natural class of inference algori"
+   },
+   {
+    "id": "563a7c888860f4e9",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25367",
+    "title": "Neural Posterior Inference by Bayesian-Informed Losses",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25367v1 Announce Type: new Abstract: Bayesian inverse problems provide principled image reconstruction together with posterior uncertainty estimates, but accurate inference often requires computationally expensive iterative solvers. We introduce a deterministic deeplearning framework that uses Bayesian-Informed losses during training and does not require precomputed reconstruction targets (ground truth). In the linear-Gaussian setting, our models learn both the Wiener posterior mean and posterior covariance vector actions. We further extend this principle beyond linear-Gaussian infe"
+   },
+   {
+    "id": "47a95ccd3544c50c",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25401",
+    "title": "A Closed-Form Per-Frequency Variance Term for the Ancestral Sampler of Blurring Diffusion",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25401v1 Announce Type: new Abstract: The ancestral sampler of a diffusion model draws each reverse step from the posterior of the forward process, with the network's estimate in the place of the clean image. Even with the exact denoiser, this step has the right mean and too little variance. By the law of total variance it drops the uncertainty that remains about the clean image, and the loss adds up when the steps are few. Existing corrections obtain that uncertainty from the network with extra training or extra evaluations. They do not cover blurring diffusion, whose forward proces"
+   },
+   {
+    "id": "9c81ab87965f68dc",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25419",
+    "title": "Entity J-Space Is an Output Interface, Not the Consumer-Independent Code at the Memory Position",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25419v1 Announce Type: new Abstract: Recent work proposes that the directions found by the Jacobian lens, called J-space, form a global workspace in language models: a shared representation that many downstream computations read. Because J-space is defined by its effect on future token logits, it may instead be a vocabulary-specific readout of a deeper shared representation. We test this with a held-out consumer: a shared representation should causally control a reader whose output space played no part in defining it. In LateBind, a transformer stores an entity before it is told whe"
+   },
+   {
+    "id": "cee83d6b6c99ed6f",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25426",
+    "title": "Capturing High-Frequency Features Using HF-Boost Based Spectrally Adaptive Physics-Informed Neural Networks",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25426v1 Announce Type: new Abstract: Neural networks are known to exhibit spectral bias, often learning low-frequency components faster than high-frequency components. This limitation is especially important in scientific machine learning, where sharp gradients, boundary layers, shocks, and oscillatory solutions may carry substantial high-frequency content. We propose HF-Boost, a spectrally adaptive physics-informed neural network (PINN) training strategy that monitors the PDE residual in Fourier bands and increases the PDE-loss weight when high-frequency residual energy is prominen"
+   },
+   {
+    "id": "5dfb1ef45bc41175",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25429",
+    "title": "A Laboratory Model for Studying a Simplified Transformer",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25429v1 Announce Type: new Abstract: A Transformer used in practice is a complex model with many interacting components. This makes it difficult to understand what each component does and how the model learns to solve a task. To study these questions, we propose a laboratory model: a simplified Transformer applied to a test problem that is simple enough to examine in detail. The simplified Transformer used here has neither softmax in the attention mechanism nor normalization layers. The problem is to find a prescribed motif in a cyclic binary text and mark all positions at which it "
+   },
+   {
+    "id": "760ad4c4271e9a8e",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25436",
+    "title": "Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv 新论文提出 Hindsight Process Reward Model 用于多轮 LLM 智能体强化学习 该论文针对多轮 LLM 智能体的强化学习，提出通过观察完整轨迹在事后（hindsight）打标签的 HPRM，以解决现有过程奖励模型（PRM）观察不全或方向不匹配的问题。 arXiv:2612.25436v1 Announce Type: new Abstract: Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are more effective for RL when labeled in hindsight by observing the full trajectory, including how it unfolds after the current step. However, prior PRM approaches observe only part of the trajectory or read it i"
+   },
+   {
+    "id": "e7b31bb8366a67d9",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25446",
+    "title": "ISACMoE: Modality-Specific Expert Adaptation with CSI-Anchored Selective Fusion for Multimodal Wireless Inference",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25446v1 Announce Type: new Abstract: Reliable connectivity for connected vehicles and autonomous robots depends on understanding how surrounding geometry and motion affect wireless propagation. Radar and LiDAR provide complementary observations of these conditions, yet incorporating their information into wireless inference remains challenging: independently pretrained communication and sensing encoders produce representations with different physical meanings, spatial structures, and feature statistics. We propose ISACMoE, a multimodal architecture that integrates these heterogeneou"
+   },
+   {
+    "id": "f6b4a73fe9ba1e9b",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25458",
+    "title": "Multi-Shift Consensus Distillation for Single-Model Inference",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv:2612.25458v1 Announce Type: new Abstract: Test-time adaptation (TTA) for DHAuDS typically adapts models independently to individual corruption categories, requiring multiple models for multi-category deployment. We propose Multi-Shift Consensus Distillation (MSCD), which exploits correspondence among differently corrupted versions of the same test samples. MSCD uses category-specific teachers, weighted teacher consensus, and knowledge distillation to produce a single student model for inference across all corruption categories. Across 24 settings involving three audio models and four DHA"
+   },
+   {
+    "id": "16e751ca693fb898",
+    "category": "research",
+    "source_id": "arxiv-cs-lg",
+    "credibility_tier": "academic",
+    "original_url": "https://arxiv.org/abs/2612.25509",
+    "title": "Induced Correlation Mixture-of-Experts in Federated Fusion",
+    "published_at": "2026-12-17T05:00:00Z",
+    "summary": "arXiv 新论文提出联邦融合中的诱导相关混合专家模型 针对联邦学习中隐私限制导致专家模型共训练受限的问题，该论文提出一种在后训练阶段利用诱导相关性的 MoE 融合新方法。 arXiv:2612.25509v1 Announce Type: new Abstract: Ensemble methods, including Mixture-of-Experts (MoE), are widely used in modern fusion systems. When experts produce highly correlated outputs, however, redundancy reduces diversity and degrades prediction quality. Existing methods for promoting diversity rely on co-training the experts and are thus limited in privacy-constrained environments such as federated learning. The proposed MoE method works in the post-training phase, exclusively with expert scores, di"
+   },
+   {
+    "id": "4ae02245aa57ad60",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/reptclip/how-to-make-any-free-chatbot-work-with-your-multi-file-codebase-1h5n",
+    "title": "How to Make ANY Free Chatbot Work With Your Multi-File Codebase",
+    "published_at": "2026-12-17T04:37:23Z",
+    "summary": "Every developer using free-tier chatbots runs into the same problem. You open ChatGPT, Claude, or..."
+   },
+   {
+    "id": "2d3017ceadd9ed06",
+    "category": "media",
+    "source_id": "qbitai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.qbitai.com/2026/12/517675.html",
+    "title": "腾讯混元发布Hy Image3.5，支撑精准可控的专业创作工作流",
+    "published_at": "2026-12-17T03:24:00Z",
+    "summary": "内部盲测显示，Hy Image3.5较上一代Hy Image3.5 preview综合能力提升超过30%"
+   },
+   {
+    "id": "d5c838ae7e38afbc",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/17/re2-pyodide",
+    "title": "re2-pyodide v1.1.20261208",
+    "published_at": "2026-12-17T00:42:42Z",
+    "summary": "Release: re2-pyodide v1.1.20261208 Google's re2 library provides a fast and safe regular expression implementation, designed to handle regular expressions from untrusted sources (user-provided expressions, for example) without risk of catastrophic performance edge-cases. It's published as wheels on PyPI for almost every platform, but was missing the Emscripten/Pyodide/WebAssembly build. I shipped my own wheel to PyPI under the name re2-pyodide to close that gap. I'm hoping re2 ships one itself soon, so I can retire this one. For the moment though, you can get a package to install my version fo"
+   },
+   {
+    "id": "a9e79e8ade0e8634",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/business/customer-stories/perfectted",
+    "title": "PerfectTed is making AI everyone’s advantage",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": "OpenAI 官方案例展示 PerfectTed 如何利用 ChatGPT 与 API 扩展业务 OpenAI 发布的客户案例显示，抹茶品牌 PerfectTed 使用 ChatGPT、Codex 及 OpenAI API 来解锁创意并自动化工作流。 Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand."
+   },
+   {
+    "id": "995fb32450b59999",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": ""
+   },
+   {
+    "id": "41ca1e71c1d1023b",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/smolswarm",
+    "title": "SmolSwarm: learning to collaborate through self-distillation",
+    "published_at": "2026-12-17T00:00:00Z",
+    "summary": ""
+   },
+   {
+    "id": "1986f8ffe7740a50",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments",
+    "title": "datasette-enrichments 0.7a0",
+    "published_at": "2026-12-16T22:37:40Z",
+    "summary": "Release: datasette-enrichments 0.7a0 Datasette Enrichments provides a platform for enriching tables in Datasette - by performing actions that work against every row in a table or filtered table, such as geocoding. This new release of the base plugin upgrades enrichments for Datasette's new design, in particular by moving the enrichments interface into a modal dialog similar to how insert/update and alter table work in Datasette core. Enrichments also now integrate with Datasette Agent . You can ask your agent to help modify a table and, if there's an appropriate enrichment, it will pre-populat"
+   },
+   {
+    "id": "0c113c9069004a96",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends",
+    "title": "xkcd 3338: Internet Friends",
+    "published_at": "2026-12-16T22:17:40Z",
+    "summary": "xkcd 发布关于互联网朋友与生成式 AI 的长篇漫画 知名极客漫画 xkcd 发布了题为《Internet Friends》的长篇漫画，探讨互联网历史及生成式 AI 时代的人际关系。 xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms"
+   },
+   {
+    "id": "6d360387e5a52d79",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j",
+    "title": "Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers",
+    "published_at": "2026-12-16T22:04:09Z",
+    "summary": "Gemini Decisions API 升级至 Decision 2：保持原价但提升回答精度 Gemini Decisions 2 替换了旧版本 API，在维持原价的基础上，通过多项基准测试验证了其在客服工单分类和响应上的更高准确率。 Gemini Decision 2 replaces Decision 1 on the Gemini Decisions API at the same price. Six benchmark runs per model on 48 labelled support tickets, a 1 to 100 question latency test, new confidence cutoffs, and an ADK agent switched over and tested in the terminal and the web UI."
+   },
+   {
+    "id": "44308d3a7209351d",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc4",
+    "title": "v0.40.23-rc4: mlxrunner: bypass the file cache for near-capacity Metal loads (#20593)",
+    "published_at": "2026-12-16T20:31:46Z",
+    "summary": "Loading weights can retain the same data in the filesystem cache and in MLX buffers. Near capacity, the extra copy can drive macOS into memory compression before inference starts. Use the Metal working-set limit and host memory headroom to select aligned uncached reads for large weight blobs. Use buffered reads when the estimated budget can cover both copies."
+   },
+   {
+    "id": "426d0015ac991523",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "published_at": "2026-12-16T20:03:38Z",
+    "summary": ""
+   },
+   {
+    "id": "cbbcda11c76e8501",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc3",
+    "title": "v0.40.23-rc3: mlx: add GLM 5.3 and 5.3 Flash support (#20439)",
+    "published_at": "2026-12-16T19:56:31Z",
+    "summary": "Ollama 发布更新：改进工具调用参数解析与 MLX 框架下的 GLM 支持 修复了工具调用中整数渲染为小数的 Bug，优化了嵌套 JSON 对象顺序，并增加了对 MLX 平台 GLM 模型支持。 api: preserve nested tool argument order Preserve nested JSON object order when tool arguments are decoded, edited, and replayed in history. Found while testing inkling-2-mini, where ordering affects publisher-compatible prompts. Retain mutable values and existing scalar/error semantics. Add SDK replay, llama-server, parser/renderer, and fuzz coverage. Nested decoding now takes a second traversal; end-to-end testing found no TTFT, completion-time, or TPS regression. (cherry picked from commit 7c"
+   },
+   {
+    "id": "0163ac1a9db85430",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.27404",
+    "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+    "published_at": "2026-12-16T19:04:53Z",
+    "summary": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitc"
+   },
+   {
+    "id": "032180f87f6f4ed6",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://xkcd.com/3338",
+    "title": "Internet Friends",
+    "published_at": "2026-12-16T18:53:47Z",
+    "summary": "HN score: 2107, comments: 430"
+   },
+   {
+    "id": "feec7e60f78de38d",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/16/sighting-420517649",
+    "title": "California Brown Pelican",
+    "published_at": "2026-12-16T16:35:00Z",
+    "summary": "California Brown Pelican, in Pillar Point Harbor, CA, US It's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding season. International Bird Rescue wrote about this in A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds . They have a large number of pelican patients right now, and would appreciate your financial support . Tags: wildlife"
+   },
+   {
+    "id": "4cebee8e00bfdb0d",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
+    "published_at": "2026-12-16T16:00:35Z",
+    "summary": ""
+   },
+   {
+    "id": "7a61aea33387e604",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid",
+    "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
+    "published_at": "2026-12-16T15:30:02Z",
+    "summary": "Evalsets for the researcher, judge and content builder of Google's multi-agent codelab, run 20 times per case on google-adk 2.16.1, with every count computed in code and a 95% range on every pass rate."
+   },
+   {
+    "id": "e1b99d7fc4612952",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work",
+    "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
+    "published_at": "2026-12-16T14:10:00Z",
+    "summary": "MIT Technology Review 报道互联网机器人泛滥及 AI @ Work 栏目 MIT 科技评论最新时事通讯指出互联网正被机器人全面接管，并介绍了探讨工作场所 AI 应用的新栏目。 This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. Bots have taken over the internet. The data confirms it.&#160; The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because&#8230;"
+   },
+   {
+    "id": "c58100fb1a64f0b8",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it",
+    "title": "Bots have taken over the internet. The data confirms it",
+    "published_at": "2026-12-16T14:00:00Z",
+    "summary": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time.&#160; That&#8217;s the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a kind of Spotify Wrapped for the entire world’s&#8230;"
+   },
+   {
+    "id": "5f6f56d9fead80bc",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai",
+    "title": "Modernizing enterprise infrastructure for AI",
+    "published_at": "2026-12-16T13:30:00Z",
+    "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders are reassessing that strategy, with many seeking to keep key business-critical systems closer to home. Gartner has named hybrid computing the top trend reshaping&#8230;"
+   },
+   {
+    "id": "ecfe77bc504013b9",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "published_at": "2026-12-16T13:29:19Z",
+    "summary": "Pipeline: unknown, likes: 890, downloads: 0"
+   },
+   {
+    "id": "a89db8f6c16f0d6a",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era",
+    "title": "Making data security an advantage in the AI era",
+    "published_at": "2026-12-16T13:00:00Z",
+    "summary": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental challenge in how to make more data accessible without increasing the risk of exposing sensitive information.&#8230;"
+   },
+   {
+    "id": "b274f631b75044d1",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+    "title": "Hugging Face Memo Series",
+    "published_at": "2026-12-16T12:20:44Z",
+    "summary": ""
+   },
+   {
+    "id": "50f455f4e0eb8a77",
+    "category": "jobs",
+    "source_id": "greenhouse-vast",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/vast/jobs/4711403006?gh_jid=4711403006",
+    "title": "Emerging Talent - Manufacturing Engineering Internship",
+    "published_at": "2026-12-16T12:03:18-05:00",
+    "summary": "Location: Long Beach, California, United States | Vast | Qualified candidates must be enrolled in a Bachelor's or Master’s degree program from an accredited college or university in manufacturing engineering, mechanical engineering, aerospace engi…"
+   },
+   {
+    "id": "f6cddf76beef77cc",
+    "category": "jobs",
+    "source_id": "greenhouse-vast",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/vast/jobs/4711400006?gh_jid=4711400006",
+    "title": "Emerging Talent - Mechanical/Aerospace Engineering Internship",
+    "published_at": "2026-12-16T12:03:18-05:00",
+    "summary": "Location: Long Beach, California, United States | Vast | Qualified candidates must be enrolled in a Bachelor's or Master’s degree program from an accredited college or university in mechanical engineering, aerospace engineering, or other related e…"
+   },
+   {
+    "id": "f00b2799fda727fe",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/16/1153290/introducing-ai-work",
+    "title": "Introducing AI @ Work",
+    "published_at": "2026-12-16T10:00:00Z",
+    "summary": "For more than 125 years, we’ve been writing about the ways technology is changing the world. In recent years that has meant we have concentrated much of our attention on AI. Our journalism has dug into how the technology is being developed, who is building it, how it works, and what effects it is having&#8230;"
+   },
+   {
+    "id": "f79771a8cc487be1",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
+    "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+    "published_at": "2026-12-16T08:37:07Z",
+    "summary": "Will nobody use browsers anymore, with pieces of websites popping up inside our conversations with..."
+   },
+   {
+    "id": "592384fe32320ef2",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.26110",
+    "title": "AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels",
+    "published_at": "2026-12-16T08:06:26Z",
+    "summary": "In GNSS-denied road tunnels, LiDAR-Inertial Odometry (LIO) faces high vehicle speeds, severe geometric degeneracy along the tunnel extension direction, and dense dynamic traffic, which often cause significant drift and altitude divergence in existing methods. To address these challenges, we propose AA-LIO, an axis-aware LIO system for dynamic and geometrically degenerate road tunnels. Built upon a bump-image-enhanced voxel map and its intensity extension, AA-LIO employs a lightweight online tunnel detector to activate an axis-aware branch upon entering a tunnel. Specifically, we first estimate"
+   },
+   {
+    "id": "9c7bb4d79a1a639c",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc2",
+    "title": "v0.40.23-rc2: ci: install Windows dependencies from the runner temp dir (#20565)",
+    "published_at": "2026-12-16T06:11:28Z",
+    "summary": "ci: install Windows dependencies from the runner temp dir Windows refuses to delete a file that a lingering installer child still has open, which flaked the Windows build on its cleanup step. Download to $env:RUNNER_TEMP instead and leave the file for the runner to discard. ci: export release payloads with the tar exporter The local exporter deadlocks on large trees ( moby/buildkit#2950 , tonistiigi/fsutil#282 ): the amd64 archive stalls at \"copying files\" with no progress and no error. The tar exporter is a single stream, so export a tar and unpack it into dist/."
+   },
+   {
+    "id": "603302508d064f5e",
+    "category": "community",
+    "source_id": "simon-willison-blog",
+    "credibility_tier": "community",
+    "original_url": "https://simonwillison.net/2026/Dec/16/datasette",
+    "title": "datasette 1.0a49",
+    "published_at": "2026-12-16T05:30:37Z",
+    "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also features a new API explorer - try that out here - as well as an improved system for tracking and then debugging permission checks. Datasette tracks the 200 most recent permission checks that were performed, so users with the permissions-debug permission can debug permissions policies. This interface was pretty noisy, since a "
+   },
+   {
+    "id": "38a350827d764ea8",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc1",
+    "title": "v0.40.23-rc1: mlx: add Nemotron 3.5 Decision 8B support (#20553)",
+    "published_at": "2026-12-16T04:13:44Z",
+    "summary": "Score each System One question with a bidirectional Ministral read and use the checkpoint's label tokens. Reuse Llama weights and MLP layers without changing causal Llama attention or its cache behavior. Import the decision metadata and trained template for BF16 and mixed NVFP4 checkpoints. Preserve scalar-scaled E4M3 weights as MXFP8 with unit group scales and the original per-tensor multiplier."
+   },
+   {
+    "id": "158554b0857a615e",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.25719",
+    "title": "SCOUT: Task-Driven Robotic Ultrasound Scanning for Anatomical Target Localization",
+    "published_at": "2026-12-16T01:28:18Z",
+    "summary": "A robot localizing a lumbar vertebra under a limited acquisition budget must choose each probe motion before it can see the candidate images. A clear view may repeat a boundary already observed and do little to reduce localization error. We introduce Sequential Cross-modal Observation for Ultrasound Targeting (SCOUT), which uses a fixed localizer to estimate an L4 reference point from tracked ultrasound images. Offline, we replay alternative next views from dense scans and label each by the signed reduction in error from the same starting estimate. A geometric scorer learns to rank motions bef"
+   },
+   {
+    "id": "b9e09e746230010f",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "title": "How Deutsche Telekom turns conversation into connection",
+    "published_at": "2026-12-16T00:00:00Z",
+    "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation."
+   },
+   {
+    "id": "620dd4cd8a62a45f",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+    "title": "How Brex is testing Daybreak to speed up security reviews",
+    "published_at": "2026-12-16T00:00:00Z",
+    "summary": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews."
+   },
+   {
+    "id": "21f8014500f758da",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/tokenizers-v1-release",
+    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+    "published_at": "2026-12-16T00:00:00Z",
+    "summary": ""
+   },
+   {
+    "id": "90f9afbd38025bdb",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.26671",
+    "title": "PMM: Physicalizing the Motion Manifold through Supervised Tracking",
+    "published_at": "2026-12-16T00:00:00Z",
+    "summary": "Kinematic motion generators learn the motion manifold of captured data, yet their residual errors surface as motion that no body could perform. Physics-based tracking executes generated motion on a simulated body, but its policy is trained on captured motion or on the output of a fixed generator, so the body's response never reaches the generator that caused it. We present PMM, the first framework that trains a kinematic generator together with its tracking policy and returns this response to the generator as a first-order gradient, thereby physicalizing the motion manifold. A tracking policy "
+   },
+   {
+    "id": "f32437f6f03eec58",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
+    "title": "Lyria 4: Evolving music generation into co-production",
+    "published_at": "2026-12-15T18:01:30Z",
+    "summary": ""
+   },
+   {
+    "id": "4e15380ee7ce05b5",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/index/the-judgement-bubble",
+    "title": "The judgement bubble",
+    "published_at": "2026-12-15T18:00:00Z",
+    "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI."
+   },
+   {
+    "id": "e86aae62215a24bc",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "title": "Dynamic Weird Machine Programming",
+    "published_at": "2026-12-15T18:00:00Z",
+    "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought."
+   },
+   {
+    "id": "c6f69cb6981c8bfd",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "published_at": "2026-12-15T17:53:30Z",
+    "summary": ""
+   },
+   {
+    "id": "b0322f4778df8572",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+    "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+    "published_at": "2026-12-15T15:47:52Z",
+    "summary": ""
+   },
+   {
+    "id": "a83e276b86e03943",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+    "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+    "published_at": "2026-12-15T15:13:08Z",
+    "summary": ""
+   },
+   {
+    "id": "1086df532133e0b8",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7984564003",
+    "title": "Manufacturing Engineering Intern Summer 2027",
+    "published_at": "2026-12-15T14:32:20-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship"
+   },
+   {
+    "id": "52819283b96f6911",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5302147007?gh_jid=5302147007",
+    "title": "2027 Engineering Systems Intern",
+    "published_at": "2026-12-15T13:49:34-05:00",
+    "summary": "Location: Costa Mesa, California, United States | Anduril Industries | Identifying and piloting opportunities to leverage Anduril’s AI capabilities tools to unlock increased speed, accuracy, and efficiency within Anduril’s engineering system’s activities. | Must be pursuing a bachelor’s or master’s degree in Mechanical Engineering, Electrical Engineering, Computer Science, Software Engineering, or a related technical field. | python"
+   },
+   {
+    "id": "076c75a52d82ae1f",
+    "category": "media",
+    "source_id": "mit-tech-review",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones",
+    "title": "The Download: Teaching robots to move and the AI clone economy",
+    "published_at": "2026-12-15T13:10:00Z",
+    "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. AI taught robots to think. Now they need to learn to move. —Pulkit Agrawal, director of the Improbable AI Lab at MIT CSAIL and cofounder of Eka Robotics Today’s robots are&#8230;"
+   },
+   {
+    "id": "6bcd9765918e3814",
+    "category": "jobs",
+    "source_id": "greenhouse-divergent",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/divergent/jobs/5393519008",
+    "title": "Summer 2027 Business Intelligence Intern",
+    "published_at": "2026-12-15T13:02:19-05:00",
+    "summary": "Location: Torrance, California, United States | Divergent | …ytics and enhancing our underlying data infrastructure to enable AI workflows and agents. | Education: Undergraduate or first‑year master’s in Business Analytics, Data Science, Economics, Management Information Systems, Computer Science, or related fields | python, sql"
+   },
+   {
+    "id": "8fe1f17517cd3c03",
+    "category": "jobs",
+    "source_id": "greenhouse-divergent",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/divergent/jobs/5393537008",
+    "title": "Summer 2027 Data & Process Analytics Intern",
+    "published_at": "2026-12-15T13:02:19-05:00",
+    "summary": "Location: Torrance, California, United States | Divergent | Undergraduate or first‑year master’s in Industrial Engineering, Systems Engineering, Operations Research, or Data Science | python"
+   },
+   {
+    "id": "8ff0598bfc8e3553",
+    "category": "jobs",
+    "source_id": "greenhouse-divergent",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/divergent/jobs/5350151008",
+    "title": "Summer 2027 Engineering Intern",
+    "published_at": "2026-12-15T13:02:19-05:00",
+    "summary": "Location: Torrance, California, United States | Divergent | Qualified candidates must be enrolled in a Bachelor's or Master’s degree program from an accredited college or university studying Mechanical Engineering, Aerospace Engineering, Computer Sci… | python"
+   },
+   {
+    "id": "6a9a4be580665882",
+    "category": "jobs",
+    "source_id": "greenhouse-divergent",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/divergent/jobs/5393546008",
+    "title": "Summer 2027 Supply Chain Intern",
+    "published_at": "2026-12-15T13:02:19-05:00",
+    "summary": "Location: Torrance, California, United States | Divergent | Currently pursuing a Bachelor’s or Master’s degree in Supply Chain Management, Industrial Engineering, Business, Operations Management, or a related field."
+   },
+   {
+    "id": "185039f06f1e9684",
+    "category": "jobs",
+    "source_id": "greenhouse-divergent",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/divergent/jobs/5376576008",
+    "title": "Summer 2027 Legal Intern",
+    "published_at": "2026-12-15T13:02:19-05:00",
+    "summary": "Location: Torrance, California, United States | Divergent"
+   },
+   {
+    "id": "b5a9501a7b41853c",
+    "category": "jobs",
+    "source_id": "greenhouse-divergent",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/divergent/jobs/5393542008",
+    "title": "Summer 2027 Learning Architecture and Design Intern",
+    "published_at": "2026-12-15T13:02:19-05:00",
+    "summary": "Location: Torrance, California, United States | Divergent | Master’s or PhD candidate in Instructional Design, Learning Sciences, Adult & Continuing Education, or related field (Organizational Psychology or Behavioral Science welcome with strong lear…"
+   },
+   {
+    "id": "13dd45339dd7843b",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7984943003",
+    "title": "Manufacturing Engineering Intern Spring 2027",
+    "published_at": "2026-12-15T12:32:07-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship"
+   },
+   {
+    "id": "9d2ad3d4c54e9ded",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8013534003",
+    "title": "Export Compliance Intern Spring 2027",
+    "published_at": "2026-12-15T11:32:43-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate degree program in a Business Administration, Operations Management, Information Security or related disciplines and have at least one …"
+   },
+   {
+    "id": "bc845128a0000858",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7998598003",
+    "title": "Electrical Engineering Intern Summer 2027",
+    "published_at": "2026-12-15T11:32:40-05:00",
+    "summary": "Location: Pasadena, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, computer engineering, electrical engineering, or related discipline and have at least one semester o…"
+   },
+   {
+    "id": "b4ba7fdc5008de06",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990683003",
+    "title": "Electrical Engineering Intern Summer 2027",
+    "published_at": "2026-12-15T11:32:38-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, computer engineering, computer science, electrical engineering, physics or math discipline and have … | python"
+   },
+   {
+    "id": "3e8bb7dfff20e6fe",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990365003",
+    "title": "Fluid Component Intern Summer 2027",
+    "published_at": "2026-12-15T11:32:36-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate degree program in Aerospace, Aeronautical, Astronautical or Mechanical Engineering discipline and have at least one semester of school… | python"
+   },
+   {
+    "id": "3c62ee5d4c63baf7",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7989063003",
+    "title": "Indirect Procurement Intern Summer 2027",
+    "published_at": "2026-12-15T11:17:26-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate program in Supply Chain, Business Administration, Operation Management, or relevant field and have at least one semester of school rem… | python"
+   },
+   {
+    "id": "49bfb4b7921cf059",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7984600003",
+    "title": "Additive Manufacturing Intern Summer 2027",
+    "published_at": "2026-12-15T11:17:24-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship"
+   },
+   {
+    "id": "ed292ea89a82e2a9",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.24235",
+    "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
+    "published_at": "2026-12-15T11:04:56Z",
+    "summary": "Recent agentic manipulation systems pair pretrained robot policies with vision-language models (VLMs) for high-level planning and failure recovery. However, even with accurate planning, execution remains bottlenecked by imprecise action proposals causing irreversible failures beyond post-hoc intervention. In this work, we propose ARISE (Action Rehearsal with Iterative Stage-wise Evolution), in which a VLM inspects each proposed tool-center-point (TCP) trajectory before execution. Using images and on-demand 3D point queries, the VLM assesses the trajectory's expected physical consequences and d"
+   },
+   {
+    "id": "33f75fa8623c51b0",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+    "title": "Gemini Decision 2: A frontier decision model",
+    "published_at": "2026-12-15T09:55:26Z",
+    "summary": ""
+   },
+   {
+    "id": "4e8d7ac29fe69b03",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "title": "How Meesho lets AI clear low-risk pull requests",
+    "published_at": "2026-12-15T08:00:00Z",
+    "summary": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review."
+   },
+   {
+    "id": "297804c941d40c1c",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/index/enterprise-ai-in-2027",
+    "title": "AI use is accelerating. So is the gap between companies.",
+    "published_at": "2026-12-15T06:00:00Z",
+    "summary": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027."
+   },
+   {
+    "id": "1e8315f87ebad291",
+    "category": "company",
+    "source_id": "huggingface-blog",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/blog/diffusersjs",
+    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+    "published_at": "2026-12-15T00:00:00Z",
+    "summary": ""
+   },
+   {
+    "id": "d41e3dc39fce30c4",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered",
+    "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
+    "published_at": "2026-12-14T21:38:06Z",
+    "summary": "The NemesIIS fallout is still very much in play."
+   },
+   {
+    "id": "974ad9b2839a5e5f",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/index/norad-tracks-santa-2026",
+    "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+    "published_at": "2026-12-14T20:00:00Z",
+    "summary": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story."
+   },
+   {
+    "id": "0bc13771c62be150",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0",
+    "title": "v0.40.23-rc0",
+    "published_at": "2026-12-14T19:57:38Z",
+    "summary": "llama.cpp: version bump b13269 ( #20489 )"
+   },
+   {
+    "id": "db0dc8bb8f489155",
+    "category": "company",
+    "source_id": "openai-news",
+    "credibility_tier": "official",
+    "original_url": "https://openai.com/index/meet-skydive",
+    "title": "Meet Skydive",
+    "published_at": "2026-12-14T18:00:00Z",
+    "summary": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works."
+   },
+   {
+    "id": "35cd8b0f12fee8c3",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8232634003",
+    "title": "Flight Software Intern Summer 2027",
+    "published_at": "2026-12-14T17:43:32-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate degree program in Computer science, computer engineering, or software engineering, electrical engineering or related field and have at… | python, git"
+   },
+   {
+    "id": "2a9fbd37042fcbf7",
+    "category": "jobs",
+    "source_id": "greenhouse-rocketlab",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990245003",
+    "title": "People & Culture Intern Summer 2027",
+    "published_at": "2026-12-14T17:43:32-05:00",
+    "summary": "Location: Long Beach, CA | Rocket Lab | Must be enrolled in a bachelor’s, master's or doctorate program in Business Administration, Human Resources, Management or related field and have at least one semester of school remaining po…"
+   },
+   {
+    "id": "2331a1e504cc3fc7",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better",
+    "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+    "published_at": "2026-12-14T17:00:57Z",
+    "summary": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots [&#8230;]"
+   },
+   {
+    "id": "37049d96316e1c3d",
+    "category": "company",
+    "source_id": "deepseek-news",
+    "credibility_tier": "official",
+    "original_url": "https://api-docs.deepseek.com/zh-cn/news/news261214",
+    "title": "DeepSeek-V4.1-Flash-1214 更新",
+    "published_at": "2026-12-14T00:00:00Z",
+    "summary": "DeepSeek V4.1 Flash 通过英伟达 GPU 和昇腾 950DT 联合训练，现已迭代至最新版本 DeepSeek-V4.1-Flash-1214，官方网页端、APP 与 API 模型已同步变更为新模型。API 调用方式与价格保持不变，仍使用deepseek-flash即可访问最新模型。"
+   },
+   {
+    "id": "050531955e6e3c09",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "published_at": "2026-12-12T15:40:56Z",
+    "summary": "Pipeline: image-text-to-text, likes: 3635, downloads: 66827"
+   },
+   {
+    "id": "6b1b1d6f97a15bdc",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles",
+    "title": "VMware now requires “entitlement-verified logins” to access support articles",
+    "published_at": "2026-12-11T21:21:37Z",
+    "summary": "This will boost \"platform security,\" Broadcom tells Ars."
+   },
+   {
+    "id": "a6190633a2e8b453",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5274037007?gh_jid=5274037007",
+    "title": "2027 Machine Learning Engineer Intern",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Location: Santa Ana, California, United States | Anduril Industries | Must be pursuing a bachelor’s or master’s degree in Computer Science, Computer Engineering, Data Science, Mathematics, Statistics, Electrical Engineering, or a related field. | pytorch, tensorflow, machine learning, docker, python, git"
+   },
+   {
+    "id": "f018f178e3298aa8",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5271672007?gh_jid=5271672007",
+    "title": "2027 Business Operations Engineer Intern",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Anduril Industries 招募 2027 Business Operations Engineer 实习生（含南加州 Costa Mesa 岗位） 面向计算机或相关专业本硕学生的运营工程实习，地点包含加州 Costa Mesa，涉及 Python、React、TypeScript 和 SQL 技术栈。 Location: Ashville, Ohio, United States; Costa Mesa, California, United States | Anduril Industries | …st-class, operational software solutions that leverages data and AI to build and operate our products rapidly, at scale. | Must be pursuing a bachelor’s or master’s degree in Computer Science, Engineering, Physics, or a related field. | python, react, typescript, sql"
+   },
+   {
+    "id": "d35bfc62b9c786bb",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5291546007?gh_jid=5291546007",
+    "title": "2027 Optical Payload Engineer Intern",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Location: Costa Mesa, California, United States | Anduril Industries | …load data calibration algorithms and data products and work with computer vision and flight software engineers to integrate these algorithms into the processing pipeline | Must be pursuing a bachelor’s or master’s degree in Systems Engineering, Physics, Mechanical Engineering, Electrical Engineering, or a related field. | python"
+   },
+   {
+    "id": "5323afa5ccc54f48",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5271686007?gh_jid=5271686007",
+    "title": "Winter 2027 Business Operations Engineer Co-op",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Anduril Industries 招募 2027 冬季商业运营工程实习生 Anduril Industries 在加州科斯塔梅萨和俄亥俄州阿什维尔招聘 2027 冬季商业运营工程实习生。要求攻读计算机科学、工程学或物理等相关专业的本科或硕士学位，熟悉 python、react、typescript、sql。 Location: Ashville, Ohio, United States; Costa Mesa, California, United States | Anduril Industries | …st-class, operational software solutions that leverages data and AI to build and operate our products rapidly, at scale. | Must be pursuing a bachelor’s or master’s degree in Computer Science, Engineering, Physics, or a related field. | python, react, typescript, sql"
+   },
+   {
+    "id": "23a16fc8d886a75e",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5273039007?gh_jid=5273039007",
+    "title": "2027 Product Data Quality Co-op",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Location: Santa Ana, California, United States | Anduril Industries | Must be pursuing a bachelor’s or master’s degree in Mechanical Engineering, Industrial Engineering, Systems Engineering, Aerospace Engineering, Computer Science, or a related field. | python"
+   },
+   {
+    "id": "407c293c0e748a80",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5148079007?gh_jid=5148079007",
+    "title": "2027 Software Engineer Intern",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Location: Atlanta, Georgia, United States; Boston, Massachusetts, United States; Broomfield, Colorado, United States; Colorado Springs, Colorado, United States; Costa Mesa, California, United States; Fort Collins, Colorado, United States; Irvine, California, United States; Reston, Virginia, United States; Seattle, Washington, United States | Anduril Industries | Must be pursuing a bachelor’s or master’s degree in Computer Science, Computer/Software Engineering, Mathematics, Physics, or a related field. | python, java"
+   },
+   {
+    "id": "66f64e739c27c157",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5261731007?gh_jid=5261731007",
+    "title": "2027 Brand Marketing Intern",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Location: Costa Mesa, California, United States | Anduril Industries | Must be pursuing a bachelor’s or master’s degree in Marketing, Communications, Journalism, English, Business, or a related field."
+   },
+   {
+    "id": "ad70da03b298c73a",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5271826007?gh_jid=5271826007",
+    "title": "2027 Business Operations Intern - Connected Warfare",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Location: Costa Mesa, California, United States; Seattle, Washington, United States; Washington, District of Columbia, United States | Anduril Industries | Must be pursuing a bachelor’s or master’s degree in Business Operations, Business Analytics, or a related field. | sql"
+   },
+   {
+    "id": "09a8a338dd3d308c",
+    "category": "jobs",
+    "source_id": "greenhouse-andurilindustries",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/andurilindustries/jobs/5300647007?gh_jid=5300647007",
+    "title": "2027 Business Systems Engineer Intern",
+    "published_at": "2026-12-11T17:32:28-05:00",
+    "summary": "Location: Costa Mesa, California, United States | Anduril Industries | Must be pursuing a bachelor’s or master’s degree in Computer Science, Information Systems, Software Engineering, or a related technical field. | python, typescript, javascript, sql"
+   },
+   {
+    "id": "c7e5fbfad4d2aeee",
+    "category": "opensource",
+    "source_id": "ollama-releases",
+    "credibility_tier": "official",
+    "original_url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+    "title": "v0.40.22",
+    "published_at": "2026-12-11T15:53:01Z",
+    "summary": "Ollama v0.40.22 发布，支持 MLX 会话分页与 DeepSeek V4.1 Flash Ollama 更新至 v0.40.22，为 Apple 硬件上的 MLX 运行时引入自动会话分页功能，并新增支持 DeepSeek V4.1 Flash 多模态模型（需大显存）。 Conversation paging Ollama's MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt. Paging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk fr"
+   },
+   {
+    "id": "7ca95df875c0ffa1",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion",
+    "title": "Easing power grid congestion",
+    "published_at": "2026-12-11T14:59:34Z",
+    "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds."
+   },
+   {
+    "id": "cc4ccb2d5094c4f3",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356525?gh_jid=8356525",
+    "title": "Technical Game Design Intern - Summer 2027",
+    "published_at": "2026-12-11T09:29:22-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "225b05dda41848ae",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+    "title": "ACE-Music/ACE-Music-V1-Flash",
+    "published_at": "2026-12-11T04:24:00Z",
+    "summary": "Pipeline: text-to-audio, likes: 1097, downloads: 9008"
+   },
+   {
+    "id": "6cf5b858ed59d506",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.17885",
+    "title": "DashWorld: Benchmarking Visual World Modeling on Dashboards",
+    "published_at": "2026-12-11T00:00:00Z",
+    "summary": "Interactive dashboards are critical for data analysis in healthcare, business, and other domains. To collaborate effectively in this setting, however, an AI model must do more than understand what a dashboard currently shows: it must predict the visual consequences of an interaction, such as filtering, selection, or navigation, before observing its outcome. In essence, it needs a reliable world model of the dashboard, allowing it to plan and evaluate candidate interactions without executing them. Yet whether recent vision-language models (VLMs) and instruction-based image editing (IIE) models "
+   },
+   {
+    "id": "2eff0a45181ecbdf",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries",
+    "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+    "published_at": "2026-12-10T21:02:53Z",
+    "summary": "Thousands of organizations have already been hit by NemesIIS exploits. Many may not know it."
+   },
+   {
+    "id": "a66c1182f9780ed0",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio",
+    "title": "Accurate, robust transcription for real-world audio",
+    "published_at": "2026-12-10T17:06:40Z",
+    "summary": ""
+   },
+   {
+    "id": "5e9bf995b7e4fcaa",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356815?gh_jid=8356815",
+    "title": "Motion Graphics Art Intern - Summer 2027",
+    "published_at": "2026-12-10T17:05:12-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "f3b98ebd5cc3efb0",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+    "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+    "published_at": "2026-12-10T13:59:25Z",
+    "summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species."
+   },
+   {
+    "id": "3a1cc4678461752f",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin",
+    "title": "Backblaze customer found a tracking pixel that sent user file names to LinkedIn",
+    "published_at": "2026-12-09T19:24:38Z",
+    "summary": "Backblaze accidentally added a Facebook pixel to some website pages in 2021, too."
+   },
+   {
+    "id": "2141d280be8bce09",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356873?gh_jid=8356873",
+    "title": "Illustration Art Intern, Teamfight Tactics - Summer 2027",
+    "published_at": "2026-12-09T17:37:15-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "5fa7215504bdb79f",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.14378",
+    "title": "Dataset as Policy: Generalizing Dexterity through Agentic Composition",
+    "published_at": "2026-12-09T00:00:00Z",
+    "summary": "Imitation learning has brought fine manipulation to multi-fingered robot hands, but every new object, scene, or task still calls for new teleoperated demonstrations and further training. Coding agents built on large language models follow new instructions without robot data, yet they struggle to produce the contact-rich finger motion that dexterous manipulation requires. We present Dataset as Policy (DaP), in which a coding agent adapts and composes contact motions from human demonstrations into programs for new tasks. We segment a public 300-hour teleoperation dataset of two 22-DoF tactile ha"
+   },
+   {
+    "id": "13fa33bfc2287433",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356830?gh_jid=8356830",
+    "title": "Rendering Technical Art Intern, League of Legends - Summer 2027",
+    "published_at": "2026-12-08T20:18:55-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "a2d5bce64ecbe78e",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356716?gh_jid=8356716",
+    "title": "Data Engineering Intern - Summer 2027",
+    "published_at": "2026-12-08T20:16:35-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games | docker, aws, python, java, sql, git"
+   },
+   {
+    "id": "bd814732662e9a96",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356807?gh_jid=8356807",
+    "title": "Rendering Technical Art Intern (Lighting), League of Legends - Summer 2027",
+    "published_at": "2026-12-08T20:16:03-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "3f9918e7c41b485c",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8354416?gh_jid=8354416",
+    "title": "Community Manager Intern - Summer 2027",
+    "published_at": "2026-12-08T20:14:49-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "306b7bb2cf0a244d",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356866?gh_jid=8356866",
+    "title": "Concept Art Intern, Teamfight Tactics - Summer 2027",
+    "published_at": "2026-12-08T20:13:37-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "775de85480a80110",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356855?gh_jid=8356855",
+    "title": "Animation Art Intern - Summer 2027",
+    "published_at": "2026-12-08T20:13:18-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "36afc737448cdd55",
+    "category": "jobs",
+    "source_id": "greenhouse-riotgames",
+    "credibility_tier": "official",
+    "original_url": "https://www.riotgames.com/en/work-with-us/job/8356358?gh_jid=8356358",
+    "title": "Social Media Manager Intern - Summer 2027",
+    "published_at": "2026-12-08T20:12:58-05:00",
+    "summary": "Location: Los Angeles, USA | Riot Games"
+   },
+   {
+    "id": "c5d2b7d69242908a",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand",
+    "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
+    "published_at": "2026-12-08T19:44:47Z",
+    "summary": "Executive floats pre-release testing or halting of models \"deemed too dangerous.\""
+   },
+   {
+    "id": "6cad49a270ff9675",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity",
+    "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+    "published_at": "2026-12-08T16:12:03Z",
+    "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations automation. Following [&#8230;]"
+   },
+   {
+    "id": "d8b919d25b6982d0",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images",
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "published_at": "2026-12-08T14:20:38Z",
+    "summary": ""
+   },
+   {
+    "id": "8c371d069bd292e6",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains",
+    "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+    "published_at": "2026-12-07T23:05:46Z",
+    "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel hits the dirt. Robotics working alongside people on factory floors are making everything from cars to supercomputers as safely and efficiently as possible. But [&#8230;]"
+   },
+   {
+    "id": "3004f5d5b76a50ef",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/neurips-open-models-research",
+    "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+    "published_at": "2026-12-07T22:09:17Z",
+    "summary": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open models they can own and adapt to tackle those challenges. The conference takes place through Saturday, Dec. 12, in Sydney, with satellite events in Atlanta [&#8230;]"
+   },
+   {
+    "id": "d98f4525ecde45e3",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+    "title": "ukisai/Swift-Qwen4-35B-A3B",
+    "published_at": "2026-12-07T18:55:29Z",
+    "summary": "Pipeline: image-text-to-text, likes: 696, downloads: 5602"
+   },
+   {
+    "id": "fd31551531dd98a8",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "published_at": "2026-12-07T17:02:52Z",
+    "summary": "Pipeline: image-to-image, likes: 1263, downloads: 431816"
+   },
+   {
+    "id": "e8a492be246526c2",
+    "category": "jobs",
+    "source_id": "greenhouse-waymo",
+    "credibility_tier": "official",
+    "original_url": "https://careers.withwaymo.com/jobs?gh_jid=8198582",
+    "title": "2027 Summer Intern, MBA, Salesforce Product Owner",
+    "published_at": "2026-12-07T14:48:05-05:00",
+    "summary": "Location: Los Angeles, California, United States | Waymo"
+   },
+   {
+    "id": "f3c6affeb65df020",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.09152",
+    "title": "LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation",
+    "published_at": "2026-12-05T20:14:26Z",
+    "summary": "High-resolution text-to-image generation aims to synthesize images far beyond the training resolution of a diffusion model from a text prompt alone. Existing training-free methods either run a large backbone on the whole canvas, which leaves its trained token grid and pays quadratic attention at the target size, or fuse predictions over native-resolution windows. The latter keeps every call native, yet suffers from layout inconsistency, because each window sees only its own crop, and content-blind computation, because a clear sky and dense texture receive the same network depth. We observe tha"
+   },
+   {
+    "id": "1a0b3b89eb0d40e0",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "published_at": "2026-12-05T18:27:15Z",
+    "summary": "Pipeline: image-text-to-text, likes: 2473, downloads: 5480647"
+   },
+   {
+    "id": "f3cbf77cada1bcf1",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "published_at": "2026-12-04T06:23:33Z",
+    "summary": "Pipeline: image-text-to-text, likes: 4226, downloads: 13846172"
+   },
+   {
+    "id": "ea7734d0f552444b",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.06836",
+    "title": "Φ-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation",
+    "published_at": "2026-12-04T00:00:00Z",
+    "summary": "World Action Models (WAMs) have demonstrated the effectiveness of future scene prediction for robotic manipulation. However, existing WAMs predict either pixel-level futures or generic latent representations, both of which may contain control-irrelevant information, such as background and illumination changes. Moreover, predicted futures may deviate from actual outcomes under occlusion, contact ambiguity, and distribution shifts, potentially misleading action generation. We argue that effective robotic foresight requires addressing both what to predict and how predicted futures should influenc"
+   },
+   {
+    "id": "35a988ac5b9ffc41",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.06925",
+    "title": "OmniStage: Directable Video Generation by Routing Unaligned Appearance References to Coarse 3D Geometry",
+    "published_at": "2026-12-04T00:00:00Z",
+    "summary": "Directable video generation requires models to natively incorporate independently supplied, unaligned appearance references for each foreground subject and the background while supporting precise scene and camera control. Existing multistage workflows pre-align references through intermediate keyframes, restricting this flexibility and risking information loss, inconsistencies between keyframes, and cascading errors. We introduce OmniStage, based on the idea that instance identity links frame-level geometric controls with persistent global appearance references. A single video diffusion model "
+   },
+   {
+    "id": "36e724c1e0046a5f",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer",
+    "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+    "published_at": "2026-12-03T23:53:06Z",
+    "summary": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I see a single unit of computing,” he said Thursday in a spotlight session at GTC Washington, [&#8230;]"
+   },
+   {
+    "id": "8dce7fe41f4d36ee",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/grid-data-centers",
+    "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+    "published_at": "2026-12-03T23:41:53Z",
+    "summary": "The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and increasing computing activity when more power is [&#8230;]"
+   },
+   {
+    "id": "870295f40c4ed73b",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know",
+    "title": "NSA advises immediate transition to quantum-safe crypto. What you should know.",
+    "published_at": "2026-12-03T19:28:02Z",
+    "summary": "Something is definitely afoot, but the NSA's vagueness makes it hard to know what."
+   },
+   {
+    "id": "16452e534a99b4b6",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum",
+    "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
+    "published_at": "2026-12-03T17:43:50Z",
+    "summary": "Accelerated computing is helping close the gap between today’s quantum processors and machines that can solve some of science’s hardest problems. At NVIDIA GTC Washington, D.C. on Wednesday, Sam Stanwyck, director of quantum product at NVIDIA, outlined progress on two fronts: building better quantum hardware faster and reducing the resources needed for applications in chemistry, [&#8230;]"
+   },
+   {
+    "id": "cf1eed00b1ee7b21",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare",
+    "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+    "published_at": "2026-12-03T16:00:33Z",
+    "summary": "At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every patient, NVIDIA’s Rory Kelleher said in a healthcare spotlight session Wednesday at NVIDIA GTC Washington, D.C. Kelleher, global director of healthcare and life sciences [&#8230;]"
+   },
+   {
+    "id": "1ceec18528e49475",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "title": "unsloth/Qwen4-35B-A3B-GGUF",
+    "published_at": "2026-12-03T04:11:31Z",
+    "summary": "Pipeline: image-text-to-text, likes: 4286, downloads: 34959868"
+   },
+   {
+    "id": "7b7c31d0b328c7d5",
+    "category": "opensource",
+    "source_id": "hf-qwen",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+    "title": "Qwen/Qwen4-35B-A3B-FP8",
+    "published_at": "2026-12-03T02:46:44Z",
+    "summary": "Pipeline: image-text-to-text, likes: 1157, downloads: 387543"
+   },
+   {
+    "id": "479aad624a0c9377",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "title": "Qwen/Qwen4-35B-A3B",
+    "published_at": "2026-12-03T02:45:46Z",
+    "summary": "Pipeline: image-text-to-text, likes: 10459, downloads: 378565"
+   },
+   {
+    "id": "7b259942821b11a5",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/45c38077-8bc0-43d2-aae6-e4602a7102d4",
+    "title": "Software Engineering Intern - Vehicle Controls (May/June - December 2027)",
+    "published_at": "2026-12-03T00:30:56.516000Z",
+    "summary": "Location: Irvine, California; Palo Alto, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | python"
+   },
+   {
+    "id": "40b912c2274fc30e",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/220a440e-5298-4450-a00d-a4fb6391c1d6",
+    "title": "Software Engineering Intern - Connected Systems (May/June - December 2027)",
+    "published_at": "2026-12-03T00:21:08.784000Z",
+    "summary": "Location: Irvine, California; Palo Alto, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | aws, python, java"
+   },
+   {
+    "id": "fe6be9654bf793a4",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/046d2458-3f89-4745-ab71-1f9936788fd4",
+    "title": "Software Engineering Intern - Applications, Infotainment & Mobile (May/June - December 2027)",
+    "published_at": "2026-12-02T22:40:10.685000Z",
+    "summary": "Location: Irvine, California; Palo Alto, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | python, java"
+   },
+   {
+    "id": "ccff98609472e203",
+    "category": "company",
+    "source_id": "nvidia-ai-blog",
+    "credibility_tier": "official",
+    "original_url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26",
+    "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
+    "published_at": "2026-12-02T21:58:18Z",
+    "summary": "In just one year, the U.S. Department of Energy (DOE)’s Genesis Mission has gone from executive order to hundreds of projects ranging from fusion energy to critical materials. Darío Gil, under secretary for science at the U.S. DOE, and Ian Buck, vice president of hyperscale and high-performance computing at NVIDIA, took stock of the Genesis [&#8230;]"
+   },
+   {
+    "id": "8b33c2914e903c9a",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/bd4056f5-e391-4d27-9314-70122a4fa34c",
+    "title": "Data Engineering Intern - AI & Analytics (May/June - December 2027)",
+    "published_at": "2026-12-02T21:37:32.018000Z",
+    "summary": "Location: Palo Alto, California; Irvine, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | machine learning, python, sql"
+   },
+   {
+    "id": "6ee8995c8d951989",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
+    "published_at": "2026-12-01T19:17:08Z",
+    "summary": "New algorithm is wildly impractical. Here's why it matters anyway."
+   },
+   {
+    "id": "e8dd2d0261d0e0fb",
+    "category": "opensource",
+    "source_id": "huggingface-models",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+    "title": "ideogram-ai/Ideogram-4.6-dev",
+    "published_at": "2026-12-01T19:10:20Z",
+    "summary": "Pipeline: image-to-image, likes: 1362, downloads: 9175"
+   },
+   {
+    "id": "a65a484546ff728e",
+    "category": "company",
+    "source_id": "deepmind-blog",
+    "credibility_tier": "official",
+    "original_url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "published_at": "2026-12-01T17:01:46Z",
+    "summary": ""
+   },
+   {
+    "id": "6a37420c6c026c67",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent",
+    "title": "VMware migration reduces Romanoff Renovations' IT costs by 40 percent",
+    "published_at": "2026-11-30T23:29:26Z",
+    "summary": "\"We made our accounting folks extremely ecstatic.\""
+   },
+   {
+    "id": "5390c0ef27917529",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents",
+    "title": "Amazon takes another shot at productivity software, this time with AI agents",
+    "published_at": "2026-11-30T20:13:36Z",
+    "summary": "AI agents can make edits, leave comments on documents, spreadsheets, presentations."
+   },
+   {
+    "id": "78a2de901a3f77aa",
+    "category": "media",
+    "source_id": "arstechnica-ai",
+    "credibility_tier": "mainstream_media",
+    "original_url": "https://arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers",
+    "title": "Backblaze explains why it's sharing customer information with advertisers",
+    "published_at": "2026-11-25T18:38:29Z",
+    "summary": "Backblaze tells Ars it won't share users' backup, storage files with advertisers."
+   },
+   {
+    "id": "3a2cbd30192f2b2e",
+    "category": "jobs",
+    "source_id": "handshake-12061665",
+    "credibility_tier": "aggregator",
+    "original_url": "https://app.joinhandshake.com/public/jobs/12061665",
+    "title": "Software Engineering Intern, Platform (Summer 2027)",
+    "published_at": "2026-11-25T09:15:31Z",
+    "summary": "Location: Los Angeles, CA | First Resonance | A prototype feature for ION Intelligence, our AI layer for the factory floor | Currently pursuing a bachelor's or master's degree in Computer Science, Computer Engineering or a related field, and returning to school after summer 2027 | docker, aws, python, react, typescript, sql, api, git"
+   },
+   {
+    "id": "cde3be2161b292b2",
+    "category": "jobs",
+    "source_id": "ashby-graymatter-robotics",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/graymatter-robotics/347cbb66-c542-4c41-bdfc-3f9fa242b20b",
+    "title": "Robotics Engineering Intern: Systems & Applications - Winter '27 - January Start",
+    "published_at": "2026-11-23T18:15:47.067000Z",
+    "summary": "Location: Los Angeles - HQ | GrayMatter Robotics | Has or in the process of obtaining a bachelor's degree or higher in Robotics, Mechanical Engineering, Electrical Engineering, Computer Science or related field | machine learning, python"
+   },
+   {
+    "id": "b2028be2cba163f9",
+    "category": "jobs",
+    "source_id": "greenhouse-faradayfuture",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/faradayfuture/jobs/8040377003",
+    "title": "Intern, Aftersales Customer Relations & Voice of Customer",
+    "published_at": "2026-11-18T00:00:43-05:00",
+    "summary": "Location: El Segundo, California, United States | Faraday Future"
+   },
+   {
+    "id": "1f7ffb97c9752820",
+    "category": "jobs",
+    "source_id": "greenhouse-faradayfuture",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/faradayfuture/jobs/7828531003",
+    "title": "Robotics Data Operator Intern",
+    "published_at": "2026-11-17T14:12:53-05:00",
+    "summary": "Location: El Segundo, California, United States | Faraday Future | Familiarity with ROS2, LeRobot, or AI data labeling workflows. | … years of experience. Currently pursuing or recently completed a Bachelor's or Master's degree in Computer Science or a related field. | python"
+   },
+   {
+    "id": "1e5611f432afbaca",
+    "category": "jobs",
+    "source_id": "greenhouse-faradayfuture",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/faradayfuture/jobs/7799326003",
+    "title": "Finance & AI Automation Intern",
+    "published_at": "2026-11-17T14:12:53-05:00",
+    "summary": "Location: El Segundo, California, United States | Faraday Future | python"
+   },
+   {
+    "id": "16b4c64c75f38f85",
+    "category": "company",
+    "source_id": "deepseek-news",
+    "credibility_tier": "official",
+    "original_url": "https://api-docs.deepseek.com/zh-cn/updates?date=2026-11-13",
+    "title": "发布全家桶应用 API",
+    "published_at": "2026-11-13T00:00:00Z",
+    "summary": "在 DeepSeek App（含网页端）的对话服务中，联网搜索、文件输入、阅读链接、语音交互及安全等能力与模型推理相互配合，构成了用户熟悉的对话体验。今天，我们把这些能力开放给开发者：在原有 API 中开启对应参数，即可获得联网搜索、文件输入、阅读链接等对话功能，相关的工具调用与上下文拼接均由服务端完成。"
+   },
+   {
+    "id": "6b6f83fd1d6d4f7f",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/6f92e3ad-ab55-44bf-b2d6-395cdd4dc7a9",
+    "title": "Cybersecurity Intern",
+    "published_at": "2026-11-11T20:13:23.215000Z",
+    "summary": "Location: Torrance CA | EP Wealth Advisors"
+   },
+   {
+    "id": "960a26897a4366cc",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/9620e011-fbcd-48be-b8ea-935543dc057c",
+    "title": "Estate Planning Intern",
+    "published_at": "2026-11-11T20:11:33.990000Z",
+    "summary": "Location: Torrance CA | EP Wealth Advisors"
+   },
+   {
+    "id": "db6533ec936a21b9",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/b9b8ce36-70e5-495e-8ec2-f06456b5851b",
+    "title": "Data AI Engineering Intern",
+    "published_at": "2026-11-11T20:07:19.377000Z",
+    "summary": "Location: Torrance CA; Austin TX | EP Wealth Advisors | python, sql, git"
+   },
+   {
+    "id": "5887b57946433692",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/cf36aa2e-831e-4cc6-9085-c140a484dba2",
+    "title": "M&A Partnerships Intern",
+    "published_at": "2026-11-11T20:04:00.039000Z",
+    "summary": "Location: Torrance CA | EP Wealth Advisors"
+   },
+   {
+    "id": "0e59b97c208ef1a9",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/34ddfd6f-b6d0-4295-8b16-c44b1c57e163",
+    "title": "HR Intern",
+    "published_at": "2026-11-11T20:01:28.458000Z",
+    "summary": "Location: Torrance CA | EP Wealth Advisors | Currently pursuing a bachelor's degree in Human Resources, Business Administration, Psychology, or a related field."
+   },
+   {
+    "id": "5ad28beb2a1d954f",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/31ba8fbf-48c2-4339-9cb3-cccb5e3b51d7",
+    "title": "Marketing Intern",
+    "published_at": "2026-11-11T19:56:37.242000Z",
+    "summary": "Location: Torrance CA | EP Wealth Advisors"
+   },
+   {
+    "id": "fc3ff1f24f155f37",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/59bcae35-8a8c-4829-bede-8b9d4b9f10a6",
+    "title": "IT Service Desk Intern",
+    "published_at": "2026-11-11T19:51:54.686000Z",
+    "summary": "Location: Torrance CA; Brighton MI | EP Wealth Advisors | Currently pursuing or recently completed an associate's or bachelor's degree in Information Technology, Computer Science, Cybersecurity, Information Systems, or a related field."
+   },
+   {
+    "id": "85ebf349bf9145fd",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/f73a2a50-c32d-4c43-8cbf-37667e546d28",
+    "title": "Wealth Management Intern",
+    "published_at": "2026-11-11T19:43:19.481000Z",
+    "summary": "Location: Torrance CA | EP Wealth Advisors"
+   },
+   {
+    "id": "0e5d62e873a83021",
+    "category": "jobs",
+    "source_id": "lever-epwealth",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/epwealth/c77ac1d0-fe2f-4d00-8324-2fbe6f303df6",
+    "title": "Wealth Management Intern",
+    "published_at": "2026-11-11T19:39:11.596000Z",
+    "summary": "Location: Irvine CA | EP Wealth Advisors"
+   },
+   {
+    "id": "f6de200bf2487d0c",
+    "category": "opensource",
+    "source_id": "hf-minimaxai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
+    "title": "MiniMaxAI/MiniMax-H3-Image-PE",
+    "published_at": "2026-11-08T15:35:23Z",
+    "summary": "Pipeline: text-generation, likes: 104, downloads: 5829"
+   },
+   {
+    "id": "f841d7a6d6b4d1e3",
+    "category": "opensource",
+    "source_id": "hf-minimaxai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+    "title": "MiniMaxAI/MiniMax-H3-Image",
+    "published_at": "2026-11-03T06:34:36Z",
+    "summary": "Pipeline: text-to-image, likes: 1669, downloads: 976787"
+   },
+   {
+    "id": "f4a904d03d800a16",
+    "category": "opensource",
+    "source_id": "hf-moonshotai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+    "title": "moonshotai/Kimi-K3.1-Pro",
+    "published_at": "2026-11-02T04:13:51Z",
+    "summary": "Pipeline: image-text-to-text, likes: 2367, downloads: 174181"
+   },
+   {
+    "id": "bb1db0e3811c5388",
+    "category": "jobs",
+    "source_id": "greenhouse-parallel",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/parallel/jobs/5275719007?gh_jid=5275719007",
+    "title": "Product Management Intern",
+    "published_at": "2026-10-26T17:53:37-04:00",
+    "summary": "Location: Los Angeles, CA | Parallel Systems | python, sql"
+   },
+   {
+    "id": "6a53b598dc92f4f1",
+    "category": "jobs",
+    "source_id": "greenhouse-parallel",
+    "credibility_tier": "official",
+    "original_url": "https://boards.greenhouse.io/parallel/jobs/5275690007?gh_jid=5275690007",
+    "title": "Software Engineering Intern (Embedded, Backend, Fullstack)",
+    "published_at": "2026-10-26T17:47:12-04:00",
+    "summary": "Location: Los Angeles, CA | Parallel Systems | python, typescript"
+   },
+   {
+    "id": "1144c2780d5e586d",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/cb3559f0-2514-45f1-8d36-a11fa1dded0c",
+    "title": "Software Engineering Intern - Vehicle Controls (Summer 2027)",
+    "published_at": "2026-10-22T22:23:48.417000Z",
+    "summary": "Location: Palo Alto, California; Irvine, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | python"
+   },
+   {
+    "id": "f83a35249ebc62b9",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/30c3af69-2dfc-4224-9abc-b2d9c0c41048",
+    "title": "Software Engineering Intern - Embedded Platforms (Summer 2027)",
+    "published_at": "2026-10-22T22:23:34.662000Z",
+    "summary": "Location: Palo Alto, California; Irvine, California; Champaign, Illinois | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | python"
+   },
+   {
+    "id": "80860eaa11ea86de",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/62e45b20-cbdc-4d16-9466-00bc158b7a7f",
+    "title": "Software Engineering Intern - Connected Systems (Summer 2027)",
+    "published_at": "2026-10-22T22:23:05.353000Z",
+    "summary": "Location: Palo Alto, California; Irvine, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | aws, python, java"
+   },
+   {
+    "id": "12bdd350e70044c6",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/7cc3dd48-631f-45ec-ae95-46c7cf05b160",
+    "title": "Software Engineering Intern - Applications, Infotainment & Mobile (Summer 2027)",
+    "published_at": "2026-10-22T22:22:03.131000Z",
+    "summary": "Location: Palo Alto, California; Irvine, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | python, java"
+   },
+   {
+    "id": "c475c09e74a4818f",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/e05c3bd0-caf9-45c0-98e4-c8944eaf5ac7",
+    "title": "Electromechanical Design Engineering Intern (Summer 2027)",
+    "published_at": "2026-10-22T22:20:37.730000Z",
+    "summary": "Location: Palo Alto, California; Irvine, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university"
+   },
+   {
+    "id": "89ce0971da843939",
+    "category": "jobs",
+    "source_id": "ashby-rivianvw-tech",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/rivianvw.tech/7967cd44-5469-48b8-b69f-f036e4098464",
+    "title": "Data Engineering Intern - AI & Analytics (Summer 2027)",
+    "published_at": "2026-10-22T22:20:12.162000Z",
+    "summary": "Location: Palo Alto, California; Irvine, California | Rivian and Volkswagen Group Technologies | Currently enrolled in a Bachelor's or Master's program at an accredited US university | machine learning, python, sql"
+   },
+   {
+    "id": "b684a0dae9c33994",
+    "category": "jobs",
+    "source_id": "handshake-11725718",
+    "credibility_tier": "aggregator",
+    "original_url": "https://app.joinhandshake.com/public/jobs/11725718",
+    "title": "Software Engineering Intern (Summer 2027)",
+    "published_at": "2026-10-21T11:54:47Z",
+    "summary": "Location: Los Angeles, CA | Freeform Future Corp. | Currently enrolled in a bachelor’s degree in computer science, computer engineering, or electrical engineering from an ABET accredited university or college"
+   },
+   {
+    "id": "2eb678169a42e513",
+    "category": "opensource",
+    "source_id": "hf-minimaxai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+    "title": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "published_at": "2026-10-17T06:37:50Z",
+    "summary": "Pipeline: image-text-to-text, likes: 596, downloads: 139471"
+   },
+   {
+    "id": "cac24968e5aa0d5b",
+    "category": "opensource",
+    "source_id": "hf-deepseek-ai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "title": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "published_at": "2026-10-17T02:40:38Z",
+    "summary": "Pipeline: image-text-to-text, likes: 6075, downloads: 478738"
+   },
+   {
+    "id": "af0524a1a7014078",
+    "category": "jobs",
+    "source_id": "lever-field-ai",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/field-ai/b37569c3-d07f-4968-82dc-44020f34e54e",
+    "title": "Robotics Research, Robot Learning & Manipulation Intern (Spring, Summer, & Fall 2027)",
+    "published_at": "2026-10-13T23:54:36.865000Z",
+    "summary": "Location: Irvine, CA | Field AI | …mer, and Fall 2027 research internships in the Irvine office for Master’s and PhD students advancing robotic manipulation. | machine learning, python"
+   },
+   {
+    "id": "5755cf10cbf8d92b",
+    "category": "jobs",
+    "source_id": "lever-field-ai",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/field-ai/ef35c537-b864-479f-9dbe-b30429ac7704",
+    "title": "Robotics Research, Embodied AI Intern (Spring & Summer 2027)",
+    "published_at": "2026-10-13T23:45:55.402000Z",
+    "summary": "Location: Irvine, CA | Field AI | Currently pursuing or recently completed a PhD in Robotics, Computer Science, Aerospace, Electrical Engineering, Mechanical Engineering, or a related field. | machine learning, python"
+   },
+   {
+    "id": "167c7efa09e6db36",
+    "category": "opensource",
+    "source_id": "hf-qwen",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+    "title": "Qwen/Qwen-Image-2.1-Turbo",
+    "published_at": "2026-10-09T04:50:01Z",
+    "summary": "Pipeline: text-to-image, likes: 1124, downloads: 33351"
+   },
+   {
+    "id": "16e1133c23a4beb1",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/29c10a11-aa02-4d64-83d0-00001cbd3ac0",
+    "title": "Loads & Dynamics Engineering Intern - Summer 2027",
+    "published_at": "2026-09-30T20:04:52.257000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus | …rolled in a STEM program at an accredited college or university (undergraduate student in your third or fourth year of study, or enrolled in a Master's or Ph.D. program)."
+   },
+   {
+    "id": "fb2bf64258f6e566",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/78008094-ca81-4a0c-9a18-93b30f932acd",
+    "title": "Flight Software Engineering Intern (Simulation/Hardware-In-The-Loop) - Spring & Summer 2027",
+    "published_at": "2026-09-29T02:51:15.686000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus | python"
+   },
+   {
+    "id": "c11bcc56cbc7a9c2",
+    "category": "jobs",
+    "source_id": "greenhouse-ziprecruiter",
+    "credibility_tier": "official",
+    "original_url": "https://job-boards.greenhouse.io/ziprecruiter/jobs/8180455",
+    "title": "Software Engineer - Intern",
+    "published_at": "2026-09-23T15:03:20-04:00",
+    "summary": "Location: Santa Monica, CA | ZipRecruiter | machine learning, python, java, react, javascript"
+   },
+   {
+    "id": "413e4ee860ab5e96",
+    "category": "opensource",
+    "source_id": "hf-qwen",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-PE-I2I",
+    "title": "Qwen/Qwen-Image-2.1-PE-I2I",
+    "published_at": "2026-09-20T08:46:47Z",
+    "summary": "Pipeline: unknown, likes: 74, downloads: 7978"
+   },
+   {
+    "id": "5eedd09eb4922e0c",
+    "category": "opensource",
+    "source_id": "hf-qwen",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-PE-T2I",
+    "title": "Qwen/Qwen-Image-2.1-PE-T2I",
+    "published_at": "2026-09-20T08:45:29Z",
+    "summary": "Pipeline: text-to-image, likes: 74, downloads: 6519"
+   },
+   {
+    "id": "5c348986a15182f2",
+    "category": "opensource",
+    "source_id": "hf-deepseek-ai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "title": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "published_at": "2026-09-10T02:17:58Z",
+    "summary": "Pipeline: image-text-to-text, likes: 5109, downloads: 434248"
+   },
+   {
+    "id": "de719b272ad35e7a",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/d40446ee-40a9-4bb0-a3a8-a4a189b74630",
+    "title": "Test and Operations Engineering Intern - Spring/Summer 2027",
+    "published_at": "2026-09-08T16:13:08.569000Z",
+    "summary": "Location: Los Angeles, CA; Atlanta, GA | Hermeus | …rolled in a STEM program at an accredited college or university (undergraduate student in your third or fourth year of study, or enrolled in a Master's or Ph.D. program). | python"
+   },
+   {
+    "id": "fce0b267732e7503",
+    "category": "jobs",
+    "source_id": "ashby-hadrian-automation",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/hadrian-automation/f718bcfe-3f5b-4682-a294-697499caf813",
+    "title": "Data Science/ Data Engineer Intern",
+    "published_at": "2026-09-02T21:47:29.454000Z",
+    "summary": "Location: Los Angeles, CA; San Francisco Bay Area, CA | Hadrian | Prototype statistical or machine learning approaches for problems like anomaly detection, demand forecasting, or process optimization | Current university student pursuing a Bachelor's or Master's degree in Computer Science, Data Science, Statistics, Applied Math, Engineering, or a related field, with an expected graduation … | machine learning, python, sql"
+   },
+   {
+    "id": "98231302f8c5e386",
+    "category": "jobs",
+    "source_id": "ashby-hadrian-automation",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/hadrian-automation/02e33109-08c5-4db7-8881-67294c172584",
+    "title": "Robotics Engineer Intern",
+    "published_at": "2026-09-02T21:47:12.152000Z",
+    "summary": "Location: Los Angeles, CA; San Francisco Bay Area, CA | Hadrian | Current university student pursuing a Bachelor's or Master's degree in Computer Science, Robotics, Electrical Engineering, or a related field, with an expected graduation date between Decemb… | python"
+   },
+   {
+    "id": "66777e810f4b27a2",
+    "category": "jobs",
+    "source_id": "ashby-hadrian-automation",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/hadrian-automation/2b0423c6-947d-4226-8d23-90743bd5e63e",
+    "title": "Software Engineer Intern",
+    "published_at": "2026-09-02T21:46:58.459000Z",
+    "summary": "Location: Los Angeles, CA; San Francisco Bay Area, CA | Hadrian | Current university student pursuing a Bachelor's or Master's degree in Computer Science or a related field, with an expected graduation date between December 2027 and June 2028 | python, typescript"
+   },
+   {
+    "id": "caebb40ede9deac6",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/5f6a6e79-9836-4c33-b40b-a2bb6c27bd06",
+    "title": "Manufacturing Engineering Intern - Summer/Fall 2027",
+    "published_at": "2026-09-02T14:59:45.814000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus | …rolled in a STEM program at an accredited college or university (undergraduate student in your third or fourth year of study, or enrolled in a Master's or Ph.D. program)."
+   },
+   {
+    "id": "328141b36cd94c9f",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/6b65768c-a8b2-4c77-8d5f-f407e32bb878",
+    "title": "Structures Engineering Intern - Spring/Summer/Fall 2027",
+    "published_at": "2026-09-02T00:50:49.999000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus | …rolled in a STEM program at an accredited college or university (undergraduate student in your third or fourth year of study, or enrolled in a Master's or Ph.D. program)."
+   },
+   {
+    "id": "d9d3bec6759b59cd",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/7a0408e7-700c-4206-85d6-62f71f625652",
+    "title": "Environmental, Health, and Safety (EHS) Intern - 2027",
+    "published_at": "2026-09-01T18:40:48.810000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus"
+   },
+   {
+    "id": "645c7e5fb4ae8f8a",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/445db430-6f81-41cf-847a-56a947afb936",
+    "title": "Software Engineering Intern (Modeling & Simulation) - Spring/Summer 2027",
+    "published_at": "2026-09-01T18:28:54.868000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus | python"
+   },
+   {
+    "id": "fe96ec9599f8fb8f",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/643fd7b7-9015-43a1-aa2b-a54f117b403c",
+    "title": "Subsystem Test Engineering Intern - Spring/Summer 2027",
+    "published_at": "2026-09-01T15:46:08.009000Z",
+    "summary": "Location: Atlanta, GA; Los Angeles, CA | Hermeus | …rolled in a STEM program at an accredited college or university (undergraduate student in your third or fourth year of study, or enrolled in a Master's or Ph.D. program)."
+   },
+   {
+    "id": "e454e48a09b29a8b",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/1bc5c858-1b04-4093-80a0-2ba3491afc60",
+    "title": "Mechanical Engineering Intern - Fall 2027",
+    "published_at": "2026-08-31T15:21:07.823000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus | …st be currently enrolled in an accredited college or university (Undergraduate student or enrolled in a Master's or Ph.D. program)"
+   },
+   {
+    "id": "20c9f9de702fe722",
+    "category": "opensource",
+    "source_id": "hf-deepseek-ai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "title": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "published_at": "2026-08-31T06:16:18Z",
+    "summary": "Pipeline: image-text-to-text, likes: 908, downloads: 30401"
+   },
+   {
+    "id": "d47302b6d4b73575",
+    "category": "jobs",
+    "source_id": "ashby-graymatter-robotics",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/graymatter-robotics/dea0f08d-ebf5-4e55-b9cb-e6302014f429",
+    "title": "AI Research Intern: Foundation Models - IMMEDIATE START",
+    "published_at": "2026-08-26T00:39:41.564000Z",
+    "summary": "Location: Los Angeles - HQ | GrayMatter Robotics | Currently remotely pursuing a PhD in Robotics, AI, Computer Science, Mechanical Engineering, Electrical Engineering or related fields | pytorch, python"
+   },
+   {
+    "id": "e73a961a2af515c5",
+    "category": "opensource",
+    "source_id": "hf-zai-org",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
+    "title": "zai-org/GLM-5.3-Flash-BF16",
+    "published_at": "2026-08-25T06:45:05Z",
+    "summary": "Pipeline: image-text-to-text, likes: 94, downloads: 64066"
+   },
+   {
+    "id": "112f87e2cbb33b7f",
+    "category": "opensource",
+    "source_id": "hf-zai-org",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/zai-org/GLM-5.3-BF16",
+    "title": "zai-org/GLM-5.3-BF16",
+    "published_at": "2026-08-25T06:43:55Z",
+    "summary": "Pipeline: text-generation, likes: 72, downloads: 12582"
+   },
+   {
+    "id": "5302786105ea2e93",
+    "category": "opensource",
+    "source_id": "hf-zai-org",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+    "title": "zai-org/GLM-5.3-Flash",
+    "published_at": "2026-08-25T06:43:14Z",
+    "summary": "Pipeline: image-text-to-text, likes: 3333, downloads: 3885452"
+   },
+   {
+    "id": "4424584ee706d4b4",
+    "category": "opensource",
+    "source_id": "hf-zai-org",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/zai-org/GLM-5.3",
+    "title": "zai-org/GLM-5.3",
+    "published_at": "2026-08-25T06:42:50Z",
+    "summary": "Pipeline: text-generation, likes: 2644, downloads: 641460"
+   },
+   {
+    "id": "b96a45c2e08370df",
+    "category": "opensource",
+    "source_id": "hf-deepseek-ai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+    "title": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "published_at": "2026-08-13T03:05:06Z",
+    "summary": "Pipeline: text-generation, likes: 888, downloads: 41640"
+   },
+   {
+    "id": "7f4a080681f7ab2f",
+    "category": "opensource",
+    "source_id": "hf-minimaxai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+    "title": "MiniMaxAI/MiniMax-Music3",
+    "published_at": "2026-08-07T12:23:29Z",
+    "summary": "Pipeline: text-to-audio, likes: 1573, downloads: 5916"
+   },
+   {
+    "id": "1f0e60fded5cff01",
+    "category": "opensource",
+    "source_id": "hf-minimaxai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+    "title": "MiniMaxAI/MiniMax-H3",
+    "published_at": "2026-07-28T10:45:18Z",
+    "summary": "Pipeline: image-text-to-video, likes: 7462, downloads: 6585265"
+   },
+   {
+    "id": "ccf983f39de1a732",
+    "category": "jobs",
+    "source_id": "lever-hermeus",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.lever.co/hermeus/943f51e4-5b26-432c-ae85-de5f43cadb86",
+    "title": "Propulsion Engineering Intern - Fall 2027",
+    "published_at": "2026-07-23T23:21:38.983000Z",
+    "summary": "Location: Los Angeles, CA | Hermeus | …rolled in a STEM program at an accredited college or university (undergraduate student in your third or fourth year of study, or enrolled in a Master's or Ph.D. program)."
+   },
+   {
+    "id": "9ec90332da9eec1d",
+    "category": "opensource",
+    "source_id": "hf-zai-org",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/zai-org/GLM-5.2",
+    "title": "zai-org/GLM-5.2",
+    "published_at": "2026-06-16T07:39:20Z",
+    "summary": "Pipeline: text-generation, likes: 5115, downloads: 1301779"
+   },
+   {
+    "id": "e7129e9021b63e3a",
+    "category": "opensource",
+    "source_id": "hf-moonshotai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/moonshotai/Kimi-K3",
+    "title": "moonshotai/Kimi-K3",
+    "published_at": "2026-06-13T06:42:57Z",
+    "summary": "Pipeline: image-text-to-text, likes: 11947, downloads: 357283"
+   },
+   {
+    "id": "9c6b3767dab8df03",
+    "category": "opensource",
+    "source_id": "hf-moonshotai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
+    "title": "moonshotai/Kimi-K2.7-Code",
+    "published_at": "2026-06-11T07:51:47Z",
+    "summary": "Pipeline: image-text-to-text, likes: 1419, downloads: 78644"
+   },
+   {
+    "id": "47aa9921cc409fe8",
+    "category": "opensource",
+    "source_id": "hf-moonshotai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+    "title": "moonshotai/Kimi-K2.6",
+    "published_at": "2026-04-14T04:23:36Z",
+    "summary": "Pipeline: image-text-to-text, likes: 1631, downloads: 127873"
+   },
+   {
+    "id": "94b996ef2e855388",
+    "category": "jobs",
+    "source_id": "ashby-odys-aviation",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/odys-aviation/e8a1cc98-f655-45dc-850a-2460f1da6826",
+    "title": "Systems Engineering and Integration Intern",
+    "published_at": "2026-03-29T21:09:47.718000Z",
+    "summary": "Location: Long Beach CA | Odys Aviation | Currently enrolled in or recently completed a bachelor’s or advanced degree program in Aerospace Engineering, EE/ME, Computer Science, or related field | python"
+   },
+   {
+    "id": "2cd245c162190bd9",
+    "category": "jobs",
+    "source_id": "ashby-odys-aviation",
+    "credibility_tier": "official",
+    "original_url": "https://jobs.ashbyhq.com/odys-aviation/d15b1f56-d160-403e-8d12-90f531eb490f",
+    "title": "Robotics & Embedded Systems Intern",
+    "published_at": "2026-03-26T19:14:24.347000Z",
+    "summary": "Location: Long Beach CA | Odys Aviation | Pursuing a Bachelor’s degree in Robotics, Mechatronics, Electrical Engineering, Aerospace Engineering, or related field | python"
+   },
+   {
+    "id": "c7e1a5f4be3bbb49",
+    "category": "opensource",
+    "source_id": "hf-moonshotai",
+    "credibility_tier": "official",
+    "original_url": "https://huggingface.co/moonshotai/Kimi-K2.5",
+    "title": "moonshotai/Kimi-K2.5",
+    "published_at": "2026-01-01T06:06:03Z",
+    "summary": "Pipeline: image-text-to-text, likes: 2581, downloads: 248295"
+   }
+  ]
  }
 ]
