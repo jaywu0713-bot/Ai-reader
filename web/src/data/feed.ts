@@ -17,102 +17,212 @@ export function indexFeed(rows: RadarItem[]) {
     byCategory[item.category] = (byCategory[item.category] ?? 0) + 1;
     return true;
   });
-  return { items, byCategory, analyzed: items.filter((row) => row.analysis).length };
+  return {
+    items,
+    byCategory,
+    analyzed: items.filter((row) => row.analysis).length,
+  };
 }
 
 export function isJobResource(item: RadarItem): boolean {
-  return item.category === "jobs" && (
-    item.job_match?.kind === "resource" || item.source_id === "uci-urop"
+  return (
+    item.category === "jobs" &&
+    (item.job_match?.kind === "resource" || item.source_id === "uci-urop")
   );
 }
 
 export function categoryFeed(
   items: RadarItem[],
   category: SourceCategory | "all",
-  eligibleJobsOnly: boolean
+  eligibleJobsOnly: boolean,
 ) {
   if (category === "all") return items;
-  return items.filter((item) =>
-    item.category === category &&
-    (category !== "jobs" || !eligibleJobsOnly || (item.job_match?.eligible && !isJobResource(item)))
+  return items.filter(
+    (item) =>
+      item.category === category &&
+      (category !== "jobs" ||
+        !eligibleJobsOnly ||
+        (item.job_match?.eligible && !isJobResource(item))),
   );
 }
 
 function newestFirst(a: RadarItem, b: RadarItem): number {
   // Unknown publication times cannot outrank articles with known ones.
-  const published = (item: RadarItem) => Date.parse(item.published_at ?? "") || 0;
-  return published(b) - published(a) || Date.parse(b.collected_at) - Date.parse(a.collected_at);
-}
-
-function relevance(item: RadarItem): number {
-  const ai = item.analysis;
-  return ai ? ai.importance_score + ai.personal_relevance_score : -1;
-}
-
-function rankedFirst(a: RadarItem, b: RadarItem): number {
+  const published = (item: RadarItem) =>
+    Date.parse(item.published_at ?? "") || 0;
   return (
-    relevance(b) - relevance(a) ||
-    Number(!!b.summary) - Number(!!a.summary) ||
-    newestFirst(a, b)
+    published(b) - published(a) ||
+    Date.parse(b.collected_at) - Date.parse(a.collected_at)
   );
 }
 
-export function recommendations(items: RadarItem[]): RadarItem[] {
-  const ranked = [...items].sort(rankedFirst);
-  const picks = new Set<RadarItem>();
-  const sources = new Map<string, number>();
-  const categories = new Set<SourceCategory>();
-  // Pick three distinct lead categories, then cap each source at two of the
-  // first twelve picks. Sparse feeds keep all remaining items in score order.
-  for (const limit of [3, 12]) {
-    for (const item of ranked) {
-      if (picks.size >= limit) break;
-      if (picks.has(item) || (limit === 3 && categories.has(item.category))) continue;
-      const count = sources.get(item.source_id) ?? 0;
-      if (count >= 2) continue;
-      sources.set(item.source_id, count + 1);
-      categories.add(item.category);
-      picks.add(item);
-    }
-  }
-  return [...picks, ...ranked.filter((item) => !picks.has(item))];
+export const statusLabels = {
+  new: "新事件",
+  update: "新进展",
+  repeat: "已报道",
+  undated: "日期未核实",
+  resource: "资源",
+};
+
+export function relevance(item: RadarItem): number {
+  if (typeof item.event?.score === "number") return item.event.score;
+  const ai = item.analysis;
+  return ai ? (ai.importance_score + ai.personal_relevance_score) * 5 : -1;
 }
 
-export function modelUpdates(items: RadarItem[], generated: string) {
-  const latest = new Map<string,RadarItem>();
-  const dates = Date.parse(generated);
-  for (const item of [...items].sort(newestFirst)) {
-    const age = dates - Date.parse(item.published_at ?? "");
-    if (!(age >= 0 && age <= 30 * 86400000)) continue;
-    const official = item.source_id === "deepseek-news";
-    const vendor = official ? "deepseek-ai" : item.title.split("/")[0].toLowerCase();
-    if (!official && !(
-      ["deepseek-ai", "qwen", "zai-org", "moonshotai", "minimaxai"].includes(vendor) &&
-      (item.source_id === "huggingface-models" || item.source_id === "hf-" + vendor)
-    )) continue;
-    if (!latest.has(vendor)) latest.set(vendor,item);
-  }
-  return [...latest.values()];
+export function isIncrement(item: RadarItem, generated: string): boolean {
+  const age = Date.parse(generated) - Date.parse(item.published_at ?? "");
+  if (!(age >= 0)) return false;
+  if (!item.event) return age <= 72 * 3600000;
+  return item.event.status === "new" || item.event.status === "update";
+}
+
+export function recommendations(items: RadarItem[]): RadarItem[] {
+  return [...items].sort((a, b) => {
+    const priority = (i: RadarItem) =>
+      !i.event || ["new", "update"].includes(i.event.status) ? 1 : 0;
+    return (
+      priority(b) - priority(a) ||
+      relevance(b) - relevance(a) ||
+      newestFirst(a, b)
+    );
+  });
+}
+
+export function dailyHighlights(items: RadarItem[], generated: string) {
+  return recommendations(
+    items.filter(
+      (i) =>
+        i.category !== "jobs" &&
+        isIncrement(i, generated) &&
+        relevance(i) >= 60 &&
+        i.credibility_tier !== "unverified" &&
+        i.event?.evidence !== "未经证实",
+    ),
+  );
+}
+
+export const coreModels = [
+  "GPT",
+  "Claude",
+  "Gemini",
+  "Grok",
+  "DeepSeek",
+  "Qwen",
+];
+const legacyModels: [string, RegExp][] = [
+  ["GPT", /(?:^|[^a-z])(?:chatgpt|gpt)(?![a-z])/i],
+  ["Claude", /claude/i],
+  ["Gemini", /gemini/i],
+  ["Grok", /grok(?![a-z])/i],
+  ["DeepSeek", /deepseek|深度求索/i],
+  ["Qwen", /qwen|通义千问/i],
+  ["Kimi", /kimi|moonshotai/i],
+  ["GLM", /zai-org|glm-?\d/i],
+  ["MiniMax", /minimax/i],
+  ["Llama", /llama/i],
+  ["Mistral", /mistral/i],
+];
+
+export function modelFamilies(item: RadarItem): string[] {
+  if (item.category === "jobs") return [];
+  if (Array.isArray(item.event?.models)) return item.event.models;
+  // Legacy snapshots have no model metadata. Use original titles only.
+  return legacyModels
+    .filter(([, pattern]) => pattern.test(item.title))
+    .map(([name]) => name);
+}
+
+export function evidenceLabel(item: RadarItem) {
+  return (
+    item.event?.evidence ||
+    ({
+      official: "官方来源",
+      academic: "研究资料",
+      mainstream_media: "媒体报道",
+      aggregator: "聚合来源",
+      community: "社区观点",
+      unverified: "未经证实",
+    }[item.credibility_tier] ??
+      "来源待核实")
+  );
+}
+
+export function modelUpdates(
+  items: RadarItem[],
+  generated: string,
+  includePast = true,
+) {
+  const seen = new Set<string>();
+  const matches = items.filter((i) => {
+    const age = Date.parse(generated) - Date.parse(i.published_at ?? "");
+    if (!(age >= 0 && age <= 30 * 86400000) || !modelFamilies(i).length)
+      return false;
+    return includePast || isIncrement(i, generated);
+  });
+  return recommendations(matches).filter((i) => {
+    // Official release and vendor model repository were separate in older editions.
+    const key =
+      i.event?.id ||
+      i.title
+        .toLowerCase()
+        .replace(/^[\w-]+\//, "")
+        .replace(/\s*更新$/, "")
+        .trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export function sourceNames(item: RadarItem) {
+  return [
+    item.source_id,
+    ...(item.related_sources ?? []).map((s) => s.source_id),
+  ];
 }
 
 export function archiveResults(
   items: RadarItem[],
   query: string,
   tier: CredibilityTier | "all",
-  sort: SortMode
+  sort: SortMode,
 ): RadarItem[] {
-  const terms = query.toLowerCase().split(/[\s/_-]+/).filter(Boolean);
+  const terms = query
+    .toLowerCase()
+    .split(/[\s/_-]+/)
+    .filter(Boolean);
   const matches = items.filter((item) => {
-    if (tier !== "all" && tier !== item.credibility_tier) return false;
+    if (
+      tier !== "all" &&
+      tier !== item.credibility_tier &&
+      !item.related_sources?.some((ref) => ref.credibility_tier === tier)
+    )
+      return false;
     if (!terms.length) return true;
     const ai = item.analysis;
     const text = [
-      item.title, item.summary, item.source_id, ai?.headline_zh, ai?.summary_zh,
-      ai?.what_happened, ai?.topic, ...(ai?.entities ?? []), ...(ai?.tags ?? []),
-      ...(item.related_sources ?? []).map((source) => source.source_id),
+      item.title,
+      item.summary,
+      item.source_id,
+      ai?.headline_zh,
+      ai?.summary_zh,
+      ai?.what_happened,
+      ai?.topic,
+      ...(ai?.entities ?? []),
+      ...(ai?.tags ?? []),
+      ...sourceNames(item),
+      ...modelFamilies(item),
+      item.event?.delta,
+      item.event?.topic,
+      evidenceLabel(item),
+      ai?.relevance_to_me,
+      ai?.why_important,
     ];
     const haystack = text.join(" ").toLowerCase();
-    return terms.every(term => haystack.includes(term));
+    return terms.every((term) => haystack.includes(term));
   });
-  return sort === "recent" ? matches.sort(newestFirst) : recommendations(matches);
+  return sort === "recent"
+    ? matches.sort(newestFirst)
+    : recommendations(matches);
 }

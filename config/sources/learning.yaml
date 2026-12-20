@@ -14,7 +14,7 @@ sources:
     name: DeepLearning.AI The Batch
     category: learning
     source_type: web_extract
-    url: https://www.deeplearning.ai/the-batch/
+    url: https://www.deeplearning.ai/the-batch
     homepage: https://www.deeplearning.ai/the-batch/
     credibility_tier: official
     language: en
@@ -30,4 +30,26 @@ sources:
     credibility_tier: aggregator
     language: en
     fetch_frequency: 24h
+    status: verified
+
+  - id: anthropic-engineering
+    name: Anthropic Engineering
+    category: learning
+    source_type: web_extract
+    url: https://www.anthropic.com/engineering
+    homepage: https://www.anthropic.com/engineering
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: databricks-engineering
+    name: Databricks Blog
+    category: learning
+    source_type: rss
+    url: https://www.databricks.com/feed
+    homepage: https://www.databricks.com/blog
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
     status: verified

@@ -15,7 +15,9 @@ RULES:
 2. Cite sources inline as [1], [2], etc. matching the index attribute.
 3. NEVER invent facts, URLs, or dates not present in the context. If the context does not
    contain enough information, say so clearly.
-4. Answer in Chinese with key English technical terms preserved.
+4. Distinguish publisher claims from independent results. Compare like-for-like benchmarks only.
+   State missing data and avoid assuming MacBook Air M4 memory or eligibility for UCI students.
+5. Answer in Chinese with key English technical terms preserved.
 """
 
 
@@ -30,7 +32,7 @@ def _build_rag_prompt(question: str, matches: list[ProcessedItem]) -> str:
     blocks = []
     for idx, item in enumerate(matches, 1):
         blocks.append(
-            f'<context_item index="{idx}" date="{item.collected_at.date()}" '
+            f'<context_item index="{idx}" published="{item.published_at or "unknown"}" '
             f'source="{escape(item.source_id)}">\n'
             f"  <title>{escape(item.title)}</title>\n"
             f"  <summary>{escape(item.summary[:600])}</summary>\n"
@@ -76,9 +78,8 @@ def answer_question(
         lines = [f"根据本地知识库检索到的 {len(matches)} 条真实记录："]
         for idx, m in enumerate(matches, 1):
             snippet = m.summary[:140] if m.summary else "详见原始链接"
-            lines.append(
-                f"[{idx}] **{m.title}**（{m.collected_at.date()} · `{m.source_id}`）：{snippet}"
-            )
+            date_label = m.published_at.date() if m.published_at else "发布时间未知"
+            lines.append(f"[{idx}] **{m.title}**（{date_label} · `{m.source_id}`）：{snippet}")
         answer_text = "\n".join(lines)
 
     return RAGAnswer(

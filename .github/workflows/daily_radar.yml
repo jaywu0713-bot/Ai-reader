@@ -44,7 +44,7 @@ jobs:
       - name: Collect and deduplicate sources
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ai-radar ingest --limit 10
+        run: ai-radar ingest --limit 15 --history-index web/public/data/history.json
 
       - name: Analyze individual events
         id: events
@@ -58,11 +58,7 @@ jobs:
       - name: Generate module digests
         id: digests
         continue-on-error: true
-        timeout-minutes: 15
-        env:
-          LLM_PROVIDER: gemini
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: ai-radar digest --limit-per-module 8
+        run: ai-radar digest --from-events
 
       - name: Export full dashboard and UTC daily archive
         run: ai-radar export --output web/public/data/radar.json --history-dir history
@@ -84,13 +80,13 @@ jobs:
           events = sum(row['analysis'] is not None for row in data['items'])
           digests = len(data['module_digests'])
           report = f"Collected {total} items, analyzed {events}, generated {digests}/7 digests."
-          if (events < min(total, 21) or digests < 7 or
+          if (
                   os.environ['EVENTS'] != 'success' or os.environ['DIGESTS'] != 'success'):
               print(f"::warning::Partial coverage. {report} Check the two AI steps.")
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
               print(report, file=out)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-              print('has_brief=' + ('yes' if digests or events else 'no'), file=out)
+              print('has_brief=' + ('yes' if total else 'no'), file=out)
           PYTHON
 
       - name: Publish dashboard independently of Telegram
@@ -127,8 +123,6 @@ jobs:
       - run: pip install -e .
       - name: Send the published edition
         env:
-          LLM_PROVIDER: gemini
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: ai-radar brief --snapshot web/public/data/radar.json

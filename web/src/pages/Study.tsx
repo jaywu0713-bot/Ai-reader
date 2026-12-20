@@ -181,7 +181,6 @@ export function Study({ list }: { list: () => void }) {
             open
             onClose={() => show(false)}
             fallbackItems={[]}
-            digests={[]}
             focusedDigest={null}
             focusedItem={null}
           />

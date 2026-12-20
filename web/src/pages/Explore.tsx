@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { CATEGORY_META } from "../config/categories";
-import { archiveResults, type SortMode } from "../data/feed";
+import {
+  archiveResults,
+  sourceNames,
+  modelFamilies,
+  statusLabels,
+  evidenceLabel,
+  type SortMode,
+} from "../data/feed";
 import type { CredibilityTier } from "../types";
 import { Rows, useRadar } from "./shared";
 const tiers = {
@@ -13,6 +20,9 @@ const tiers = {
 };
 const defaults = {
   category: "",
+  model: "",
+  phase: "",
+  evidence: "",
   source: "",
   date: "",
   status: "",
@@ -28,12 +38,26 @@ export function Explore() {
     set({ ...filters, ...p });
     show(24);
   }
-  const { category, source, date, status, q, tier, sort } = filters;
+  const {
+    model,
+    phase,
+    evidence,
+    category,
+    source,
+    date,
+    status,
+    q,
+    tier,
+    sort,
+  } = filters;
   const results = archiveResults(
     items.filter(
       (s) =>
         (!category || s.category === category) &&
-        (!source || source === s.source_id) &&
+        (!source || sourceNames(s).includes(source)) &&
+        (!model || modelFamilies(s).includes(model)) &&
+        (!evidence || evidenceLabel(s) === evidence) &&
+        (!phase || s.event?.status === phase) &&
         (!date || s.published_at?.slice(0, 10) === date) &&
         (!status || read(s) === (status === "read")),
     ),
@@ -78,13 +102,47 @@ export function Explore() {
               value={q}
               onChange={(e) => apply({ q: e.target.value })}
             />
+            {!!items.some((i) => i.event) && (
+              <select
+                aria-label="事件进度"
+                value={phase}
+                onChange={(e) => apply({ phase: e.target.value })}
+              >
+                <option value="">全部进度</option>
+                {Object.entries(statusLabels).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            )}
+            <select
+              aria-label="模型系列"
+              value={model}
+              onChange={(e) => apply({ model: e.target.value })}
+            >
+              <option value="">全部模型及其他</option>
+              {[...new Set(items.flatMap(modelFamilies))].sort().map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+            <select
+              aria-label="证据类型"
+              value={evidence}
+              onChange={(e) => apply({ evidence: e.target.value })}
+            >
+              <option value="">全部证据类型</option>
+              {[...new Set(items.map(evidenceLabel))].sort().map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
             <select
               aria-label="来源"
               value={source}
               onChange={(e) => apply({ source: e.target.value })}
             >
               <option value="">全部来源</option>
-              {[...new Set(items.map((s) => s.source_id))].sort().map((x) => (
+              {[...new Set(items.flatMap(sourceNames))].sort().map((x) => (
                 <option key={x}>{x}</option>
               ))}
             </select>
@@ -132,11 +190,19 @@ export function Explore() {
               重置
             </button>
           </div>
-          {digest && (
-            <button className="summaryLink" onClick={() => open(digest)}>
-              栏目综述 · {digest.title}
-            </button>
-          )}
+          {digest &&
+            !q &&
+            !source &&
+            !phase &&
+            !evidence &&
+            !model &&
+            !date &&
+            !status &&
+            tier === "all" && (
+              <button className="summaryLink" onClick={() => open(digest)}>
+                栏目综述 · {digest.title}
+              </button>
+            )}
           <Rows stories={results.slice(0, limit)} />
           {results.length > limit && (
             <button className="borderBtn" onClick={() => show(limit + 24)}>

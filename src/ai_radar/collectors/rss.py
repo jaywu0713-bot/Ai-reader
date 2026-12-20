@@ -4,6 +4,7 @@ import calendar
 import re
 from datetime import UTC, datetime, timedelta
 from typing import Any
+from urllib.parse import urljoin, urlsplit
 
 import feedparser
 import httpx
@@ -13,16 +14,31 @@ from ai_radar.models import RawItem, SourceDefinition
 
 
 def _parse_entry_time(entry: Any) -> datetime | None:
-    for field in ("published_parsed", "updated_parsed"):
-        struct = entry.get(field)
-        if struct is not None:
-            return datetime.fromtimestamp(calendar.timegm(struct), tz=UTC)
-    return None
+    # Atom updated dates and RSS channel dates can change on every crawl.
+    struct = entry.get("published_parsed")
+    return datetime.fromtimestamp(calendar.timegm(struct), tz=UTC) if struct else None
 
 
 def _clean_summary(raw_summary: str) -> str:
     text = re.sub(r"<[^>]+>", " ", raw_summary or "")
     return " ".join(text.split())[:1000]
+
+
+def _developer_date(client: httpx.Client, link: str) -> datetime | None:
+    # This feed omits pubDate. Read only the publisher's own JSON-LD, with no
+    # redirects or retries. An article failure must not discard its neighbours.
+    if urlsplit(link).netloc != "developers.googleblog.com" or not link.startswith("https://"):
+        return None
+    try:
+        response = client.get(link, follow_redirects=False, timeout=4)
+        if response.is_success and (
+            date := re.search(r'"datePublished"\s*:\s*"([^"]+)"', response.text)
+        ):
+            value = datetime.fromisoformat(date[1])
+            return value if value.tzinfo else value.replace(tzinfo=UTC)
+    except (ValueError, httpx.HTTPError):
+        pass
+    return None
 
 
 def _extract_feed_image(entry: Any) -> str | None:
@@ -53,21 +69,47 @@ class RSSCollector(BaseCollector):
             return []
 
         response = self.fetch(client, str(source.url))
-        parsed = feedparser.parse(response.text)
+        parsed = feedparser.parse(response.content)
 
         cutoff = datetime.now(UTC) - timedelta(days=30)
         items: list[RawItem] = []
-        for entry in parsed.entries[:limit]:
-            title = (entry.get("title") or "").strip()
+        for entry in parsed.entries:
+            if len(items) >= limit:
+                break
+            title = _clean_summary(entry.get("title") or "")
             link = (entry.get("link") or "").strip()
             if not title or not link:
                 continue
 
+            try:
+                link = urljoin(str(response.url), link)
+                address = urlsplit(link)
+                if (
+                    address.scheme not in ("http", "https")
+                    or not address.hostname
+                    or address.username
+                ):
+                    continue
+            except ValueError:
+                continue
             published_at = _parse_entry_time(entry)
-            if published_at is not None and published_at < cutoff:
+            if source.id == "google-ai-dev-blog" and not published_at:
+                published_at = _developer_date(client, link)
+            if published_at is not None and (
+                published_at < cutoff or published_at > datetime.now(UTC)
+            ):
                 continue
 
             summary = _clean_summary(entry.get("summary") or entry.get("description") or "")
+            if entry.get("content"):
+                content = _clean_summary(entry["content"][0].get("value", ""))
+                if len(content) > len(summary):
+                    summary = content
+            if source.id == "ifanr":
+                summary = summary.partition("#欢迎关注爱范儿")[0].strip()
+            if source.id == "claude-release-notes" and summary:
+                # The RSS title is identical for all entries on a given date.
+                title = "Claude API · " + re.split(r"(?<=[.!?])\s+", summary, 1)[0]
             items.append(
                 RawItem(
                     source_id=source.id,

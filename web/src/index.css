@@ -1061,3 +1061,72 @@ dialog {
   color: var(--key);
   margin-bottom: 4px;
 }
+
+.modelFilters,
+.modelFilters > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.modelFilters {
+  justify-content: space-between;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.modelFilters button,
+.modelFilters select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--sub);
+  border-radius: 10px;
+  padding: 7px 12px;
+}
+.modelFilters button:hover,
+.modelFilters button[aria-pressed="true"] {
+  color: var(--key);
+  background: var(--halo);
+}
+.modelFilters + p a,
+.leadLink {
+  color: var(--key);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.leadLink {
+  font-size: 13px;
+}
+.modelUpdates {
+  margin: 12px 0;
+}
+.modelUpdates button {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.modelUpdates small,
+.modelUpdates em {
+  color: var(--sub);
+  font-size: 13px;
+  margin-top: 8px;
+}
+.modelUpdates small {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.modelUpdates em {
+  font-style: normal;
+  color: var(--faint);
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 12px;
+}
+.lead .source {
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+.lead h1, .lead p, .card .source {
+  overflow-wrap: anywhere;
+}

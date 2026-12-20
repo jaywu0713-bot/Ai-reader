@@ -2,9 +2,8 @@
 
 from datetime import UTC, datetime
 
-from rapidfuzz import fuzz
-
 from ai_radar.models import CredibilityTier, ProcessedItem, SourceCategory
+from ai_radar.processing.signals import same_event, signature
 
 _CREDIBILITY_PRIORITY: dict[CredibilityTier, int] = {
     CredibilityTier.OFFICIAL: 5,
@@ -17,12 +16,12 @@ _CREDIBILITY_PRIORITY: dict[CredibilityTier, int] = {
 
 
 def _merge_sources(target: ProcessedItem, incoming: ProcessedItem) -> None:
-    existing_urls = {ref.url for ref in target.related_sources}
+    existing_urls = {(ref.source_id, ref.url) for ref in target.related_sources}
     for ref in incoming.related_sources:
-        if ref.url not in existing_urls:
+        if (ref.source_id, ref.url) not in existing_urls:
             target.related_sources.append(ref)
-            existing_urls.add(ref.url)
-    if not target.summary and incoming.summary:
+            existing_urls.add((ref.source_id, ref.url))
+    if not target.summary and incoming.summary and target.source_id == incoming.source_id:
         target.summary = incoming.summary
 
 
@@ -49,6 +48,7 @@ def deduplicate_items(
     by_url: dict[str, ProcessedItem] = {}
     by_hash: dict[str, ProcessedItem] = {}
     unique_items: list[ProcessedItem] = []
+    candidates = []
 
     for item in ordered:
         existing = by_url.get(item.canonical_url)
@@ -56,34 +56,34 @@ def deduplicate_items(
         if existing is None and item.category != SourceCategory.JOBS:
             existing = by_hash.get(item.content_hash)
         if existing is not None:
+            by_url[item.canonical_url] = existing
             _merge_sources(existing, item)
             continue
 
-        # Similar version names often identify different releases.
-        if (
-            item.category == SourceCategory.JOBS
-            or item.source_id == "deepseek-news"
-            or item.canonical_url.startswith("https://huggingface.co/")
-        ):
-            by_url[item.canonical_url] = item
-            unique_items.append(item)
-            continue
-
         matched_cluster: ProcessedItem | None = None
-        for rep in unique_items:
-            if rep.category != item.category:
-                continue
-            score = fuzz.token_sort_ratio(item.title.lower(), rep.title.lower())
-            if score >= similarity_threshold:
-                matched_cluster = rep
-                break
+        if item.category != SourceCategory.JOBS:
+            current = signature(item.title)
+            for rep, other in candidates:
+                if item.source_id == rep.source_id and (
+                    item.source_id.endswith(("changelog", "release-notes"))
+                    or item.source_id == "deepseek-news"
+                    or item.canonical_url.startswith("https://huggingface.co/")
+                ):
+                    continue
+                if same_event(current, other, similarity_threshold):
+                    matched_cluster = rep
+                    break
+            if not matched_cluster:
+                candidates.append((item, current))
 
         if matched_cluster is not None:
+            by_url[item.canonical_url] = matched_cluster
             _merge_sources(matched_cluster, item)
             continue
 
         by_url[item.canonical_url] = item
-        by_hash[item.content_hash] = item
+        if item.category != SourceCategory.JOBS:
+            by_hash[item.content_hash] = item
         unique_items.append(item)
 
     return unique_items

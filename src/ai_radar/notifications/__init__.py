@@ -1,6 +1,7 @@
 """Notification channels for AI Radar."""
 
 from ai_radar.notifications.bulletin import (
+    build_attention_brief,
     format_news_bulletin_messages,
     generate_news_bulletin,
 )
@@ -13,6 +14,7 @@ from ai_radar.notifications.telegram import (
 )
 
 __all__ = [
+    "build_attention_brief",
     "format_daily_brief",
     "format_module_brief",
     "format_module_cards",

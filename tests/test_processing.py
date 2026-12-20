@@ -98,3 +98,16 @@ def test_jobs_merge_only_on_canonical_url_and_upsert_idempotently(tmp_path: Path
     with SQLiteStorage(tmp_path / "jobs.db") as store:
         assert store.upsert_items(records) == (3, 0)
         assert store.upsert_items(records) == (0, 3)
+
+
+def test_hash_match_registers_alternate_url_for_later_rewrites() -> None:
+    rows = clean_items(
+        [
+            _raw("official", "GPT-5 launch", "https://a.org/post", CredibilityTier.OFFICIAL),
+            _raw("press", "GPT-5 launch", "https://b.org/news"),
+            _raw("feed", "A closer look at the announcement", "https://b.org/news?utm_source=rss"),
+        ]
+    )
+    result = deduplicate_items(rows)
+    assert len(result) == 1
+    assert {ref.source_id for ref in result[0].related_sources} == {"official", "press", "feed"}

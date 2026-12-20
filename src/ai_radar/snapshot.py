@@ -2,6 +2,7 @@
 
 import gzip
 import json
+from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -11,6 +12,7 @@ import yaml
 
 from ai_radar.jobs.matcher import load_job_profile, score_job_item
 from ai_radar.models import AnalyzedItem, ModuleDigest, SourceCategory
+from ai_radar.processing.edition import Event
 from ai_radar.storage.sqlite_store import SQLiteStorage
 
 
@@ -35,6 +37,7 @@ def export_snapshot(
     history_dir: Path | None = None,
 ) -> dict[str, Any]:
     stats = store.get_stats()
+    stats["analysis_run"] = store.analysis_status()
     if not stats["total_items"]:
         raise ValueError("No collected items. Keeping the last valid snapshot.")
     if limit is not None and limit <= 0:
@@ -42,11 +45,24 @@ def export_snapshot(
     if limit is not None and history_dir is not None:
         raise ValueError("Daily history requires a full export. Omit --limit.")
 
-    items = store.list_recent_items(limit=limit or stats["total_items"])
+    edition = store.edition_info()
+    current = store.edition_items()
+    items = current if current is not None else store.list_recent_items(limit=stats["total_items"])
     # Recent and high-scoring are different orders. Never slice analyses by item rank.
     analyses = store.list_top_analyses(limit=stats["analyzed_items"])
     by_id = {a.item_id: a for a in analyses}
     digests = store.list_latest_module_digests()
+    if edition:
+        started = datetime.fromisoformat(edition["started_at"])
+        ids = {i.id for i in items}
+        by_id = {k: a for k, a in by_id.items() if k in ids and a.analyzed_at >= started}
+        digests = [d for d in digests if d.generated_at >= started]
+        stats.update(
+            total_items=len(items),
+            analyzed_items=len(by_id),
+            by_category=dict(Counter(i.category.value for i in items)),
+            decisions=edition["decisions"],
+        )
     # A mixed database can also expose personal items through merged references
     # or digest citations. Reject it before refreshing either public artifact.
     public = Path("web/public").resolve()
@@ -59,6 +75,7 @@ def export_snapshot(
             raise ValueError("Personal sources detected. Export from a public-only database.")
     profile = load_job_profile()
     rows = []
+    items = items[:limit]
     for item in items:
         analysis = by_id.get(item.id)
         match = score_job_item(item, profile) if item.category == SourceCategory.JOBS else None
@@ -79,6 +96,8 @@ def export_snapshot(
             },
         )
         row["original_url"] = item.canonical_url
+        if "event" in item.raw_metadata:
+            row["event"] = Event.model_validate(item.raw_metadata["event"]).model_dump()
         row["job_match"] = (
             match.model_dump(
                 include={

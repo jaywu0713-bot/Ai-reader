@@ -138,7 +138,8 @@ def test_brief_from_snapshot_without_database(tmp_path: Path, capsys) -> None:
         capsys.readouterr()
         assert main(["brief", "--snapshot", str(path), "--mock", "--dry-run"]) == 0
         output = capsys.readouterr().out
-        assert "https://example.com/public-research" in output
+        assert "https://example.com/public-research" not in output
+        assert "🟢 低" in output
         assert "2026-01-01 UTC" in output
 
 

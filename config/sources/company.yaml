@@ -31,7 +31,6 @@ sources:
     language: en
     fetch_frequency: 4h
     status: verified
-    notes: "No official RSS confirmed; probe HTML extractability"
 
   - id: huggingface-blog
     name: Hugging Face Blog
@@ -63,5 +62,71 @@ sources:
     homepage: https://api-docs.deepseek.com/zh-cn/
     credibility_tier: official
     language: zh
+    fetch_frequency: 6h
+    status: verified
+
+  - id: claude-release-notes
+    name: Claude Platform release notes
+    category: company
+    source_type: rss
+    url: https://platform.claude.com/docs/en/release-notes/feed.xml
+    homepage: https://platform.claude.com/docs/en/release-notes/overview
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: openai-changelog
+    name: OpenAI API changelog
+    category: company
+    source_type: web_extract
+    url: https://developers.openai.com/api/docs/changelog.md
+    homepage: https://developers.openai.com/api/docs/changelog
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: grok-release-notes
+    name: Grok API release notes
+    category: company
+    source_type: web_extract
+    url: https://docs.grok.com/developers/release-notes
+    homepage: https://docs.grok.com/developers/release-notes
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: gemini-blog
+    name: Google Gemini updates
+    category: company
+    source_type: rss
+    url: https://blog.google/products-and-platforms/products/gemini/rss/
+    homepage: https://blog.google/products-and-platforms/products/gemini/
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: qwen-research
+    name: Qwen Research
+    category: company
+    source_type: rss
+    url: https://qwen.ai/research/rss
+    homepage: https://qwen.ai/research
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: codex-changelog
+    name: OpenAI Codex changelog
+    category: company
+    source_type: rss
+    url: https://developers.openai.com/codex/changelog/rss.xml
+    homepage: https://developers.openai.com/codex/changelog/
+    credibility_tier: official
+    language: en
     fetch_frequency: 6h
     status: verified

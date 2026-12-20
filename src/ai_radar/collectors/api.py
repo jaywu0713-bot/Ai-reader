@@ -61,7 +61,7 @@ def _job_fields(job: dict[str, Any], platform: str):
         job.get("title"),
         (job.get("location") or {}).get("name"),
         job.get("absolute_url"),
-        _parse_iso_datetime(job.get("updated_at")),
+        _parse_iso_datetime(job.get("first_published")),
         html.unescape(job.get("content") or ""),
     )
 
@@ -133,12 +133,17 @@ def _adapt_hackernews(
                 credibility_tier=source.credibility_tier,
                 title=title,
                 url=link,
-                published_at=published,
+                # A re-post on HN is not an original article publication.
+                published_at=None if story.get("url") else published,
                 summary=(
                     f"HN score: {story.get('score', 0)}, comments: {story.get('descendants', 0)}"
                 ),
                 author=story.get("by"),
-                raw_metadata={"hn_id": story_id, "score": story.get("score", 0)},
+                raw_metadata={
+                    "hn_id": story_id,
+                    "score": story.get("score", 0),
+                    "submitted_at": ts,
+                },
             )
         )
     return items
@@ -194,13 +199,44 @@ def _adapt_github_search(
                 source_id=source.id,
                 category=source.category,
                 credibility_tier=source.credibility_tier,
-                title=f"{name} ({stars}★)",
+                title=name,
                 url=url,
-                published_at=_parse_iso_datetime(repo.get("pushed_at")),
+                published_at=_parse_iso_datetime(repo.get("created_at")),
                 summary=desc,
                 author=(repo.get("owner") or {}).get("login"),
                 image_url=(repo.get("owner") or {}).get("avatar_url"),
                 raw_metadata={"stars": stars, "language": repo.get("language")},
+            )
+        )
+    return items
+
+
+def _adapt_releases(
+    source: SourceDefinition, collector: BaseCollector, client: httpx.Client, limit: int
+) -> list[RawItem]:
+    releases = collector.fetch(client, str(source.url)).json()
+    project = source.name.removesuffix(" releases").removesuffix(" GitHub Releases")
+    items = []
+    for release in releases:
+        if len(items) >= limit:
+            break
+        published = _parse_iso_datetime(release.get("published_at"))
+        if not published or release.get("draft") or release.get("prerelease"):
+            continue
+        title = release.get("name") or release.get("tag_name")
+        link = release.get("html_url")
+        if not title or not link:
+            continue
+        items.append(
+            RawItem(
+                source_id=source.id,
+                category=source.category,
+                credibility_tier=source.credibility_tier,
+                title=f"{project} {title}",
+                url=link,
+                published_at=published,
+                summary=(release.get("body") or "")[:1000],
+                raw_metadata={"tag": release.get("tag_name")},
             )
         )
     return items
@@ -307,6 +343,7 @@ _URL_ADAPTERS: list[tuple[str, AdapterFn]] = [
     ("hacker-news.firebaseio.com", _adapt_hackernews),
     ("dev.to/api", _adapt_devto),
     ("api.github.com/search/repositories", _adapt_github_search),
+    ("api.github.com/repos/", _adapt_releases),
     ("huggingface.co/api/models", _adapt_hf_models),
     ("huggingface.co/api/daily_papers", _adapt_hf_daily_papers),
     ("public.api.bsky.app", _adapt_bluesky),

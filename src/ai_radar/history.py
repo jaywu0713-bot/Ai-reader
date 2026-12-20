@@ -19,7 +19,7 @@ def update_index(snapshots: list[dict[str, Any]], output: Path = INDEX) -> list[
     for snapshot in snapshots:
         stamp = datetime.fromisoformat(snapshot["generated_at"]).astimezone(UTC).isoformat()
         day = stamp[:10]
-        if day in days and days[day]["generated_at"] > stamp:
+        if day in days and days[day]["generated_at"] >= stamp:
             continue
         rows = {}
         for item in snapshot["items"]:
@@ -28,7 +28,7 @@ def update_index(snapshots: list[dict[str, Any]], output: Path = INDEX) -> list[
             url = item["original_url"]
             if not url.startswith(("https://", "http://")):
                 continue
-            ai = item.get("analysis") or {}
+            event = item.get("event")
             rows[item["id"]] = {
                 **{
                     k: item[k]
@@ -42,9 +42,27 @@ def update_index(snapshots: list[dict[str, Any]], output: Path = INDEX) -> list[
                         "published_at",
                     )
                 },
-                "summary": " ".join(
-                    filter(None, [ai.get("headline_zh"), ai.get("summary_zh"), item["summary"]])
-                )[:600],
+                "summary": item["summary"][:600],
+                **(
+                    {
+                        "event": {
+                            k: event[k]
+                            for k in ("id", "status", "models", "topic", "evidence", "score")
+                            if k in event
+                        }
+                    }
+                    if event
+                    else {}
+                ),
+                **(
+                    {
+                        "related_sources": [
+                            r for r in item["related_sources"] if r["source_id"] in allowed
+                        ][:10]
+                    }
+                    if len(item.get("related_sources", [])) > 1
+                    else {}
+                ),
             }
         if rows:
             days[day] = {
@@ -82,5 +100,5 @@ def history_items(path: Path, window: int = 30) -> list[ProcessedItem]:
 
 if __name__ == "__main__":
     current = json.loads(INDEX.with_name("radar.json").read_text())
-    paths = sorted(Path("history").glob("*.json.gz"))[-30:]
+    paths = [] if INDEX.exists() else sorted(Path("history").glob("*.json.gz"))[-30:]
     update_index([json.loads(gzip.decompress(p.read_bytes())) for p in paths] + [current])

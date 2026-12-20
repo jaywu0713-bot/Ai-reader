@@ -31,3 +31,14 @@ sources:
     language: en
     fetch_frequency: 12h
     status: verified
+
+  - id: anthropic-research
+    name: Anthropic Research
+    category: research
+    source_type: web_extract
+    url: https://www.anthropic.com/research
+    homepage: https://www.anthropic.com/research
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified

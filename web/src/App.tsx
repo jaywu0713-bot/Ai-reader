@@ -285,7 +285,6 @@ function Dashboard({ data }: { data: RadarPayload }) {
                 key={chat ? identity(chat) : "all"}
                 scope={chat ? identity(chat) : data.generated_at}
                 open
-                digests={data.module_digests || []}
                 fallbackItems={items}
                 focusedDigest={chat?.digest || null}
                 focusedItem={chat?.digest ? null : chat}

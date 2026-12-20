@@ -77,7 +77,23 @@ export interface JobMatchMeta {
   eligible: boolean;
 }
 
+// Older editions and compact history records may not carry the full metadata.
+export interface RadarEvent {
+  id: string;
+  status: "new" | "update" | "repeat" | "undated" | "resource";
+  score?: number;
+  models?: string[];
+  topic?: string;
+  evidence?: string;
+  delta?: string;
+  previous_title?: string;
+  previous_url?: string;
+  previous_date?: string;
+  brief_eligible?: boolean;
+}
+
 export interface RadarItem {
+  event?: RadarEvent;
   id: string;
   title: string;
   category: SourceCategory;

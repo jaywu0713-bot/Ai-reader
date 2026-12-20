@@ -116,7 +116,7 @@ export const ALL_CATEGORIES: SourceCategory[] = [
 export function getSourceRoleLabel(tier: CredibilityTier, category: SourceCategory): string {
   if (category === "research" && tier === "academic") return "原始论文";
   if (category === "opensource" && (tier === "official" || tier === "aggregator")) return "项目仓库";
-  if (tier === "official") return "官方公告";
+  if (tier === "official") return "官方来源";
   if (tier === "academic") return "原始论文";
   if (tier === "mainstream_media") return "媒体报道";
   if (tier === "community") return "社区原帖";
@@ -139,6 +139,7 @@ export function getItemHeadline(item: RadarItem): string {
 
 export function getItemSummary(item: RadarItem): string {
   return (
+    item.event?.delta?.trim() ||
     item.analysis?.summary_zh?.trim() ||
     item.analysis?.what_happened?.trim() ||
     item.summary.trim()

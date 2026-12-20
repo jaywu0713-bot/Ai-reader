@@ -1,127 +1,300 @@
-"""News-report style daily executive bulletin synthesizer for Telegram."""
+"""Render one short, source-linked attention brief, independent of module digests."""
 
-from datetime import UTC, date, datetime
-from html import escape
+import re
+from datetime import UTC, date, datetime, timedelta
+from html import escape, unescape
+from typing import Any
+from zoneinfo import ZoneInfo
 
-from google.genai import errors as genai_errors
-
-from ai_radar.analysis.digest import CATEGORY_ZH_NAMES
-from ai_radar.analysis.provider import GeminiProvider, LLMProvider, get_llm_provider
 from ai_radar.models import ModuleDigest
+from ai_radar.processing.cleaner import normalize_url
+from ai_radar.processing.edition import valid_url
+from ai_radar.processing.signals import FAMILY_RE
 
-BULLETIN_SYSTEM_PROMPT = """你是 AI Radar 的科技新闻主笔。请根据提供的 7 大板块今日简报，
-撰写一篇**新闻报道口吻**的每日 AI 汇总报道（450–700 字）。
-
-写作规范：
-1. **新闻报道口吻与排版**：
-   - 开头用 1 段精炼【导语】，点出今天全球 AI 领域最核心的 1-2 条主线；
-   - 正文分为 3-4 个小节（可用小标题如【大厂与产品】【开源与学术】
-     【社区与工具】【学生与职业机会】），
-     把各板块动态有机串联成连贯的新闻报道，交代前因后果与行业影响，以及对 UCI/本科生群体的实际意义；
-   - 语言客观、干练、有新闻质感，保留关键英文产品与技术术语。
-2. **严守真实性红线**：只能依据提供的板块内容写作，绝不编造不存在的新闻、数据或链接。
-3. 直接输出纯文本报道正文（不要输出 HTML 或 Markdown 链接，链接将由系统在文末统一附加）。
-"""
-
-
-def _build_bulletin_prompt(digests: list[ModuleDigest]) -> str:
-    blocks = []
-    for d in digests:
-        label = CATEGORY_ZH_NAMES.get(d.category, d.category.value)
-        blocks.append(
-            f"【{label}】{d.headline}\n"
-            f"动态：{d.dynamic_summary}\n"
-            f"影响：{d.impact_summary}\n"
-            f"建议：{d.action_advice}\n"
-            f"学生关联：{d.student_relevance}\n"
-            f"深度解析：{d.deep_analysis or d.short_essay}"
-        )
-    return "请将以下今日各板块简报汇总为一篇新闻报道体每日总述：\n\n" + "\n\n".join(blocks)
+WEB_URL = "https://ai-reader.jaywu0713.workers.dev/"
+MIN_SCORE = 70
+MAJOR_SCORE = 85
+VISIBLE_BUDGET = 320
+_NOISE = re.compile(
+    r"全栈进化|重塑行业格局|大厂密集发力|竞争壁垒|提升竞争力|多线并进|赋能|"
+    r"意义重大|有助于学习|值得关注|点击购买|限时抢购|https?://|www\.|信息不足|未知$|迎来新变量",
+    re.I,
+)
+_NUMBERS = re.compile(r"[$¥€]?\d+(?:[.,]\d+)*(?:%|万|亿|[kmb]\b)?", re.I)
 
 
+def _plain(value: str | None) -> str:
+    return " ".join(unescape(value or "").split())
+
+
+def _eligible(row: dict, edition: datetime) -> bool:
+    event = row.get("event") or {}
+    if (
+        event.get("brief_eligible") is not True
+        or event.get("status") not in {"new", "update"}
+        or not event.get("id")
+        or event.get("score", 0) < MIN_SCORE
+        or not _plain(row.get("title"))
+        or not valid_url(row.get("original_url") or "")
+        or len(escape(row["original_url"])) > 1800
+        or (event["status"] == "update" and not _plain(event.get("delta")))
+    ):
+        return False
+    try:
+        deadline = ((row.get("job_match") or {}).get("focus") or {}).get("deadline")
+        if (
+            deadline
+            and date.fromisoformat(deadline)
+            < edition.astimezone(ZoneInfo("America/Los_Angeles")).date()
+        ):
+            return False
+        published = datetime.fromisoformat(row.get("published_at") or "")
+        return timedelta() <= edition - published <= timedelta(hours=36)
+    except (TypeError, ValueError):
+        return False
+
+
+def _grounded(text: str, source: str) -> bool:
+    """Reject obvious unsupported figures/model names in reused analysis."""
+    return (
+        not _NOISE.search(text)
+        and set(_NUMBERS.findall(text.casefold())) <= set(_NUMBERS.findall(source.casefold()))
+        and all(not p.search(text) or p.search(source) for p in FAMILY_RE.values())
+    )
+
+
+def _excerpt(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    # Prefer a whole sentence or clause. Never cut inside a figure.
+    prefix = text[: limit - 1]
+    clauses = list(re.finditer(r"[。！？；]|[.!?;](?=\s)", prefix))
+    if clauses and clauses[-1].end() >= limit // 2:
+        return prefix[: clauses[-1].end()]
+    if re.match(r"[A-Za-z0-9]", text[limit - 1]):
+        shortened = re.sub(r"[$¥€]?[A-Za-z0-9_.-]+$", "", prefix)
+        if shortened:
+            prefix = shortened
+    return re.sub(r"[$¥€]?\d[\d.,]*$", "", prefix).rstrip() + "…"
+
+
+def _content(row: dict) -> tuple[str, str, str, dict]:
+    event = row["event"]
+    ai = row.get("analysis") or {}
+    if ai.get("model_used", "").lower().startswith("mock"):
+        ai = {}
+    title = re.sub(r"^刚刚[，,！! ]*", "", _plain(row["title"]))
+    summary = re.sub(r"^arXiv:.+?Abstract:\s*", "", _plain(row.get("summary")))
+    source = f"{title} {summary}"
+    update = event["status"] == "update"
+    headline = _plain(ai.get("headline_zh"))
+    if not update and headline and _grounded(headline, source):
+        title = headline
+    return title, summary, source, ai
+
+
+def _block(row: dict, number: int, compact: bool) -> str:
+    event = row["event"]
+    update = event["status"] == "update"
+    title, summary, source, ai = _content(row)
+    fact = _plain(event.get("delta")) if update else ""
+    if not update:
+        for key in ("summary_zh", "what_happened"):
+            candidate = _plain(ai.get(key))
+            if candidate and candidate != title and _grounded(candidate, source):
+                fact = candidate
+                break
+        if not fact and not summary.startswith(title[:24]) and not _NOISE.search(summary):
+            first = re.split(r"(?<=[。！？])|(?<=[.!?])\s", summary, maxsplit=1)[0]
+            if len(first) <= 58 or re.search(r"[一-鿿]", first):
+                fact = first
+    if not fact and summary.startswith("##"):
+        first = re.split(r" [-*] ", summary, maxsplit=2)
+        if len(first) > 1 and not _NOISE.search(first[1]):
+            fact = first[1]
+    evidence = event.get("evidence") or "来源待核实"
+    parts = [evidence]
+    if row.get("category") == "jobs":
+        match = row.get("job_match") or {}
+        focus = match.get("focus") or {}
+        if match.get("company") and match["company"] not in title:
+            title = match["company"] + " · " + title
+        if focus.get("education") == "bachelor":
+            parts.append("接受本科生")
+        if focus.get("restrictions"):
+            parts.append("另有资格限制")
+        if match.get("location"):
+            parts.append(match["location"])
+    elif fact and fact != title:
+        parts.append(fact)
+    limited = not update and "limited preview" in _plain(row["title"]).casefold()
+    if limited:
+        parts.insert(1, "仅限小范围预览，公开可用性待核实")
+    detail = " · ".join(parts)
+    budget = 32 if compact else 64
+    if row.get("category") != "jobs":
+        for key in ("relevance_to_me", "why_important"):
+            impact = re.sub(r"^【[^】]+】", "", _plain(ai.get(key)))
+            if (
+                6 <= len(impact) <= budget - 24
+                and impact not in source
+                and impact not in detail
+                and _grounded(impact, source)
+                and not re.search("建议|请|尝试|值得|关注", impact)
+            ):
+                suffix = " · 推断 " + impact
+                if len(detail) + len(suffix) <= budget or not (update or limited):
+                    detail = _excerpt(detail, budget - len(suffix)) + suffix
+                    break
+    detail = _excerpt(detail, budget)
+    if len(parts) == 1 and detail == evidence:
+        detail += " · 具体影响待核实"
+    if update:
+        title = "进展 · " + title
+    url = escape(row["original_url"], quote=True)
+    # When all we have is a title, keep the space for the actual claim.
+    title_budget = (50 if compact else 80) if len(parts) == 1 else (30 if compact else 42)
+    if title.isascii() and not compact:
+        title_budget = 84
+    if len(title) > title_budget:
+        boundary = title.rfind(", ", title_budget // 2, title_budget)
+        if boundary >= 0:
+            title = title[:boundary]
+    label = escape(_excerpt(title, title_budget))
+    return f'<b>{number:02d}｜</b><a href="{url}">{label}</a>\n{escape(detail)}'
+
+
+def _lead(row: dict) -> str:
+    event = row["event"]
+    if event.get("evidence") == "厂商自测":
+        return "首条为厂商自测，实际效果仍待独立验证。"
+    if event.get("evidence") in {"社区观点", "未经证实"}:
+        return "首条是待核实的线索，不能当作已确认事实。"
+    title = row["title"]
+    if re.search(r"Apple Silicon|\bMLX\b|\bM4\b", title, re.I):
+        return "涉及 Apple 芯片，可能影响 M4 本地部署。"
+    if re.search(r"\bAgent(?:s|ic)?\b|智能体", title, re.I):
+        if re.search(r"handoff|routing|交接|路由", title, re.I):
+            return "涉及 Agent 在不同模型间分配任务的方法。"
+        if re.search(r"\bMCP\b|tool (?:use|calling)|工具调用", title, re.I):
+            return "涉及 Agent 与外部工具的连接方式。"
+    if re.search(r"\bAPI\b", title, re.I) and event.get("topic") == "价格与额度":
+        return "API 费用或限额变化可能影响 Agent 连续调用。"
+    if not row.get("analysis") and not row.get("summary") and not event.get("delta"):
+        return "目前只有标题，详细条件待核实。"
+    return {
+        "价格与额度": "计费或额度有调整，可能影响项目预算。",
+        "模型发布": "新版本可能影响项目选型，先看实际变化。",
+        "能力与工具": "新进展涉及开发工具或 Agent 工作流。",
+        "评测": "新增评测可用于选型，结论受测试条件限制。",
+        "开源部署": "涉及开源或部署，硬件适配需单独核实。",
+        "限制与故障": "新限制或故障可能影响现有工作流。",
+        "预告": "有新计划披露，实际开放情况仍待确认。",
+        "研究": "新研究给出了可进一步验证的技术线索。",
+        "学习资源": "有可用于个人项目的新学习资源。",
+        "实习": "新增本地实习机会，申请条件见原帖。",
+    }.get(event.get("topic"), "本期只列有来源可查的新增信息。")
+
+
+def _suggestion(rows: list[dict], edition: datetime) -> str:
+    today = edition.astimezone(ZoneInfo("America/Los_Angeles")).date()
+    for i, row in enumerate(rows, 1):
+        focus = (row.get("job_match") or {}).get("focus") or {}
+        if not focus.get("deadline") or focus.get("education") != "bachelor":
+            continue
+        try:
+            deadline = date.fromisoformat(focus["deadline"])
+        except ValueError:
+            continue
+        if 0 <= (deadline - today).days <= 3:
+            return f"🎯 今日建议：第 {i:02d} 条申请 {deadline:%m/%d} 截止，先核对资格与时区。"
+    return ""
+
+
+def _fits(message: str) -> bool:
+    visible = unescape(re.sub("<[^>]*>", "", message))
+    return len(visible) <= VISIBLE_BUDGET and len(message) <= 4096
+
+
+def build_attention_brief(payload: dict[str, Any], limit: int = 5) -> str:
+    """Choose at most three items, extending to five only for major events."""
+    edition = datetime.fromisoformat(payload["generated_at"]).astimezone(UTC)
+    header = f"<b>📰 AI Radar | {edition:%Y-%m-%d} UTC</b>"
+    footer = f'🌐 <a href="{WEB_URL}">查看网页版完整新闻与深度分析</a>'
+    rows = payload.get("items", [])
+    candidates = sorted(
+        (row for row in rows if _eligible(row, edition)),
+        key=lambda row: (-row["event"]["score"], not row.get("analysis")),
+    )
+    picks: list[dict] = []
+    seen: set[str] = set()
+    for row in candidates:
+        event = row["event"]
+        if len(picks) >= min(5, limit) or (len(picks) >= 3 and event["score"] < MAJOR_SCORE):
+            break
+        title, _, _, _ = _content(row)
+        keys = {
+            "id:" + event["id"],
+            "url:" + normalize_url(row["original_url"], keep_fragment=True),
+            "title:" + _plain(row["title"]).casefold(),
+            "title:" + title.casefold().rstrip("。.!！"),
+        }
+        if seen.isdisjoint(keys):
+            seen.update(keys)
+            picks.append(row)
+
+    def render(full_count: int, advice: bool) -> str:
+        top = picks[0]["event"]
+        grade = "🔴 高" if top["score"] >= MAJOR_SCORE else "🟠 中"
+        lead = _lead(picks[0])
+        lines = [f"{header}\n今日阅读价值：{grade}\n{lead}"]
+        lines.extend(_block(row, i, i > full_count) for i, row in enumerate(picks, 1))
+        suggestion = _suggestion(picks, edition) if advice else ""
+        if suggestion:
+            lines.append(suggestion)
+        return "\n\n".join([*lines, footer])
+
+    while picks:
+        # Preserve context and numbers in the highest-priority item first.
+        for full_count in range(len(picks), -1, -1):
+            result = render(full_count, advice=True)
+            if _fits(result):
+                return result
+        result = render(0, advice=False)
+        if _fits(result):
+            return result
+        picks.pop()
+
+    reason = "未发现值得打断你的新进展，今天可以跳过。"
+    if rows and not any(r.get("event") for r in rows):
+        reason = "旧快照缺少增量记录，未推送无法核实的新消息。"
+    elif not rows and any(s.get("status") == "error" for s in payload.get("source_health", [])):
+        reason = "本期采集不完整，无法判断是否有重要进展。"
+    return f"{header}\n今日阅读价值：🟢 低\n{reason}\n\n{footer}"
+
+
+# Compatibility wrappers for callers with only module digests. The scheduled
+# brief uses the event snapshot instead and never calls another model.
 def generate_news_bulletin(
     digests: list[ModuleDigest],
-    provider: LLMProvider | None = None,
+    provider: object | None = None,
     mock: bool = False,
     edition: date | None = None,
 ) -> str:
-    """Synthesize per-module digests into one 450-700 char news-report style bulletin."""
-    if not digests:
-        return "今日暂无可供汇总的板块新闻。"
-
-    active_provider = provider or get_llm_provider(mock=mock)
-    if isinstance(active_provider, GeminiProvider):
-        prompt = f"{BULLETIN_SYSTEM_PROMPT}\n\n{_build_bulletin_prompt(digests)}"
-        models_to_try = [
-            active_provider.model_name,
-            *[m for m in active_provider.fallback_models if m != active_provider.model_name],
-        ]
-        last_exc: Exception | None = None
-        for model in models_to_try:
-            try:
-                resp = active_provider._client.models.generate_content(
-                    model=model,
-                    contents=prompt,
-                )
-                text = (resp.text or "").strip()
-                if text:
-                    return text
-            except genai_errors.ServerError as exc:
-                last_exc = exc
-                continue
-        if last_exc is not None:
-            raise last_exc
-
-    # Deterministic offline news-report fallback
-    date_cn = (edition or datetime.now(UTC)).strftime("%Y年%m月%d日")
-    by_cat = {d.category.value: d for d in digests}
-    lead_items = [d.headline for d in digests[:2]]
-    sections = [
-        f"【导语】{date_cn} AI 领域多线并进，今日焦点集中在「{'」与「'.join(lead_items)}」。",
-        "",
-    ]
-    for d in digests:
-        label = CATEGORY_ZH_NAMES.get(d.category, d.category.value)
-        sections.append(
-            f"【{label}】{d.dynamic_summary or d.headline} {d.impact_summary} {d.student_relevance}"
-        )
-    if "jobs" in by_cat:
-        sections.append(f"\n【行动提示】{by_cat['jobs'].action_advice}")
-    return "\n".join(sections)
+    return "仅有栏目汇总，缺少可验证的事件增量。" if digests else "今日暂无可核实的新增消息。"
 
 
 def format_news_bulletin_messages(
     bulletin_text: str,
     digests: list[ModuleDigest],
-    web_url: str = "https://ai-reader.jaywu0713.workers.dev/",
+    web_url: str = WEB_URL,
     edition: date | None = None,
 ) -> list[str]:
-    """Wrap the news-report bulletin with verified links into Telegram HTML message(s)."""
-    date_cn = (edition or datetime.now(UTC)).strftime("%Y-%m-%d")
-    header = f"<b>📰 AI Radar 每日新闻速递 ({date_cn} UTC)</b>"
-    body = escape(bulletin_text.strip())
-
-    link_lines = []
-    for d in digests:
-        if not d.citations:
-            continue
-        top = d.citations[0]
-        label = CATEGORY_ZH_NAMES.get(d.category, d.category.value)
-        link_lines.append(
-            f'• [{escape(label)}] <a href="{escape(top.url, quote=True)}">'
-            f"{escape(top.title[:58])}</a>"
-        )
-
-    footer_parts = []
-    if link_lines:
-        footer_parts.append("<b>🔗 今日重点原文</b>：\n" + "\n".join(link_lines))
-    footer_parts.append(
-        f'🌐 <a href="{escape(web_url, quote=True)}">打开网页版查看图文深度解析与 AI 问答</a>'
-    )
-
-    full_msg = f"{header}\n\n{body}\n\n" + "\n\n".join(footer_parts)
-    if len(full_msg) <= 4096:
-        return [full_msg]
-
-    # Split cleanly between body and footer if ever > 4096 chars
-    return [f"{header}\n\n{body}"[:4096], "\n\n".join(footer_parts)[:4096]]
+    stamp = edition or datetime.now(UTC).date()
+    parts = [f"<b>📰 AI Radar 每日新闻速递 | {stamp} UTC</b>", escape(_excerpt(bulletin_text, 140))]
+    citation = next((c for d in digests for c in d.citations if valid_url(c.url)), None)
+    if citation and len(citation.url) <= 500:
+        parts.append(f'<a href="{escape(citation.url)}">栏目参考原文</a>')
+    if web_url == WEB_URL or valid_url(web_url):
+        parts.append(f'🌐 <a href="{escape(web_url)}">查看网页版完整新闻与深度分析</a>')
+    return ["\n\n".join(parts)]

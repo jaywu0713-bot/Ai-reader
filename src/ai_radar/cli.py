@@ -3,7 +3,9 @@
 import argparse
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from ai_radar.analysis import generate_module_digests, get_llm_provider, run_analysis_pipeline
 from ai_radar.career import generate_weekly_report
@@ -12,16 +14,12 @@ from ai_radar.history import INDEX, history_items
 from ai_radar.jobs import fetch_gmail_job_alerts, match_jobs
 from ai_radar.knowledge import answer_question
 from ai_radar.models import CredibilityTier, RawItem, SourceCategory
-from ai_radar.notifications import (
-    format_daily_brief,
-    format_news_bulletin_messages,
-    generate_news_bulletin,
-    send_telegram_messages,
-)
+from ai_radar.notifications import build_attention_brief, send_telegram_messages
 from ai_radar.probe import format_probe_markdown, probe_sources
 from ai_radar.processing import clean_items, deduplicate_items
+from ai_radar.processing.edition import curate, history_memory
 from ai_radar.registry import DEFAULT_SOURCES_DIR, load_registry
-from ai_radar.snapshot import export_snapshot, read_brief_snapshot
+from ai_radar.snapshot import export_snapshot
 from ai_radar.storage.sqlite_store import DEFAULT_DB_PATH, SQLiteStorage
 
 
@@ -62,6 +60,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
     )
     ing.add_argument("--limit", type=int, default=10, help="Max items per source")
+    ing.add_argument(
+        "--history-index", type=Path, default=INDEX, help="Rolling public event memory"
+    )
     ing.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
 
     sts = sub.add_parser("stats", help="Show local SQLite database statistics")
@@ -74,6 +75,11 @@ def build_parser() -> argparse.ArgumentParser:
     anz.add_argument("--mock", action="store_true", help="Use offline MockLLMProvider")
 
     dig = sub.add_parser("digest", help="Generate one AI short-essay digest per module")
+    dig.add_argument(
+        "--from-events",
+        action="store_true",
+        help="Reuse grounded event analyses without model calls",
+    )
     dig.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
     dig.add_argument("--limit-per-module", type=int, default=8, help="Max source items per module")
     dig.add_argument("--mock", action="store_true", help="Use offline MockLLMProvider")
@@ -95,9 +101,13 @@ def build_parser() -> argparse.ArgumentParser:
     brief_source = brf.add_mutually_exclusive_group()
     brief_source.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
     brief_source.add_argument("--snapshot", type=Path, help="Use a published radar.json")
-    brf.add_argument("--limit", type=int, default=8, help="Max items in daily brief")
+    brf.add_argument(
+        "--limit", type=int, choices=range(1, 6), default=5, help="Ceiling; normally at most three"
+    )
     brf.add_argument("--dry-run", action="store_true", help="Print brief without sending")
-    brf.add_argument("--mock", action="store_true", help="Use offline bulletin synthesizer")
+    brf.add_argument(
+        "--mock", action="store_true", help="Compatibility flag; daily briefs are always local"
+    )
 
     jmt = sub.add_parser("jobs-match", help="Score stored job items locally against job_profile")
     jmt.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path")
@@ -178,9 +188,24 @@ def main(argv: list[str] | None = None) -> int:
         sources = load_registry(args.config_dir, category=args.category)
         raw_items, health = collect_sources(sources, limit_per_source=args.limit)
         cleaned = clean_items(raw_items)
-        deduped = deduplicate_items(cleaned)
+        now = datetime.now(UTC)
+        memory = history_memory(args.history_index, now)
         with SQLiteStorage(args.db) as store:
-            inserted, updated = store.upsert_items(deduped)
+            for previous in store.list_recent_items(limit=3000):
+                if (now - previous.collected_at).days <= 30:
+                    memory.remember(
+                        {
+                            **previous.model_dump(mode="json"),
+                            "event": previous.raw_metadata.get("event"),
+                            "original_url": previous.canonical_url,
+                        }
+                    )
+            deduped, counts = curate(cleaned, memory, now)
+            print("Event decisions:", counts)
+            if not deduped:
+                print("No usable records. Previous edition preserved.", file=sys.stderr)
+                return 1
+            inserted, updated = store.upsert_items(deduped, edition=(now, counts))
             store.record_health(health)
         print(
             f"Ingest complete: raw={len(raw_items)}, deduped={len(deduped)}, "
@@ -198,14 +223,22 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "analyze":
-        provider = get_llm_provider(mock=args.mock)
         with SQLiteStorage(args.db) as store:
-            analyzed = run_analysis_pipeline(
-                store,
-                provider,
-                limit=args.limit,
-                batch_size=args.batch_size,
-            )
+            if args.limit == 0:
+                store.record_analysis_status("disabled")
+                print("Analysis disabled by --limit 0")
+                return 0
+            store.record_analysis_status("started")
+            try:
+                provider = get_llm_provider(mock=args.mock)
+                analyzed = run_analysis_pipeline(
+                    store, provider, limit=args.limit, batch_size=args.batch_size
+                )
+            except Exception:
+                store.record_analysis_status("failed")
+                raise
+            status = "mock" if args.mock else "completed"
+            store.record_analysis_status(status if analyzed else "no_candidates")
         print(f"Analyzed {len(analyzed)} items using {provider.model_name}:")
         for a in analyzed[:5]:
             print(
@@ -219,6 +252,7 @@ def main(argv: list[str] | None = None) -> int:
             digests = generate_module_digests(
                 store,
                 max_items_per_module=args.limit_per_module,
+                from_events=args.from_events,
                 mock=args.mock,
             )
         print(f"Generated {len(digests)} module digest(s):")
@@ -238,31 +272,19 @@ def main(argv: list[str] | None = None) -> int:
         stats = payload["stats"]
         print(
             f"Exported {stats['exported_items']}/{stats['total_items']} items to {args.output} "
-            f"({stats['analyzed_items']} analyzed, {len(payload['module_digests'])} digests)"
+            f"({stats['analyzed_items']} analyzed, run={stats['analysis_run']}, "
+            f"{len(payload['module_digests'])} digests)"
         )
         return 0
 
     if args.command == "brief":
-        edition = None
         if args.snapshot:
-            digests, analyses, stats, edition = read_brief_snapshot(args.snapshot, args.limit)
+            payload = json.loads(args.snapshot.read_text(encoding="utf-8"))
         else:
-            with SQLiteStorage(args.db) as store:
-                digests = store.list_latest_module_digests()
-                analyses = store.list_top_analyses(limit=args.limit)
-                stats = store.get_stats()
-        if digests:
-            bulletin = generate_news_bulletin(digests, mock=args.mock, edition=edition)
-            messages = format_news_bulletin_messages(bulletin, digests, edition=edition)
-            count_label = f"news bulletin ({len(digests)} modules)"
-        else:
-            messages = format_daily_brief(
-                analyses,
-                health_summary=stats.get("health_runs"),
-                max_items=args.limit,
-                edition=edition,
-            )
-            count_label = f"{len(analyses)} items"
+            with TemporaryDirectory() as directory, SQLiteStorage(args.db) as store:
+                payload = export_snapshot(store, Path(directory) / "brief.json")
+        messages = [build_attention_brief(payload, limit=args.limit)]
+        count_label = "attention brief"
         if args.dry_run:
             for i, msg in enumerate(messages, 1):
                 print(f"--- Message {i}/{len(messages)} ({len(msg)} chars) ---")

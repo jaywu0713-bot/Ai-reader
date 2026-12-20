@@ -1,11 +1,13 @@
-import { groundedPrompt, retrieve, type Evidence } from "../data/history";
+import {
+  groundedPrompt,
+  retrieve,
+  readingEvidence,
+  validAnswer,
+  type Evidence,
+} from "../data/history";
 import { Bot, RotateCcw, Send, Settings, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import {
-  CATEGORY_META,
-  getItemHeadline,
-  getItemSummary,
-} from "../config/categories";
+import { CATEGORY_META, getItemHeadline } from "../config/categories";
 import type { ModuleDigest, RadarItem } from "../types";
 
 type ProviderKind = "gemini" | "openai" | "ollama";
@@ -50,76 +52,8 @@ interface BriefChatDrawerProps {
   fallbackItems: RadarItem[];
   open: boolean;
   onClose: () => void;
-  digests: ModuleDigest[];
   focusedDigest: ModuleDigest | null;
   focusedItem: RadarItem | null;
-}
-
-function buildContextPrompt(
-  digests: ModuleDigest[],
-  focusedDigest: ModuleDigest | null,
-  focusedItem: RadarItem | null,
-): string {
-  let body = "";
-  if (focusedItem) {
-    const label =
-      CATEGORY_META[focusedItem.category]?.label ?? focusedItem.category;
-    const sources = (
-      focusedItem.related_sources.length > 0
-        ? focusedItem.related_sources
-        : [
-            {
-              source_id: focusedItem.source_id,
-              url: focusedItem.original_url,
-              credibility_tier: focusedItem.credibility_tier,
-            },
-          ]
-    )
-      .map((s) => `- [${s.source_id}] ${s.url}`)
-      .join("\n");
-    body =
-      `【当前聚焦事件 · ${label}】${getItemHeadline(focusedItem)}\n` +
-      `原始标题: ${focusedItem.title}\n` +
-      `摘要: ${getItemSummary(focusedItem)}\n` +
-      `动态: ${focusedItem.analysis?.what_happened ?? ""}\n` +
-      `影响: ${focusedItem.analysis?.why_important ?? ""}\n` +
-      `建议: ${focusedItem.analysis?.action_advice ?? ""}\n` +
-      `可信度: ${focusedItem.analysis?.credibility_stars ?? "待核实"} (${
-        focusedItem.analysis?.credibility_reason ?? ""
-      })\n` +
-      `学生关联: ${focusedItem.analysis?.student_relevance_level ?? ""} (${
-        focusedItem.analysis?.student_relevance_reason ?? ""
-      })\n` +
-      `来源链接:\n${sources}`;
-  } else {
-    const target = focusedDigest ? [focusedDigest] : digests;
-    body = target
-      .map((d) => {
-        const label = CATEGORY_META[d.category]?.label ?? d.category;
-        const links = d.citations
-          .map((c) => `- ${c.title} (${c.url})`)
-          .join("\n");
-        return (
-          `[${label}] ${d.headline}\n` +
-          `动态: ${d.dynamic_summary ?? ""}\n` +
-          `影响: ${d.impact_summary ?? ""}\n` +
-          `建议: ${d.action_advice ?? ""}\n` +
-          `学生关联: ${d.student_relevance ?? ""}\n` +
-          `深度解析: ${d.deep_analysis || d.short_essay}\n` +
-          `链接:\n${links}`
-        );
-      })
-      .join("\n\n---\n\n");
-  }
-
-  return (
-    "你是 AI Radar 的随身技术导师与阅读伙伴。用户是正在学习 AI 并寻找实习的大学生，" +
-    "请用自然、友好、通俗易懂的聊天语气进行多轮对话：\n" +
-    "1. **新闻事实与链接**：严格以以下简报/事件内容为准，绝不编造不存在的新闻或 URL。\n" +
-    "2. **概念科普与对比**：当用户让你科普概念、讲前因后果或与以前方案对比时，结合前几轮上下文通俗讲解。\n" +
-    "3. 需要引用时附上对应原始链接。\n\n" +
-    body
-  );
 }
 
 async function callUserLLM(
@@ -215,7 +149,6 @@ export function BriefChatDrawer({
   fallbackItems,
   open,
   onClose,
-  digests,
   focusedDigest,
   focusedItem,
 }: BriefChatDrawerProps) {
@@ -259,50 +192,46 @@ export function BriefChatDrawer({
     ];
     setMessages(nextHistory);
     setLoading(true);
-    const refs = documents ? retrieve(q, documents) : undefined;
+    const questions = documents
+      ? nextHistory.slice(-1)
+      : nextHistory.filter((m) => m.role === "user").slice(-3);
+    const previous = questions.at(-2)?.content;
+    const query =
+      previous &&
+      /上面|刚才|它|这个|前者|后者|然后|还有|为什么|呢|继续|上一个/.test(q)
+        ? previous + " " + q
+        : q;
+    const refs = documents
+      ? retrieve(query, documents)
+      : readingEvidence(query, fallbackItems, focusedItem, focusedDigest);
     try {
-      if (refs) {
-        let content = "暂无相关证据。请换用更具体的产品名、技能或来源。";
-        if (refs.length) {
-          const excerpts = refs
-            .map((r, i) => "[" + (i + 1) + "] " + r.excerpt.slice(0, 160))
-            .join("\n\n");
-          if (config.provider !== "ollama" && !config.apiKey.trim()) {
-            content = "本地检索摘录 · 配置模型后可生成回答\n\n" + excerpts;
-          } else {
-            const answer = await callUserLLM(config, groundedPrompt(refs), [
-              { role: "user", content: q },
-            ]);
-            const numbers = Array.from(answer.matchAll(/\[(\d+)\]/g), (m) =>
-              Number(m[1]),
-            );
-            content =
-              numbers.length &&
-              numbers.every((n) => n > 0 && n <= refs.length) &&
-              !/https?:\/\//i.test(answer)
-                ? answer
-                : "回答缺少可核对的引用，以下为原文摘录。\n\n" + excerpts;
-          }
+      let content = "暂无相关证据。请换用更具体的产品名、技能或来源。";
+      if (refs.length) {
+        const excerpts = refs
+          .map((r, i) => "[" + (i + 1) + "] " + r.excerpt.slice(0, 190))
+          .join("\n\n");
+        if (config.provider !== "ollama" && !config.apiKey.trim()) {
+          content = "本地检索摘录 · 配置模型后可生成回答\n\n" + excerpts;
+        } else {
+          const prompt = questions.map((m) => m.content.slice(0, 1500));
+          const answer = await callUserLLM(config, groundedPrompt(refs), [
+            {
+              role: "user",
+              content:
+                prompt.length === 1
+                  ? prompt[0]
+                  : "此前问题仅作语境\n" +
+                    prompt.slice(0, -1).join("\n") +
+                    "\n本次问题\n" +
+                    prompt.at(-1),
+            },
+          ]);
+          content = validAnswer(answer, refs.length)
+            ? answer
+            : "回答缺少可核对的引用，以下为资料摘录。\n\n" + excerpts;
         }
-        remember([...nextHistory, { role: "assistant", content, refs }]);
-        return;
       }
-      const ctx =
-        buildContextPrompt(digests, focusedDigest, focusedItem) +
-        (!focusedItem && !digests.length
-          ? fallbackItems
-              .slice(0, 15)
-              .map((s) =>
-                [
-                  getItemHeadline(s),
-                  getItemSummary(s).slice(0, 300),
-                  s.original_url,
-                ].join(" "),
-              )
-              .join("\n")
-          : "");
-      const reply = await callUserLLM(config, ctx, nextHistory);
-      remember([...nextHistory, { role: "assistant", content: reply }]);
+      remember([...nextHistory, { role: "assistant", content, refs }]);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "请求失败";
       setMessages([
@@ -321,9 +250,7 @@ export function BriefChatDrawer({
       ? `当前事件：${getItemHeadline(focusedItem).slice(0, 26)}...`
       : focusedDigest
         ? `当前板块：${CATEGORY_META[focusedDigest.category].label}`
-        : digests.length
-          ? `全部 ${digests.length} 个板块今日简报`
-          : `本期前 ${Math.min(fallbackItems.length, 15)} 条收录`;
+        : "本期情报 · " + fallbackItems.length + " 条可检索";
 
   return (
     <div className="h-full">
@@ -381,7 +308,9 @@ export function BriefChatDrawer({
         {showSettings && (
           <div className="p-4 bg-[var(--bg)] border-b border-[var(--line)] space-y-2.5 text-xs">
             <p className="text-[11px] text-[var(--sub)]">
-              密钥仅在本标签页会话中保存。发送问题时，所选模型服务会收到请求凭证、问题和当前阅读内容。
+              密钥仅在本标签页会话中保存。配置模型后，每次发送最多 5 条摘录和
+              {documents ? "本题" : "最近 3 个问题"}
+              给所选服务。未配置时仅在本机检索。
             </p>
             <div className="grid grid-cols-2 gap-2">
               <label className="space-y-1">
@@ -479,7 +408,7 @@ export function BriefChatDrawer({
               <p className="text-xs text-[var(--sub)]">
                 {documents
                   ? "每题独立检索，最多发送 5 条匹配的文章摘录和问题。不会附带笔记、标签或个人岗位。"
-                  : "支持连续多轮追问！你可以点击下面问题或自由提问："}
+                  : "回答依据采集的材料，引用可点开核对。支持连续追问。"}
               </p>
               {(documents
                 ? [
@@ -487,11 +416,17 @@ export function BriefChatDrawer({
                     "总结 Gemini 相关资料",
                     "Python 学习资料",
                   ]
-                : [
-                    "用大白话给我讲讲这件事的前因后果",
-                    "这和学生学习、项目或实习有什么关系？",
-                    "这个消息的依据有多可靠，还需要注意什么？",
-                  ]
+                : focusedItem || focusedDigest
+                  ? [
+                      "具体有哪些变化，和此前相比有哪些可以核实的差异？",
+                      "这对低成本 AI Agent 项目有什么影响，值得尝试吗？",
+                      "哪些结论只有厂商声明，哪些有独立证据？",
+                    ]
+                  : [
+                      "本期最值得关注的模型更新是什么？",
+                      "对比 GPT 和 Claude 的编程能力与价格，有哪些证据？",
+                      "哪些开源项目适合在 M4 上本地部署？",
+                    ]
               ).map((q) => (
                 <button
                   key={q}
@@ -514,27 +449,7 @@ export function BriefChatDrawer({
                   : "bg-[var(--bg)] text-[var(--ink)] border border-[var(--line)] mr-6"
               }`}
             >
-              {m.refs
-                ? m.content
-                : m.role === "assistant"
-                  ? m.content
-                      .split(/(https?:\/\/[^\s)）<>，。]+)/g)
-                      .map((part, i) =>
-                        i % 2 ? (
-                          <a
-                            className="underline break-all"
-                            key={i}
-                            href={part}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {part}
-                          </a>
-                        ) : (
-                          part
-                        ),
-                      )
-                  : m.content}
+              {m.content}
               {m.refs?.map((r, i) => (
                 <a
                   className="evidence"
@@ -543,7 +458,11 @@ export function BriefChatDrawer({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  [{i + 1}] {r.date} · {r.source}
+                  [{i + 1}]{" "}
+                  {r.published && r.published !== "未知"
+                    ? "发布 " + r.published
+                    : "收录 " + r.date}{" "}
+                  · {r.source} {r.kind}
                   <br />
                   {r.title}
                 </a>

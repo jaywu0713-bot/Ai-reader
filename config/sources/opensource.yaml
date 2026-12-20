@@ -17,7 +17,7 @@ sources:
     source_type: official_api
     url: https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=10
     homepage: https://huggingface.co/models
-    credibility_tier: official
+    credibility_tier: aggregator
     language: en
     fetch_frequency: 6h
     status: verified
@@ -25,8 +25,8 @@ sources:
   - id: ollama-releases
     name: Ollama GitHub Releases
     category: opensource
-    source_type: rss
-    url: https://github.com/ollama/ollama/releases.atom
+    source_type: official_api
+    url: https://api.github.com/repos/ollama/ollama/releases?per_page=20
     homepage: https://github.com/ollama/ollama/releases
     credibility_tier: official
     language: en
@@ -83,6 +83,39 @@ sources:
     source_type: official_api
     url: https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=5
     homepage: https://huggingface.co/MiniMaxAI
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: mcp-blog
+    name: Model Context Protocol Blog
+    category: opensource
+    source_type: rss
+    url: https://blog.modelcontextprotocol.io/index.xml
+    homepage: https://blog.modelcontextprotocol.io/
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: mlx-releases
+    name: MLX releases
+    category: opensource
+    source_type: official_api
+    url: https://api.github.com/repos/ml-explore/mlx/releases?per_page=20
+    homepage: https://github.com/ml-explore/mlx/releases
+    credibility_tier: official
+    language: en
+    fetch_frequency: 6h
+    status: verified
+
+  - id: claude-code-releases
+    name: Claude Code releases
+    category: opensource
+    source_type: official_api
+    url: https://api.github.com/repos/anthropics/claude-code/releases?per_page=20
+    homepage: https://github.com/anthropics/claude-code/releases
     credibility_tier: official
     language: en
     fetch_frequency: 6h

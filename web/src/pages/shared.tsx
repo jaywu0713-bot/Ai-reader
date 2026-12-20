@@ -7,7 +7,7 @@ import {
   type Library,
   type Entry,
 } from "../data/library";
-import { isJobResource } from "../data/feed";
+import { isJobResource, statusLabels, evidenceLabel } from "../data/feed";
 import { Artwork, tint } from "../components/Artwork";
 import type { RadarPayload } from "../types";
 export interface Workspace {
@@ -58,12 +58,20 @@ export function Tile({ s, card = false }: { s: Story; card?: boolean }) {
             ? meta.label + "综述"
             : isJobResource(s)
               ? "求职资源"
-              : meta.label}
+              : s.event
+                ? statusLabels[s.event.status]
+                : meta.label}
         </span>
         <strong>{getItemHeadline(s)}</strong>
         <span className="source">
-          {s.digest ? s.digest.citations.length + " 条引用" : s.source_id}
-          {!card && s.published_at ? " · " + s.published_at.slice(0, 10) : ""}
+          {s.digest
+            ? s.digest.citations.length + " 条引用"
+            : [evidenceLabel(s), s.source_id].join(" · ")}
+          {!card &&
+            !s.digest &&
+            (s.published_at
+              ? " · " + s.published_at.slice(0, 10)
+              : " · 发布日期未知")}
           {read(s) && " · 已读"}
         </span>
       </button>

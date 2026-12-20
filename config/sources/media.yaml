@@ -64,5 +64,28 @@ sources:
     credibility_tier: mainstream_media
     language: zh
     fetch_frequency: 4h
+    enabled: false
+    status: blocked
+    notes: "Redirects to data-service marketing page instead of articles."
+
+  - id: artificial-analysis
+    name: Artificial Analysis benchmarks
+    category: media
+    source_type: web_extract
+    url: https://artificialanalysis.ai/articles
+    homepage: https://artificialanalysis.ai/articles
+    credibility_tier: mainstream_media
+    language: en
+    fetch_frequency: 6h
     status: verified
-    notes: "Phase 1 probe for HTML extractability / anti-crawl"
+
+  - id: ifanr
+    name: 爱范儿
+    category: media
+    source_type: rss
+    url: https://www.ifanr.com/feed
+    homepage: https://www.ifanr.com/
+    credibility_tier: mainstream_media
+    language: zh
+    fetch_frequency: 6h
+    status: verified

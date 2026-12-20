@@ -200,10 +200,52 @@ def generate_module_digests(
     keywords_path: Path = DEFAULT_KEYWORDS_PATH,
     mock: bool = False,
     resolve_images: bool | None = None,
+    from_events: bool = False,
 ) -> list[ModuleDigest]:
     """Generate one scannable AI digest + deep analysis per category."""
     if max_items_per_module <= 0:
         raise ValueError("max_items_per_module must be positive")
+    edition = storage.edition_items()
+    if from_events or edition is not None:
+        # Reuse one attributable analysis per meaningful category, no synthesis calls.
+        rows = {i.id: i for i in edition or []}
+        best = {}
+        for a in storage.list_top_analyses(limit=3000):
+            item = rows.get(a.item_id)
+            if not item or a.analyzed_at < item.collected_at:
+                continue
+            event = item.raw_metadata["event"]
+            if event["status"] not in {"new", "update"} or event["score"] < 65:
+                continue
+            if item.category not in best or event["score"] > best[item.category][0]:
+                best[item.category] = (event["score"], item, a)
+        cards = [
+            ModuleDigest(
+                category=i.category,
+                digest_date=datetime.now(UTC).date().isoformat(),
+                headline=a.headline_zh or i.title,
+                dynamic_summary=a.what_happened,
+                impact_summary=a.why_important,
+                student_relevance=a.relevance_to_me,
+                action_advice=a.action_advice,
+                deep_analysis=a.subtext_and_context,
+                short_essay=a.summary_zh,
+                model_used=a.model_used,
+                citations=[
+                    DigestCitation(
+                        item_id=i.id,
+                        title=i.title,
+                        url=i.canonical_url,
+                        source_id=i.source_id,
+                        credibility_tier=i.credibility_tier,
+                        image_url=i.image_url,
+                    )
+                ],
+            )
+            for _, i, a in best.values()
+        ]
+        storage.upsert_module_digests(cards)
+        return cards
     active_provider = provider or get_llm_provider(mock=mock)
     rules = load_keyword_rules(keywords_path)
     job_profile = load_job_profile()
@@ -245,7 +287,9 @@ def generate_module_digests(
                     reverse=True,
                 )
             else:
-                ranked = prefilter_items(fresh_pool, rules) or fresh_pool
+                ranked = prefilter_items(fresh_pool, rules)
+                if not ranked:
+                    continue
 
             selected = ranked[:max_items_per_module]
             by_id = {item.id: item for item in selected}

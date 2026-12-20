@@ -18,7 +18,7 @@ _TRACKING_PARAMS = {
 }
 
 
-def normalize_url(url: str) -> str:
+def normalize_url(url: str, *, keep_fragment: bool = False) -> str:
     """Canonicalize URLs by stripping tracking params, fragments, and trailing slashes."""
     parsed = urlparse(url.strip())
     scheme = parsed.scheme.lower() or "https"
@@ -33,7 +33,7 @@ def normalize_url(url: str) -> str:
     filtered_params.sort(key=lambda kv: (kv[0], kv[1]))
     query = urlencode(filtered_params)
 
-    return urlunparse((scheme, netloc, path, "", query, ""))
+    return urlunparse((scheme, netloc, path, "", query, parsed.fragment if keep_fragment else ""))
 
 
 def clean_text(text: str, max_len: int = 1000) -> str:
@@ -56,7 +56,14 @@ def compute_content_hash(title: str, summary: str) -> str:
 
 def clean_item(raw: RawItem) -> ProcessedItem:
     """Convert a RawItem into a normalized ProcessedItem."""
-    canonical = normalize_url(raw.url)
+    changelogs = {
+        "claude-release-notes",
+        "openai-changelog",
+        "grok-release-notes",
+        "codex-changelog",
+        "deepseek-news",
+    }
+    canonical = normalize_url(raw.url, keep_fragment=raw.source_id in changelogs)
     item_id = compute_url_id(canonical)
     title = clean_text(raw.title, max_len=300)
     summary = clean_text(raw.summary, max_len=1000)
@@ -89,4 +96,13 @@ def clean_item(raw: RawItem) -> ProcessedItem:
 
 def clean_items(raw_items: list[RawItem]) -> list[ProcessedItem]:
     """Clean a batch of RawItems."""
-    return [clean_item(item) for item in raw_items]
+    cleaned = []
+    for item in raw_items:
+        try:
+            parsed = urlparse(item.url)
+            if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username:
+                continue
+            cleaned.append(clean_item(item))
+        except ValueError:
+            continue
+    return cleaned

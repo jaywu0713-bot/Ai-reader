@@ -22,6 +22,15 @@ from ai_radar.storage.base import StorageBackend
 DEFAULT_DB_PATH = Path("data/ai_radar.db")
 
 _SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS analysis_run (slot INTEGER PRIMARY KEY, status TEXT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS current_edition (
+    slot INTEGER PRIMARY KEY CHECK(slot=1),
+    members TEXT NOT NULL,
+    decisions TEXT NOT NULL,
+    started_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS items (
     id TEXT PRIMARY KEY,
     canonical_url TEXT UNIQUE NOT NULL,
@@ -184,10 +193,42 @@ class SQLiteStorage(StorageBackend):
     def __exit__(self, *_: object) -> None:
         self.close()
 
-    def upsert_items(self, items: list[ProcessedItem]) -> tuple[int, int]:
+    def edition_items(self) -> list[ProcessedItem] | None:
+        if not self.edition_info():
+            return None
+        rows = self._conn.execute("""
+            SELECT items.* FROM current_edition, json_each(current_edition.members) AS m
+            JOIN items ON items.id=m.value ORDER BY m.key
+        """)
+        return [self._row_to_processed(r) for r in rows]
+
+    def analysis_status(self) -> str:
+        row = self._conn.execute("SELECT status FROM analysis_run WHERE slot=1").fetchone()
+        return row[0] if row else "not_run"
+
+    def record_analysis_status(self, status: str) -> None:
+        self._conn.execute("INSERT OR REPLACE INTO analysis_run VALUES (1,?)", (status,))
+        self._conn.commit()
+
+    def edition_info(self) -> dict[str, Any] | None:
+        row = self._conn.execute("SELECT started_at,decisions FROM current_edition").fetchone()
+        if row is None:
+            return None
+        return {"started_at": row["started_at"], "decisions": json.loads(row["decisions"])}
+
+    def upsert_items(
+        self, items: list[ProcessedItem], *, edition: tuple[datetime, dict[str, int]] | None = None
+    ) -> tuple[int, int]:
         inserted = 0
         updated = 0
 
+        if edition is not None:
+            start, decisions = edition
+            self._conn.execute("DELETE FROM analysis_run")
+            self._conn.execute(
+                "INSERT OR REPLACE INTO current_edition VALUES (1,?,?,?)",
+                (json.dumps([i.id for i in items]), json.dumps(decisions), start.isoformat()),
+            )
         for item in items:
             row = self._conn.execute(
                 "SELECT related_sources_json FROM items WHERE canonical_url = ?",
@@ -199,11 +240,11 @@ class SQLiteStorage(StorageBackend):
                 existing_refs = [
                     SourceRef.model_validate(r) for r in json.loads(row["related_sources_json"])
                 ]
-                seen_urls = {r.url for r in existing_refs}
+                seen_urls = {(r.source_id, r.url) for r in existing_refs}
                 for ref in merged_refs:
-                    if ref.url not in seen_urls:
+                    if (ref.source_id, ref.url) not in seen_urls:
                         existing_refs.append(ref)
-                        seen_urls.add(ref.url)
+                        seen_urls.add((ref.source_id, ref.url))
                 merged_refs = existing_refs
                 updated += 1
             else:
@@ -221,13 +262,23 @@ class SQLiteStorage(StorageBackend):
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(canonical_url) DO UPDATE SET
                     title = excluded.title,
+                    cluster_id=excluded.cluster_id,
+                    content_hash=excluded.content_hash,
+                    category=excluded.category,
+                    source_id=excluded.source_id,
+                    credibility_tier=excluded.credibility_tier,
                     summary = CASE
-                        WHEN items.category = 'jobs' THEN excluded.summary
+                        WHEN items.category = 'jobs'
+                            OR json_extract(excluded.raw_metadata_json, '$.event') IS NOT NULL
+                        THEN excluded.summary
                         WHEN length(excluded.summary) > length(items.summary)
                         THEN excluded.summary ELSE items.summary
                     END,
                     raw_metadata_json = excluded.raw_metadata_json,
-                    published_at = COALESCE(excluded.published_at, items.published_at),
+                    published_at = CASE
+                        WHEN json_extract(excluded.raw_metadata_json,'$.event') IS NOT NULL
+                        THEN excluded.published_at
+                        ELSE COALESCE(excluded.published_at, items.published_at) END,
                     image_url = COALESCE(excluded.image_url, items.image_url),
                     related_sources_json = excluded.related_sources_json,
                     collected_at = excluded.collected_at

@@ -5,6 +5,8 @@ import {
   evidence,
   retrieve,
   groundedPrompt,
+  readingEvidence,
+  validAnswer,
 } from "../src/data/history.ts";
 import { defaults, suggest } from "../src/data/learning.ts";
 import { annotate } from "../src/data/library.ts";
@@ -61,4 +63,53 @@ test("weights prioritize skill gaps or interests, exclude acquired skills and al
   assert.equal(pick({}, {}), b);
   lib = annotate(lib, item("d", "previous", "company"), { read: 1 });
   assert.equal(pick(lib, {}), a);
+});
+
+test("an event can have a material update at another URL without counting repeats as new", () => {
+  const history = [
+    {
+      date: "2026-12-10",
+      items: [{ ...a, event: { id: "one", status: "new" } }],
+    },
+    {
+      date: "2026-12-11",
+      items: [{ ...b, event: { id: "one", status: "repeat" } }],
+    },
+    {
+      date: "2026-12-12",
+      items: [{ ...c, event: { id: "one", status: "update" } }],
+    },
+  ];
+  const days = timeline(history, 7);
+  assert.equal(days.at(-2).repeats[0].id, b.id);
+  assert.equal(days.at(-1).fresh[0].id, c.id);
+});
+test("comparison retrieval covers both families and never accepts fabricated link targets", () => {
+  const models = Array.from({ length: 7 }, (_, i) =>
+    item("c" + i, "Claude SDK"),
+  );
+  models.push({ ...item("g", "GPT benchmark"), published_at: "2026-12-11" });
+  const refs = readingEvidence("Claude 和 GPT 对比", models, null, null);
+  assert.equal(refs.length, 5);
+  assert.equal(refs[1].published, "2026-12-11");
+  assert(!validAnswer("见 [4] 和 [6]", 5));
+  assert(!validAnswer("https://fake.test [1]", 5));
+  assert(!validAnswer("没有证据", 5));
+  assert(validAnswer("比较 [1] 和 [2]", 5));
+});
+test("focused questions preserve primary and previous evidence with explicit unknown dates", () => {
+  const ref = {
+    ...a,
+    event: {
+      delta: "now 2x",
+      previous_title: "Baseline",
+      previous_url: "https://a.test",
+    },
+  };
+  const refs = readingEvidence("具体变化", [], ref, null);
+  assert.equal(refs.length, 2);
+  assert.equal(refs[0].published, "未知");
+  assert.match(refs[0].excerpt, /now 2x/);
+  assert.equal(refs[1].title, "Baseline");
+  assert(!groundedPrompt(refs).includes("https:"));
 });

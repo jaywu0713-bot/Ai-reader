@@ -1,8 +1,9 @@
 import { download } from "../data/download";
 import { useState, useRef, useEffect } from "react";
 import { CATEGORY_META } from "../config/categories";
-import { timeline, trendReport } from "../data/history";
+import { eventKey, timeline, trendReport } from "../data/history";
 import { Rows } from "./shared";
+import { coreModels } from "../data/feed";
 import { useHistory } from "./useHistory";
 import "./insights.css";
 export function Trend() {
@@ -28,7 +29,7 @@ export function Trend() {
     (p) => p.day && p.day.total > p.day.items.length,
   ).length;
   const total = new Set(
-    points.flatMap((p) => [...p.fresh, ...p.repeats].map((s) => s.id)),
+    points.flatMap((p) => [...p.fresh, ...p.repeats].map(eventKey)),
   ).size;
   return (
     <section className="box trends">
@@ -63,7 +64,7 @@ export function Trend() {
         </div>
       </div>
       <div className="topicFilter">
-        {["", "Claude", "Gemini", "OpenAI", "Agent", "Python"].map((q) => (
+        {["", ...coreModels, "Agent", "Python"].map((q) => (
           <button
             key={q}
             aria-pressed={topic === q}
@@ -109,7 +110,10 @@ export function Trend() {
           const title =
             p.date +
             (p.day
-              ? " 首次 " + p.fresh.length + " 重复 " + p.repeats.length
+              ? " 新增与进展 " +
+                p.fresh.length +
+                " 已报及存量 " +
+                p.repeats.length
               : " 无快照");
           return (
             <button
@@ -143,7 +147,7 @@ export function Trend() {
       <div className="insightTop">
         <strong>{current.date} UTC</strong>
         <div className="switcher">
-          {["首次出现", "重复出现"].map((t, i) => (
+          {["新增与进展", "已报及存量"].map((t, i) => (
             <button
               key={t}
               aria-pressed={repeat === !!i}
@@ -155,12 +159,12 @@ export function Trend() {
         </div>
       </div>
       <p className="muted">
-        绿色为首次出现，紫色为重复，斜纹代表无快照。按最近 30 天事件 ID
-        去重，首期为基线。主题匹配标题和摘要。
+        绿色表示新事件或实质进展，紫色表示已报事件、存量资源或日期未核实的内容。斜纹代表缺少快照。旧记录按条目
+        ID 近似去重。
       </p>
       <details key={current.date + repeat + category}>
         <summary>
-          核对{repeat ? "重复" : "首次出现"}的 {rows.length} 条明细
+          核对{repeat ? "已报及存量" : "新增与进展"}的 {rows.length} 条明细
         </summary>
         <Rows stories={rows} />
       </details>

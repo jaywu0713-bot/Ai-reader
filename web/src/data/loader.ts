@@ -21,6 +21,7 @@ export function validItem(item: Partial<RadarItem> | null): boolean {
   return (
     !!item?.id &&
     typeof item.title === "string" &&
+    !!item.title.trim() &&
     typeof item.summary === "string" &&
     typeof item.source_id === "string" &&
     categories.has(item.category || "") &&
@@ -34,15 +35,17 @@ export function parseSnapshot(d: RadarPayload): RadarPayload {
     !Array.isArray(d.items)
   )
     throw Error("Invalid radar payload");
-  const items = d.items
-    .filter(validItem)
-    .map((s) => ({
-      ...s,
-      image_url: webUrl(s.image_url) ? s.image_url : null,
-      related_sources: Array.isArray(s.related_sources)
-        ? s.related_sources.filter((r) => webUrl(r?.url))
-        : [],
-    }));
+  const items = d.items.filter(validItem).map((s) => ({
+    ...s,
+    event: s.event && {
+      ...s.event,
+      previous_url: webUrl(s.event.previous_url) ? s.event.previous_url : "",
+    },
+    image_url: webUrl(s.image_url) ? s.image_url : null,
+    related_sources: Array.isArray(s.related_sources)
+      ? s.related_sources.filter((r) => webUrl(r?.url))
+      : [],
+  }));
   if (d.items.length && !items.length) throw Error("Invalid radar entries");
   const module_digests = Array.isArray(d.module_digests)
     ? d.module_digests

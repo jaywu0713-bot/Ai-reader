@@ -9,6 +9,9 @@ from ai_radar.models import AnalyzedItem, ModuleDigest, ProcessedItem, SourceCat
 class StorageBackend(ABC):
     """Storage interface decoupling pipeline logic from SQLite / Supabase."""
 
+    def edition_items(self) -> list[ProcessedItem] | None:
+        return None
+
     @abstractmethod
     def upsert_items(self, items: list[ProcessedItem]) -> tuple[int, int]:
         """Insert or update processed items. Returns (inserted_count, updated_count)."""
