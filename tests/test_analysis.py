@@ -251,3 +251,81 @@ def test_analysis_records_model_that_produced_each_row(tmp_path: Path) -> None:
         store.upsert_items(items)
         results = run_analysis_pipeline(store, OfflineGemini(), batch_size=1)
     assert [r.model_used for r in results] == ["backup", "primary"]
+
+
+def test_daily_prompt_excludes_history_and_personal_context():
+    from ai_radar.analysis.provider import SYSTEM_PROMPT
+
+    item = _sample_items()[0]
+    item.raw_metadata["event"] = dict.fromkeys(["previous_title", "delta", "evidence"], "SECRET")
+    prompt = build_batch_prompt([item])
+    assert item.title in prompt and "SECRET" not in prompt
+    assert not any(s in SYSTEM_PROMPT for s in ("UCI", "Irvine", "El Monte", "M4", "previous"))
+
+
+@pytest.mark.parametrize(
+    "failure", [ClientError(429, {}), ServerError(503, {}), TimeoutError(), None]
+)
+def test_daily_fallback(monkeypatch, failure):
+    import httpx
+
+    item = _sample_items()[0]
+    item.raw_metadata["event"] = {"status": "new"}
+    draft = MockLLMProvider().analyze_batch([item])[0]
+    raw = json.dumps({"analyses": [draft.model_dump()]})
+    calls = []
+
+    def primary(self, model, prompt):
+        calls.append(model)
+        if len(calls) == 1:
+            if failure:
+                raise failure
+            return "{}"
+        return raw
+
+    def post(url, *, json, headers, timeout):
+        calls.append(json["model"])
+        assert url == "https://api.groq.com/openai/v1/chat/completions"
+        assert json["messages"][-1]["content"] == build_batch_prompt([item])
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={"choices": [{"message": {"content": raw}}]},
+        )
+
+    monkeypatch.setenv("GEMINI_API_KEY", "offline")
+    monkeypatch.setenv("GROQ_API_KEY", "offline")
+    monkeypatch.setattr("google.genai.Client", lambda **kwargs: None)
+    monkeypatch.setattr(GeminiProvider, "_call_model", primary)
+    monkeypatch.setattr(httpx, "post", post)
+    provider = get_llm_provider("daily")
+    assert provider.analyze_batch([item]) == [draft]
+    assert provider.last_model_name == "openai/gpt-oss-120b"
+    assert provider.analyze_batch([item]) == [draft]
+    assert calls == ["gemini-3.1-flash-lite", "openai/gpt-oss-120b", "gemini-3.1-flash-lite"]
+
+
+def test_daily_rejects_private_or_historical_batches_before_network(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "offline")
+    monkeypatch.setattr("google.genai.Client", lambda **kwargs: None)
+    monkeypatch.setattr(GeminiProvider, "_call_model", lambda *args: pytest.fail("sent"))
+    provider = get_llm_provider("daily")
+    public, unknown = _sample_items()
+    old = public.model_copy(update={"raw_metadata": {"event": {"status": "repeat"}}})
+    unknown.raw_metadata["event"] = {"status": "new"}
+    for unsafe in (unknown, old, public):
+        assert provider.analyze_batch([unsafe]) == []
+
+
+def test_daily_workflow_scopes_fallback_to_events():
+    import yaml
+
+    steps = yaml.safe_load(Path(".github/workflows/daily_radar.yml").read_text())["jobs"][
+        "publish"
+    ]["steps"]
+    env = next(s["env"] for s in steps if s.get("id") == "events")
+    assert env["LLM_PROVIDER"] == "daily"
+    assert env["GEMINI_MODEL"] == "gemini-3.1-flash-lite"
+    assert env["GROQ_MODEL"] == "openai/gpt-oss-120b"
+    assert env["GROQ_API_KEY"] == "${{ secrets.GROQ_API_KEY }}"
+    assert sum("GROQ_API_KEY" in s.get("env", {}) for s in steps) == 1
