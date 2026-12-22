@@ -161,7 +161,7 @@ jobs:
           assert key
           req = urllib.request.Request('https://hajimi-relay.jaywu0713.workers.dev/daily',
               data=json.dumps({'day':day, 'dry_run':dry}).encode(),
-              headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
+              headers={'User-Agent':'AI-Radar/1.0','Content-Type':'application/json','Authorization':'Bearer '+key})
           for i in range(20):
               try:
                   with urllib.request.urlopen(req, timeout=60) as res:

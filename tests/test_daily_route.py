@@ -14,3 +14,4 @@ def test_owner_route():
     assert 'TELEGRAM_BOT_TOKEN' not in new['env']
     assert 'inputs.send_telegram' in new['env']['DELIVER']
     assert 'github.event_name' in new['env']['DELIVER']
+    assert 'User-Agent' in new['run'] and 'AI-Radar/' in new['run']
