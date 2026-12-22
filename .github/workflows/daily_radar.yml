@@ -128,4 +128,49 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: ai-radar brief --snapshot web/public/data/radar.json
+          HAJIMI_OWNER: ${{ secrets.HAJIMI_OWNER }}
+        run: |
+          if [ -n "$HAJIMI_OWNER" ] && [ "$TELEGRAM_CHAT_ID" = "$HAJIMI_OWNER" ]; then
+            echo 'Owner handled by Hajimi'
+            exit 0
+          fi
+          ai-radar brief --snapshot web/public/data/radar.json
+
+  hajimi:
+    needs: publish
+    if: needs.publish.outputs.has_brief == 'yes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.edition }}
+          persist-credentials: false
+      - name: Route owner edition or validate without sending
+        env:
+          HAJIMI_DAILY_KEY: ${{ secrets.HAJIMI_DAILY_KEY }}
+          DELIVER: ${{ github.event_name == 'schedule' || inputs.send_telegram }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          from pathlib import Path
+          data = json.loads(Path('web/public/data/radar.json').read_text())
+          day = data['generated_at'][:10]
+          dry = os.environ['DELIVER'] != 'true'
+          key = os.environ['HAJIMI_DAILY_KEY']
+          assert key
+          req = urllib.request.Request('https://hajimi-relay.jaywu0713.workers.dev/daily',
+              data=json.dumps({'day':day, 'dry_run':dry}).encode(),
+              headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
+          for i in range(20):
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as res:
+                      result = json.load(res)
+                  assert result.get('ok') is True and result.get('day') == day
+                  print('Owner edition verified:', day, 'preview' if dry else 'delivery')
+                  break
+              except urllib.error.HTTPError as e:
+                  if e.code != 409 or i == 19:
+                      raise
+                  time.sleep(20)
+          PY
