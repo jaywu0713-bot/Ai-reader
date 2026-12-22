@@ -35275,8 +35275,8 @@
  },
  {
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T06:54:11.219857+00:00",
-  "total": 453,
+  "generated_at": "2026-12-22T06:58:29.372066+00:00",
+  "total": 452,
   "items": [
    {
     "id": "93971c270ea24136",
@@ -44301,7 +44301,7 @@
     "original_url": "https://news.ycombinator.com/item?id=51000903",
     "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
     "published_at": "2026-12-22T02:25:42Z",
-    "summary": "HN score: 242, comments: 43",
+    "summary": "HN score: 247, comments: 43",
     "event": {
      "id": "e7c82686d6d94cf0",
      "status": "new",
@@ -44402,24 +44402,6 @@
     }
    },
    {
-    "id": "ea2e7991f459214d",
-    "category": "community",
-    "source_id": "devto-ai",
-    "credibility_tier": "community",
-    "original_url": "https://dev.to/monarene/self-hosting-open-models-on-gcp-cloud-run-gpus-vs-gke-inference-gateway-5a5e",
-    "title": "Self-Hosting Open Models on GCP: Cloud Run GPUs vs GKE Inference Gateway",
-    "published_at": "2026-12-22T06:31:57Z",
-    "summary": "In the last post we priced Gemini as a managed API, paying per token. Sometimes you want the other...",
-    "event": {
-     "id": "ea2e7991f459214d",
-     "status": "new",
-     "models": [],
-     "topic": "评测",
-     "evidence": "社区观点",
-     "score": 50
-    }
-   },
-   {
     "id": "29ffde4788ccaf01",
     "category": "community",
     "source_id": "devto-ai",
@@ -44447,7 +44429,7 @@
     "original_url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
     "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
     "published_at": null,
-    "summary": "HN score: 83, comments: 16",
+    "summary": "HN score: 99, comments: 18",
     "event": {
      "id": "c29f4b23a5aef264",
      "status": "undated",
@@ -44467,7 +44449,7 @@
     "original_url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic",
     "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
     "published_at": null,
-    "summary": "HN score: 420, comments: 179",
+    "summary": "HN score: 427, comments: 179",
     "event": {
      "id": "768fca9ff48d45f5",
      "status": "undated",
@@ -44487,7 +44469,7 @@
     "original_url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
     "title": "Kimi K3.2 Flash",
     "published_at": null,
-    "summary": "HN score: 426, comments: 92",
+    "summary": "HN score: 431, comments: 93",
     "event": {
      "id": "4ac5b262c4fe0017",
      "status": "undated",
@@ -44507,7 +44489,7 @@
     "original_url": "https://sparcero.com/apis/eu-uk-exchanges",
     "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
     "published_at": null,
-    "summary": "HN score: 86, comments: 12",
+    "summary": "HN score: 87, comments: 12",
     "event": {
      "id": "19ec75f6d08d8192",
      "status": "undated",
@@ -44538,54 +44520,70 @@
     }
    },
    {
-    "id": "1f5b70e928239d2c",
+    "id": "046d80cd7ea62016",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/pingcap/tidb",
-    "title": "pingcap/tidb",
-    "published_at": "2015-09-06T04:01:52Z",
-    "summary": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.",
+    "original_url": "https://github.com/netdata/netdata",
+    "title": "netdata/netdata",
+    "published_at": "2013-06-17T18:39:10Z",
+    "summary": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations",
     "event": {
-     "id": "1f5b70e928239d2c",
+     "id": "046d80cd7ea62016",
      "status": "resource",
      "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
-     "score": 42
+     "score": 30
     }
    },
    {
-    "id": "1922d9d520f9ceba",
+    "id": "d5895c45c8f25e3a",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/QwenLM/qwen-code",
-    "title": "QwenLM/qwen-code",
-    "published_at": "2025-06-26T01:37:46Z",
-    "summary": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.",
+    "original_url": "https://github.com/ClickHouse/ClickHouse",
+    "title": "ClickHouse/ClickHouse",
+    "published_at": "2016-06-02T08:28:18Z",
+    "summary": "ClickHouse® is a real-time analytics database management system",
     "event": {
-     "id": "1922d9d520f9ceba",
+     "id": "d5895c45c8f25e3a",
      "status": "repeat",
-     "models": [
-      "Qwen"
-     ],
+     "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
-     "score": 58
+     "score": 30
     }
    },
    {
-    "id": "d44667668d32dde1",
+    "id": "afef75d2fc43212b",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/archestra-ai/archestra",
-    "title": "archestra-ai/archestra",
-    "published_at": "2025-07-15T12:07:55Z",
-    "summary": "Enterprise AI Platform with guardrails, MCP registry, gateway & orchestrator",
+    "original_url": "https://github.com/LibreChat-AI/LibreChat",
+    "title": "LibreChat-AI/LibreChat",
+    "published_at": "2023-02-12T01:06:52Z",
+    "summary": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
     "event": {
-     "id": "d44667668d32dde1",
+     "id": "afef75d2fc43212b",
+     "status": "repeat",
+     "models": [],
+     "topic": "开源部署",
+     "evidence": "媒体报道",
+     "score": 30
+    }
+   },
+   {
+    "id": "82fcf33f253d184e",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/openai/openai-agents-python",
+    "title": "openai/openai-agents-python",
+    "published_at": "2025-03-11T03:42:36Z",
+    "summary": "A lightweight, powerful framework for multi-agent workflows",
+    "event": {
+     "id": "82fcf33f253d184e",
      "status": "resource",
      "models": [],
      "topic": "开源部署",
@@ -44612,17 +44610,17 @@
     }
    },
    {
-    "id": "5fce3c914fe93bcc",
+    "id": "0092234542860dcd",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/koala73/worldmonitor",
-    "title": "koala73/worldmonitor",
-    "published_at": "2026-01-08T17:26:06Z",
-    "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+    "original_url": "https://github.com/jlcodes99/cockpit-tools",
+    "title": "jlcodes99/cockpit-tools",
+    "published_at": "2026-01-16T07:09:32Z",
+    "summary": "🚀 通用 AI IDE 账号管理工具：支持 Antigravity / Codex / GitHub Copilot / Windsurf / Kiro / Cursor / Gemini-cli / CodeBuddy，多账号切换、配额监控、自动唤醒与多开实例管理。 🚀 Universal AI IDE account manager for Antigravity / Codex / GitHub Copilot / Windsurf / Kiro / Cursor / Gemini-cli / CodeBuddy, with multi-account switching, quota monitoring, wake-up automation, and multi-insta",
     "event": {
-     "id": "5fce3c914fe93bcc",
-     "status": "repeat",
+     "id": "0092234542860dcd",
+     "status": "resource",
      "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
@@ -44666,57 +44664,39 @@
     }
    },
    {
-    "id": "458c04cd04ca960b",
+    "id": "6e18aa23e1f0d144",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/morluto/rea",
-    "title": "morluto/rea",
-    "published_at": "2026-04-14T00:51:32Z",
-    "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
+    "original_url": "https://github.com/heygen-com/hyperframes",
+    "title": "heygen-com/hyperframes",
+    "published_at": "2026-03-10T01:51:06Z",
+    "summary": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
     "event": {
-     "id": "458c04cd04ca960b",
+     "id": "6e18aa23e1f0d144",
      "status": "repeat",
      "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
-     "score": 30
-    }
-   },
-   {
-    "id": "e11b138d580750d6",
-    "category": "opensource",
-    "source_id": "github-ai-repos",
-    "credibility_tier": "aggregator",
-    "original_url": "https://github.com/Gitruck/cli",
-    "title": "Gitruck/cli",
-    "published_at": "2026-06-30T10:12:58Z",
-    "summary": "一条命令，把口播毛片变成可二次精修的剪辑工程。",
-    "event": {
-     "id": "e11b138d580750d6",
-     "status": "resource",
-     "models": [],
-     "topic": "开源部署",
-     "evidence": "媒体报道",
-     "score": 30
-    }
-   },
-   {
-    "id": "e8d901fb3e1ba9b3",
-    "category": "opensource",
-    "source_id": "github-ai-repos",
-    "credibility_tier": "aggregator",
-    "original_url": "https://github.com/henjicc/say-it",
-    "title": "henjicc/say-it",
-    "published_at": "2026-07-01T15:30:22Z",
-    "summary": "开源免费 AI 语音工具：本地离线/在线听写润色、悬浮球、选区改写、看屏助手与字幕校对 | Free open-source AI voice tool for offline/cloud dictation, polishing, voice rewrite, screen assistant & subtitles",
-    "event": {
-     "id": "e8d901fb3e1ba9b3",
-     "status": "resource",
-     "models": [],
-     "topic": "开源部署",
-     "evidence": "媒体报道",
      "score": 42
+    }
+   },
+   {
+    "id": "03fe599f137d35bc",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/GuqierMcl/MailX",
+    "title": "GuqierMcl/MailX",
+    "published_at": "2026-10-14T00:22:07Z",
+    "summary": "The local-first, AI-native email client—lightweight, fast, and built to unite all your inboxes effortlessly.",
+    "event": {
+     "id": "03fe599f137d35bc",
+     "status": "resource",
+     "models": [],
+     "topic": "开源部署",
+     "evidence": "媒体报道",
+     "score": 30
     }
    },
    {
@@ -44783,7 +44763,7 @@
     "original_url": "https://huggingface.co/apple/FLiTo",
     "title": "apple/FLiTo",
     "published_at": "2026-12-14T20:22:01Z",
-    "summary": "Pipeline: image-to-3d, likes: 783, downloads: 0",
+    "summary": "Pipeline: image-to-3d, likes: 784, downloads: 0",
     "event": {
      "id": "3505a9f189f93772",
      "status": "repeat",
@@ -44855,7 +44835,7 @@
     "original_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
     "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
     "published_at": "2026-12-18T05:31:50Z",
-    "summary": "Pipeline: text-generation, likes: 761, downloads: 7907",
+    "summary": "Pipeline: text-generation, likes: 762, downloads: 7907",
     "event": {
      "id": "28ae8fee79717ec9",
      "status": "repeat",
