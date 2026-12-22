@@ -178,7 +178,7 @@ class DailyProvider(GeminiProvider):
     """Try Gemini first on every batch; never mix model attribution within a batch."""
 
     def __init__(self) -> None:
-        super().__init__(model_name=os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite")
+        super().__init__(model_name=os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite")
         self.fallback_models = []
         self.public_sources = {
             (src.id, src.category)

@@ -302,7 +302,7 @@ def test_daily_fallback(monkeypatch, failure):
     assert provider.analyze_batch([item]) == [draft]
     assert provider.last_model_name == "openai/gpt-oss-120b"
     assert provider.analyze_batch([item]) == [draft]
-    assert calls == ["gemini-3.1-flash-lite", "openai/gpt-oss-120b", "gemini-3.1-flash-lite"]
+    assert calls == ["gemini-3.5-flash-lite", "openai/gpt-oss-120b", "gemini-3.5-flash-lite"]
 
 
 def test_daily_rejects_private_or_historical_batches_before_network(monkeypatch):
@@ -325,7 +325,7 @@ def test_daily_workflow_scopes_fallback_to_events():
     ]["steps"]
     env = next(s["env"] for s in steps if s.get("id") == "events")
     assert env["LLM_PROVIDER"] == "daily"
-    assert env["GEMINI_MODEL"] == "gemini-3.1-flash-lite"
+    assert env["GEMINI_MODEL"] == "gemini-3.5-flash-lite"
     assert env["GROQ_MODEL"] == "openai/gpt-oss-120b"
     assert env["GROQ_API_KEY"] == "${{ secrets.GROQ_API_KEY }}"
     assert sum("GROQ_API_KEY" in s.get("env", {}) for s in steps) == 1
