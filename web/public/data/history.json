@@ -35275,8 +35275,8 @@
  },
  {
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T06:28:02.592964+00:00",
-  "total": 451,
+  "generated_at": "2026-12-22T06:54:11.219857+00:00",
+  "total": 453,
   "items": [
    {
     "id": "93971c270ea24136",
@@ -38252,7 +38252,7 @@
     "original_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     "title": "Qwen/Qwen4-35B-A3B",
     "published_at": "2026-12-03T02:45:46Z",
-    "summary": "Pipeline: image-text-to-text, likes: 11144, downloads: 455790",
+    "summary": "Pipeline: image-text-to-text, likes: 11146, downloads: 455790",
     "event": {
      "id": "479aad624a0c9377",
      "status": "repeat",
@@ -39527,7 +39527,7 @@
     "original_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "published_at": "2026-12-12T15:40:56Z",
-    "summary": "Pipeline: image-text-to-text, likes: 4579, downloads: 134345",
+    "summary": "Pipeline: image-text-to-text, likes: 4580, downloads: 134345",
     "event": {
      "id": "050531955e6e3c09",
      "status": "repeat",
@@ -42218,24 +42218,6 @@
     }
    },
    {
-    "id": "212c9f0d68ea256b",
-    "category": "research",
-    "source_id": "hf-daily-papers",
-    "credibility_tier": "academic",
-    "original_url": "https://huggingface.co/papers/2612.08468",
-    "title": "Privacy-Preserving Video Understanding with Small Vision-Language Models",
-    "published_at": "2026-12-05T00:00:00Z",
-    "summary": "Recent advances in vision-language models (VLMs) enable smart home systems to understand human activities. Collaborative inference keeps raw video local by sending an embedding from the device to the cloud. However, this embedding can still reveal identity, location, and links across recordings. We propose a privacy-preserving framework in which a small on-device VLM encoder learns to produce privacy-protected video embeddings for a frozen cloud VLM decoder that answers approved action and object questions. We introduce a Linkability Suppression Loss (LSL) that combines action conditioning and",
-    "event": {
-     "id": "212c9f0d68ea256b",
-     "status": "repeat",
-     "models": [],
-     "topic": "研究",
-     "evidence": "论文",
-     "score": 45
-    }
-   },
-   {
     "id": "f1607e2a3670812a",
     "category": "research",
     "source_id": "hf-daily-papers",
@@ -42356,36 +42338,6 @@
     ]
    },
    {
-    "id": "846ec33ca972ae54",
-    "category": "research",
-    "source_id": "hf-daily-papers",
-    "credibility_tier": "academic",
-    "original_url": "https://huggingface.co/papers/2612.29781",
-    "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
-    "published_at": "2026-12-17T00:00:00Z",
-    "summary": "Current autonomous research systems follow two designs: single-model extended thinking that runs one continuous reasoning trace for hours per problem, or context-engineered multi-agent loops that pass growing narrative summaries across turns. We audit 809 long-context sessions (74,175 planner steps, 123,786 tool calls) and 44 cross-platform transcripts (82.14 MB). Exact file-edit recall stays flat through 510k active prompt tokens (98.11% above 500k versus 98.34% at 100k to 200k, r = +0.0081). Long sessions stall from Frame Lock. Past 200k transcript characters, one untested reduction stop cut",
-    "event": {
-     "id": "846ec33ca972ae54",
-     "status": "repeat",
-     "models": [],
-     "topic": "研究",
-     "evidence": "论文",
-     "score": 57
-    },
-    "related_sources": [
-     {
-      "source_id": "hf-daily-papers",
-      "url": "https://huggingface.co/papers/2612.29781",
-      "credibility_tier": "academic"
-     },
-     {
-      "source_id": "arxiv-cs-ai",
-      "url": "https://arxiv.org/abs/2612.29781",
-      "credibility_tier": "academic"
-     }
-    ]
-   },
-   {
     "id": "ee2897801442bf6e",
     "category": "research",
     "source_id": "hf-daily-papers",
@@ -42458,6 +42410,24 @@
     }
    },
    {
+    "id": "219f132d6883e14c",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.33569",
+    "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+    "published_at": "2026-12-20T00:00:00Z",
+    "summary": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support. We present Embodied Studio, an agent-driven platform that turns task descriptions, written as text, images, and scoring rules, into executable simulated tasks. For each task, the agent implements the required scene, physics, and scoring code, refine",
+    "event": {
+     "id": "219f132d6883e14c",
+     "status": "new",
+     "models": [],
+     "topic": "评测",
+     "evidence": "论文",
+     "score": 63
+    }
+   },
+   {
     "id": "e04272d60b7de78d",
     "category": "research",
     "source_id": "hf-daily-papers",
@@ -42491,6 +42461,24 @@
      "topic": "研究",
      "evidence": "论文",
      "score": 51
+    }
+   },
+   {
+    "id": "0442353d36157576",
+    "category": "research",
+    "source_id": "hf-daily-papers",
+    "credibility_tier": "academic",
+    "original_url": "https://huggingface.co/papers/2612.34550",
+    "title": "Ichnia: From General to Medical Deep Research",
+    "published_at": "2026-12-21T00:00:00Z",
+    "summary": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific understanding or clinical recommendations. We introduce Ichnia, a family of 35B-A3B agents for general (Ichnia-base) and medical (Ichnia-med) deep research. To preserve key information across context compression, both agents maintain a structured research state that records candidate answers, supporting and conflicting evidence, a",
+    "event": {
+     "id": "0442353d36157576",
+     "status": "new",
+     "models": [],
+     "topic": "研究",
+     "evidence": "论文",
+     "score": 69
     }
    },
    {
@@ -44313,7 +44301,7 @@
     "original_url": "https://news.ycombinator.com/item?id=51000903",
     "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
     "published_at": "2026-12-22T02:25:42Z",
-    "summary": "HN score: 212, comments: 29",
+    "summary": "HN score: 242, comments: 43",
     "event": {
      "id": "e7c82686d6d94cf0",
      "status": "new",
@@ -44342,24 +44330,6 @@
     }
    },
    {
-    "id": "bb226180034ee114",
-    "category": "community",
-    "source_id": "devto-ai",
-    "credibility_tier": "community",
-    "original_url": "https://dev.to/intelligentsolutions/how-sentry-helped-my-ai-agent-complete-more-bookings-k2c",
-    "title": "How Sentry Helped My AI Agent Complete More Bookings",
-    "published_at": "2026-12-22T05:13:31Z",
-    "summary": "My AI agent was missing available appointments. Across 180 simulated booking attempts, I tested why...",
-    "event": {
-     "id": "bb226180034ee114",
-     "status": "new",
-     "models": [],
-     "topic": "能力与工具",
-     "evidence": "社区观点",
-     "score": 62
-    }
-   },
-   {
     "id": "caec67b30a24dd36",
     "category": "community",
     "source_id": "devto-ai",
@@ -44378,42 +44348,115 @@
     }
    },
    {
-    "id": "f027a512dda1b5b9",
+    "id": "394982746ea5ca47",
     "category": "community",
     "source_id": "devto-ai",
     "credibility_tier": "community",
-    "original_url": "https://dev.to/yn_li_49805258125bfc553f5/i-put-claude-opus-56-and-gpt-63-astra-in-the-same-threejs-world-for-a-3d-ai-dance-battle-4cm7",
-    "title": "I Put Claude Opus 5.6 and GPT-6.3 Astra in the Same Three.js World for a 3D AI Dance Battle",
-    "published_at": "2026-12-22T05:58:25Z",
-    "summary": "Most LLM coding evaluations test models in isolated sandboxes. Today I tried something much more fun:...",
+    "original_url": "https://dev.to/kirantejaposaniglitch/http-200-valid-json-wrong-brain-what-sentry-agent-tracing-showed-me-about-my-eligibility-agent-enm",
+    "title": "HTTP 200, valid JSON, wrong brain: what Sentry Agent Tracing showed me about my eligibility agent",
+    "published_at": "2026-12-22T06:13:53Z",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge. What I Built Context War is...",
     "event": {
-     "id": "f027a512dda1b5b9",
+     "id": "394982746ea5ca47",
      "status": "new",
-     "models": [
-      "GPT",
-      "Claude"
-     ],
-     "topic": "其他",
+     "models": [],
+     "topic": "能力与工具",
      "evidence": "社区观点",
-     "score": 60
+     "score": 62
     }
    },
    {
-    "id": "efa0bb03a14d47b8",
+    "id": "afca9fc69bcf9c46",
     "category": "community",
     "source_id": "devto-ai",
     "credibility_tier": "community",
-    "original_url": "https://dev.to/crzy_undefinedundefined/i-sent-80-dev-prompts-through-an-ai-safety-classifier-it-caught-4040-attacks-and-blocked-3840-4h3o",
-    "title": "I Sent 80 Dev Prompts Through an AI Safety Classifier: It Caught 40/40 Attacks and Blocked 38/40 Honest Requests",
-    "published_at": "2026-12-22T06:09:40Z",
-    "summary": "I tested 4 safety classifiers across 80 developer prompts (40 real attacks, 40 scary-looking honest tasks) x 3 rounds on a local 3B model. Strict prompting blocked 95% of honest work, a tailored rubric overfit to 100%, and a two-stage design cut false blocks to 1.7%—until prompt injections fooled Stage 1.",
+    "original_url": "https://dev.to/afreenorbit/my-singing-coach-agent-wasted-9-of-its-12-rounds-sentry-showed-me-why-1aaa",
+    "title": "My singing coach agent wasted 9 of its 12 rounds. Sentry showed me why.",
+    "published_at": "2026-12-22T06:17:17Z",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge What I Built Breath Map is a...",
     "event": {
-     "id": "efa0bb03a14d47b8",
+     "id": "afca9fc69bcf9c46",
+     "status": "new",
+     "models": [],
+     "topic": "能力与工具",
+     "evidence": "社区观点",
+     "score": 62
+    }
+   },
+   {
+    "id": "e6a02f0dc391386c",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/afreenorbit/breath-map-your-webcam-can-see-when-a-singer-runs-out-of-air-1c1e",
+    "title": "Breath Map: your webcam can see when a singer runs out of air",
+    "published_at": "2026-12-22T06:17:32Z",
+    "summary": "This is a submission for the Presage SmartSpectra SDK Challenge: Round Two What I Built A...",
+    "event": {
+     "id": "e6a02f0dc391386c",
      "status": "new",
      "models": [],
      "topic": "其他",
      "evidence": "社区观点",
-     "score": 48
+     "score": 40
+    }
+   },
+   {
+    "id": "ea2e7991f459214d",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/monarene/self-hosting-open-models-on-gcp-cloud-run-gpus-vs-gke-inference-gateway-5a5e",
+    "title": "Self-Hosting Open Models on GCP: Cloud Run GPUs vs GKE Inference Gateway",
+    "published_at": "2026-12-22T06:31:57Z",
+    "summary": "In the last post we priced Gemini as a managed API, paying per token. Sometimes you want the other...",
+    "event": {
+     "id": "ea2e7991f459214d",
+     "status": "new",
+     "models": [],
+     "topic": "评测",
+     "evidence": "社区观点",
+     "score": 50
+    }
+   },
+   {
+    "id": "29ffde4788ccaf01",
+    "category": "community",
+    "source_id": "devto-ai",
+    "credibility_tier": "community",
+    "original_url": "https://dev.to/myahya094/i-built-a-self-hosted-ask-my-website-chat-widget-with-fastapi-bm25-and-claude-no-vector-48lp",
+    "title": "I built a self-hosted \"ask my website\" chat widget with FastAPI, BM25 and Claude. No vector database.",
+    "published_at": "2026-12-22T06:32:13Z",
+    "summary": "Most small business websites already answer the questions people ask by phone and email. Opening...",
+    "event": {
+     "id": "29ffde4788ccaf01",
+     "status": "new",
+     "models": [
+      "Claude"
+     ],
+     "topic": "其他",
+     "evidence": "社区观点",
+     "score": 40
+    }
+   },
+   {
+    "id": "c29f4b23a5aef264",
+    "category": "community",
+    "source_id": "hackernews-top",
+    "credibility_tier": "community",
+    "original_url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+    "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
+    "published_at": null,
+    "summary": "HN score: 83, comments: 16",
+    "event": {
+     "id": "c29f4b23a5aef264",
+     "status": "undated",
+     "models": [
+      "Claude"
+     ],
+     "topic": "其他",
+     "evidence": "社区观点",
+     "score": 24
     }
    },
    {
@@ -44424,7 +44467,7 @@
     "original_url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic",
     "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
     "published_at": null,
-    "summary": "HN score: 377, comments: 159",
+    "summary": "HN score: 420, comments: 179",
     "event": {
      "id": "768fca9ff48d45f5",
      "status": "undated",
@@ -44444,7 +44487,7 @@
     "original_url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
     "title": "Kimi K3.2 Flash",
     "published_at": null,
-    "summary": "HN score: 393, comments: 91",
+    "summary": "HN score: 426, comments: 92",
     "event": {
      "id": "4ac5b262c4fe0017",
      "status": "undated",
@@ -44457,26 +44500,6 @@
     }
    },
    {
-    "id": "c29f4b23a5aef264",
-    "category": "community",
-    "source_id": "hackernews-top",
-    "credibility_tier": "community",
-    "original_url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-    "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
-    "published_at": null,
-    "summary": "HN score: 21, comments: 2",
-    "event": {
-     "id": "c29f4b23a5aef264",
-     "status": "undated",
-     "models": [
-      "Claude"
-     ],
-     "topic": "其他",
-     "evidence": "社区观点",
-     "score": 24
-    }
-   },
-   {
     "id": "19ec75f6d08d8192",
     "category": "community",
     "source_id": "hackernews-top",
@@ -44484,7 +44507,7 @@
     "original_url": "https://sparcero.com/apis/eu-uk-exchanges",
     "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
     "published_at": null,
-    "summary": "HN score: 73, comments: 11",
+    "summary": "HN score: 86, comments: 12",
     "event": {
      "id": "19ec75f6d08d8192",
      "status": "undated",
@@ -44502,7 +44525,7 @@
     "original_url": "https://github.com/day50-dev/unrefuse",
     "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
     "published_at": null,
-    "summary": "HN score: 33, comments: 1",
+    "summary": "HN score: 40, comments: 1",
     "event": {
      "id": "f89f85bb9b2da748",
      "status": "undated",
@@ -44515,34 +44538,16 @@
     }
    },
    {
-    "id": "d5895c45c8f25e3a",
+    "id": "1f5b70e928239d2c",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/ClickHouse/ClickHouse",
-    "title": "ClickHouse/ClickHouse",
-    "published_at": "2016-06-02T08:28:18Z",
-    "summary": "ClickHouse® is a real-time analytics database management system",
+    "original_url": "https://github.com/pingcap/tidb",
+    "title": "pingcap/tidb",
+    "published_at": "2015-09-06T04:01:52Z",
+    "summary": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.",
     "event": {
-     "id": "d5895c45c8f25e3a",
-     "status": "repeat",
-     "models": [],
-     "topic": "开源部署",
-     "evidence": "媒体报道",
-     "score": 30
-    }
-   },
-   {
-    "id": "569f39c39ba7dbe7",
-    "category": "opensource",
-    "source_id": "github-ai-repos",
-    "credibility_tier": "aggregator",
-    "original_url": "https://github.com/mlflow/mlflow",
-    "title": "mlflow/mlflow",
-    "published_at": "2018-06-05T16:05:58Z",
-    "summary": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
-    "event": {
-     "id": "569f39c39ba7dbe7",
+     "id": "1f5b70e928239d2c",
      "status": "resource",
      "models": [],
      "topic": "开源部署",
@@ -44551,21 +44556,41 @@
     }
    },
    {
-    "id": "55f45778dbc81d6a",
+    "id": "1922d9d520f9ceba",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/leon-ai/leon",
-    "title": "leon-ai/leon",
-    "published_at": "2019-02-10T12:25:12Z",
-    "summary": "🧠 Leon is your open-source personal assistant.",
+    "original_url": "https://github.com/QwenLM/qwen-code",
+    "title": "QwenLM/qwen-code",
+    "published_at": "2025-06-26T01:37:46Z",
+    "summary": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.",
     "event": {
-     "id": "55f45778dbc81d6a",
+     "id": "1922d9d520f9ceba",
      "status": "repeat",
+     "models": [
+      "Qwen"
+     ],
+     "topic": "开源部署",
+     "evidence": "媒体报道",
+     "score": 58
+    }
+   },
+   {
+    "id": "d44667668d32dde1",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/archestra-ai/archestra",
+    "title": "archestra-ai/archestra",
+    "published_at": "2025-07-15T12:07:55Z",
+    "summary": "Enterprise AI Platform with guardrails, MCP registry, gateway & orchestrator",
+    "event": {
+     "id": "d44667668d32dde1",
+     "status": "resource",
      "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
-     "score": 30
+     "score": 42
     }
    },
    {
@@ -44587,39 +44612,21 @@
     }
    },
    {
-    "id": "7ea45d92bd8ba21f",
+    "id": "5fce3c914fe93bcc",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/corsairdev/corsair",
-    "title": "corsairdev/corsair",
-    "published_at": "2025-10-14T18:50:32Z",
-    "summary": "Connect your users to their apps",
+    "original_url": "https://github.com/koala73/worldmonitor",
+    "title": "koala73/worldmonitor",
+    "published_at": "2026-01-08T17:26:06Z",
+    "summary": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
     "event": {
-     "id": "7ea45d92bd8ba21f",
-     "status": "resource",
-     "models": [],
-     "topic": "开源部署",
-     "evidence": "媒体报道",
-     "score": 30
-    }
-   },
-   {
-    "id": "0b5c4741d1c147be",
-    "category": "opensource",
-    "source_id": "github-ai-repos",
-    "credibility_tier": "aggregator",
-    "original_url": "https://github.com/openclaw/openclaw",
-    "title": "openclaw/openclaw",
-    "published_at": "2025-11-24T10:16:47Z",
-    "summary": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
-    "event": {
-     "id": "0b5c4741d1c147be",
+     "id": "5fce3c914fe93bcc",
      "status": "repeat",
      "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
-     "score": 30
+     "score": 42
     }
    },
    {
@@ -44641,21 +44648,21 @@
     }
    },
    {
-    "id": "da8ac24508773f98",
+    "id": "abc0893b9b564094",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/debpalash/VoiceStudio",
-    "title": "debpalash/VoiceStudio",
-    "published_at": "2026-04-09T21:40:26Z",
-    "summary": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+    "original_url": "https://github.com/Sagargupta16/awesome-mcp-servers",
+    "title": "Sagargupta16/awesome-mcp-servers",
+    "published_at": "2026-03-04T01:10:56Z",
+    "summary": "A curated list of MCP (Model Context Protocol) servers, tools, frameworks, and resources",
     "event": {
-     "id": "da8ac24508773f98",
-     "status": "resource",
+     "id": "abc0893b9b564094",
+     "status": "repeat",
      "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
-     "score": 30
+     "score": 42
     }
    },
    {
@@ -44677,21 +44684,39 @@
     }
    },
    {
-    "id": "5c1d012efa9081e3",
+    "id": "e11b138d580750d6",
     "category": "opensource",
     "source_id": "github-ai-repos",
     "credibility_tier": "aggregator",
-    "original_url": "https://github.com/haziqahmedqasmi/PeakCut",
-    "title": "haziqahmedqasmi/PeakCut",
-    "published_at": "2026-11-14T07:38:20Z",
-    "summary": "AI clipping for long videos and live streams: captioned 9:16 clips for Shorts, Reels and TikTok. Self-hosted with your own AI key, or the full version at peakcut.live.",
+    "original_url": "https://github.com/Gitruck/cli",
+    "title": "Gitruck/cli",
+    "published_at": "2026-06-30T10:12:58Z",
+    "summary": "一条命令，把口播毛片变成可二次精修的剪辑工程。",
     "event": {
-     "id": "5c1d012efa9081e3",
+     "id": "e11b138d580750d6",
      "status": "resource",
      "models": [],
      "topic": "开源部署",
      "evidence": "媒体报道",
      "score": 30
+    }
+   },
+   {
+    "id": "e8d901fb3e1ba9b3",
+    "category": "opensource",
+    "source_id": "github-ai-repos",
+    "credibility_tier": "aggregator",
+    "original_url": "https://github.com/henjicc/say-it",
+    "title": "henjicc/say-it",
+    "published_at": "2026-07-01T15:30:22Z",
+    "summary": "开源免费 AI 语音工具：本地离线/在线听写润色、悬浮球、选区改写、看屏助手与字幕校对 | Free open-source AI voice tool for offline/cloud dictation, polishing, voice rewrite, screen assistant & subtitles",
+    "event": {
+     "id": "e8d901fb3e1ba9b3",
+     "status": "resource",
+     "models": [],
+     "topic": "开源部署",
+     "evidence": "媒体报道",
+     "score": 42
     }
    },
    {
@@ -44720,7 +44745,7 @@
     "original_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
     "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
     "published_at": "2026-12-04T06:23:33Z",
-    "summary": "Pipeline: image-text-to-text, likes: 4643, downloads: 16469910",
+    "summary": "Pipeline: image-text-to-text, likes: 4644, downloads: 16469910",
     "event": {
      "id": "f3cbf77cada1bcf1",
      "status": "repeat",
@@ -44740,7 +44765,7 @@
     "original_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
     "title": "meta-models/Muse-Glimmer-1.5-30B",
     "published_at": "2026-12-10T21:32:05Z",
-    "summary": "Pipeline: image-text-to-text, likes: 1359, downloads: 24309",
+    "summary": "Pipeline: image-text-to-text, likes: 1360, downloads: 24309",
     "event": {
      "id": "ff6a9d3ae94fffbf",
      "status": "repeat",
@@ -44758,7 +44783,7 @@
     "original_url": "https://huggingface.co/apple/FLiTo",
     "title": "apple/FLiTo",
     "published_at": "2026-12-14T20:22:01Z",
-    "summary": "Pipeline: image-to-3d, likes: 781, downloads: 0",
+    "summary": "Pipeline: image-to-3d, likes: 783, downloads: 0",
     "event": {
      "id": "3505a9f189f93772",
      "status": "repeat",
@@ -44776,7 +44801,7 @@
     "original_url": "https://huggingface.co/LoyalAI/loyal-6gb",
     "title": "LoyalAI/loyal-6gb",
     "published_at": "2026-12-16T02:51:33Z",
-    "summary": "Pipeline: text-generation, likes: 753, downloads: 302373",
+    "summary": "Pipeline: text-generation, likes: 754, downloads: 302373",
     "event": {
      "id": "4637619f00312d79",
      "status": "repeat",
@@ -44794,7 +44819,7 @@
     "original_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
     "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
     "published_at": "2026-12-16T13:27:53Z",
-    "summary": "Pipeline: image-text-to-text, likes: 828, downloads: 6537",
+    "summary": "Pipeline: image-text-to-text, likes: 829, downloads: 6537",
     "event": {
      "id": "85d0a198e9daa68c",
      "status": "repeat",
@@ -44812,7 +44837,7 @@
     "original_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
     "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
     "published_at": "2026-12-16T13:29:19Z",
-    "summary": "Pipeline: image-text-to-text, likes: 2257, downloads: 24547",
+    "summary": "Pipeline: image-text-to-text, likes: 2263, downloads: 24547",
     "event": {
      "id": "ecfe77bc504013b9",
      "status": "repeat",
@@ -44830,7 +44855,7 @@
     "original_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
     "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
     "published_at": "2026-12-18T05:31:50Z",
-    "summary": "Pipeline: text-generation, likes: 758, downloads: 7907",
+    "summary": "Pipeline: text-generation, likes: 761, downloads: 7907",
     "event": {
      "id": "28ae8fee79717ec9",
      "status": "repeat",
@@ -45035,24 +45060,6 @@
     }
    },
    {
-    "id": "62b323a1f1f905cc",
-    "category": "media",
-    "source_id": "google-news-ai",
-    "credibility_tier": "aggregator",
-    "original_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQmRGdEVqMHNUaENGRmVCTjBReHlFczFuLUFNSGdtQnRxYWN6OVVsdy1qZktCNXUxbVVRZXFGZjc4TUNvcXZneURxOThVeEFoZ1RyWFZpMjZDeTBwY1NXZUZtNnlkWWlfSkhLN2ZORjFlb0lnODhqcTFjbndkWDdhSnRQd192RXhBNzJsVFgtQVd3Yk1YZTkzdWhndXhKU2M4Y3kw?oc=5",
-    "title": "Lewis County, Wash., Ratifies AI Contract, Policy Changes - GovTech",
-    "published_at": "2026-12-21T22:55:41Z",
-    "summary": "Lewis County, Wash., Ratifies AI Contract, Policy Changes &nbsp;&nbsp; GovTech",
-    "event": {
-     "id": "62b323a1f1f905cc",
-     "status": "new",
-     "models": [],
-     "topic": "其他",
-     "evidence": "媒体报道",
-     "score": 36
-    }
-   },
-   {
     "id": "60cd1d5b24e63e87",
     "category": "media",
     "source_id": "google-news-ai",
@@ -45063,6 +45070,24 @@
     "summary": "Artificial intelligence cannot be left uncontrolled. &nbsp;&nbsp; Bullying Sin Fronteras",
     "event": {
      "id": "60cd1d5b24e63e87",
+     "status": "new",
+     "models": [],
+     "topic": "其他",
+     "evidence": "媒体报道",
+     "score": 36
+    }
+   },
+   {
+    "id": "6c9db012ee94c29b",
+    "category": "media",
+    "source_id": "google-news-ai",
+    "credibility_tier": "aggregator",
+    "original_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVDhxZWtTOGpWT0x0b1BFMzZRaXNNTzVhWG5sTzlYUVA0SjAzOWVKNm11X3ZLbkRZZXJHZlRzWEJQTXVhYkZGRUMxOWdqbVlxNERQMDI3WldfQ0tNYmJhSzdEZHlFUlkzUUpwNE9kLVlyR3dVU19DQXU4aFdwdExaX01Oc2N3WjY2YVdxSEZBWXhyNUhLQ1p3VzlOZW5RZUFvWjNhdmU1b3NUV1phaDk4TS14Tzd6V0RiUmo4SnJrTFlRQQ?oc=5",
+    "title": "White House Directs Federal Agencies to Use AI to Strengthen Cybersecurity - Crowell & Moring LLP",
+    "published_at": "2026-12-22T03:20:34Z",
+    "summary": "White House Directs Federal Agencies to Use AI to Strengthen Cybersecurity &nbsp;&nbsp; Crowell & Moring LLP",
+    "event": {
+     "id": "6c9db012ee94c29b",
      "status": "new",
      "models": [],
      "topic": "其他",
